@@ -14,9 +14,10 @@ main{max-width:1100px;margin:22px auto;padding:0 16px 45px}.hero{background:var(
 <body>
 <header><div class="nav"><a class="brand" href="/student-help-centre/"><img src="/guru-connect-brand.png" alt="GURU CONNECT"></a><a href="/student-help-centre/">← SMART NOTES</a></div></header>
 <main>
-<section class="hero"><h1>SMART NOTES — HSC XI–XII Syllabus Library</h1><p><strong style="color:#ffd2b0">by GURU CONNECT</strong> · Browse Maharashtra State Board learning subjects by class and stream. Chapter-wise explanations, important questions and worked answers are being added progressively.</p></section>
+<section class="hero"><h1>SMART NOTES — HSC XI–XII Syllabus Library</h1><p><strong style="color:#ffd2b0">by GURU CONNECT</strong> · Browse Maharashtra State Board learning subjects by class and stream. Browse the main HSC subjects and open the searchable SMART NOTES answer library. Original topic explanations are being expanded subject by subject.</p></section>
 <section class="panel">
 <h2>Choose your class and stream</h2>
+<p class="note">For the prescribed textbook and the latest official textbook editions, use the <a href="https://ebalbharati.in/" target="_blank" rel="noopener">Maharashtra Balbharati e-books portal</a>. SMART NOTES provides independently written explanations and revision support; it does not replace the prescribed textbook.</p>
 <div class="filters">
 <div class="field"><label for="cls">Class</label><select id="cls"><option value="11">Class XI</option><option value="12">Class XII</option></select></div>
 <div class="field"><label for="stream">Stream</label><select id="stream"><option>Commerce</option><option>Arts</option><option>Science</option></select></div>
@@ -28,21 +29,23 @@ main{max-width:1100px;margin:22px auto;padding:0 16px 45px}.hero{background:var(
 <section class="panel"><h2>Already available topic</h2><div class="subject"><strong>Economics — Law of Demand</strong><p>Definition, explanation, example, assumptions, exceptions and exam-writing guidance.</p><span class="status">Prepared answer available</span><br><a class="btn" href="/student-help-centre/">Search answers</a></div></section>
 <div class="footer">GURU CONNECT · Learn • Connect • Grow</div>
 </main>
+<script src="/student-help-centre/notes-library.js"></script>
 <script>
 var catalogue={
  Commerce:['English','Economics','Book-Keeping & Accountancy','Organisation of Commerce and Management','Secretarial Practice','Mathematics and Statistics'],
- Arts:['English','Economics','History','Geography','Political Science','Sociology','Psychology','Philosophy'],
+ Arts:['English','Economics','History','Geography','Political Science','Sociology','Psychology','Philosophy','Logic','Mathematics and Statistics'],
  Science:['English','Physics','Chemistry','Biology','Mathematics and Statistics']
 };
 var cls=document.getElementById('cls'),stream=document.getElementById('stream'),subject=document.getElementById('subject'),cards=document.getElementById('subjects');
 function render(){
  var list=catalogue[stream.value]||[];subject.innerHTML='<option value="all">All subjects</option>'+list.map(function(x){return '<option>'+x+'</option>'}).join('');
  cards.innerHTML=list.filter(function(x){return subject.value==='all'||subject.value===x}).map(function(x){
- var ready=(x==='Economics'&&stream.value==='Commerce'&&cls.value==='11');
- return '<article class="subject"><strong>'+x+'</strong><p>Class '+cls.value+' · '+stream.value+' · Chapter-wise notes and question answers</p><span class="status">'+(ready?'Law of Demand answer available':'Chapter content being prepared')+'</span>'+(ready?'<br><a class="btn" href="/student-help-centre/">Open prepared answer in Search</a>':'')+'</article>';
+ var readyCount=(window.SMART_NOTES_EXTRA||[]).filter(function(e){return e.cls===cls.value&&e.stream===stream.value&&e.subject===x;}).length;
+ var ready=readyCount>0||(x==='Economics'&&stream.value==='Commerce'&&cls.value==='11');
+ return '<article class="subject"><strong>'+x+'</strong><p>Class '+cls.value+' · '+stream.value+' · Chapter-wise notes and question answers</p><span class="status">'+(ready?(readyCount+' additional prepared topic answers in search library'+(x==='Economics'&&stream.value==='Commerce'&&cls.value==='11'?' · plus Law of Demand':''):'No prepared answer in this subject yet')+'</span>'+(ready?'<br><a class="btn" href="/student-help-centre/">Search this subject in SMART NOTES</a>':'<br><a class="btn" href="/student-help-centre/">Open SMART NOTES search</a>')+'</article>';
  }).join('');
 }
 stream.addEventListener('change',render);cls.addEventListener('change',render);subject.addEventListener('change',function(){
- var list=catalogue[stream.value]||[];cards.innerHTML=list.filter(function(x){return subject.value==='all'||subject.value===x}).map(function(x){var ready=(x==='Economics'&&stream.value==='Commerce'&&cls.value==='11');return '<article class="subject"><strong>'+x+'</strong><p>Class '+cls.value+' · '+stream.value+' · Chapter-wise notes and question answers</p><span class="status">'+(ready?'Law of Demand answer available':'Chapter content being prepared')+'</span>'+(ready?'<br><a class="btn" href="/student-help-centre/">Open prepared answer in Search</a>':'')+'</article>'}).join('');
+ var list=catalogue[stream.value]||[];cards.innerHTML=list.filter(function(x){return subject.value==='all'||subject.value===x}).map(function(x){var readyCount=(window.SMART_NOTES_EXTRA||[]).filter(function(e){return e.cls===cls.value&&e.stream===stream.value&&e.subject===x;}).length;var ready=readyCount>0||(x==='Economics'&&stream.value==='Commerce'&&cls.value==='11');return '<article class="subject"><strong>'+x+'</strong><p>Class '+cls.value+' · '+stream.value+' · Chapter-wise notes and question answers</p><span class="status">'+(ready?(readyCount+' additional prepared topic answers in search library'+(x==='Economics'&&stream.value==='Commerce'&&cls.value==='11'?' · plus Law of Demand':''):'No prepared answer in this subject yet')+'</span>'+(ready?'<br><a class="btn" href="/student-help-centre/">Search this subject in SMART NOTES</a>':'<br><a class="btn" href="/student-help-centre/">Open SMART NOTES search</a>')+'</article>'}).join('');
 });render();
 </script></body></html>
