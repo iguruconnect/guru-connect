@@ -902,4 +902,53 @@ window.SMART_NOTES_EXTRA = [
     "answer": "Correlation describes the direction and degree of association between two variables. Positive correlation means the variables tend to move together; negative correlation means one tends to increase as the other decreases; zero correlation indicates no linear association. Correlation does not by itself prove causation, and outliers can strongly affect the measured relationship."
   }
 ]
+  ,
+  {
+    "cls": "11",
+    "stream": "Commerce",
+    "subject": "Economics",
+    "title": "Meaning of Supply in Economics",
+    "tags": "supply economics meaning definition quantity offered sellers producers price time period",
+    "answer": "Supply in Economics means the quantity of a commodity that a seller or producer is willing and able to offer for sale at different prices during a given period of time. Supply is a flow concept because it is measured over a period, such as a day, week or month. Supply is not the same as stock: stock is the total quantity available, while supply is the quantity actually offered for sale at a particular price. For example, a farmer may have 100 bags of rice in stock but offer only 60 bags for sale at the current market price."
+  },
+  {
+    "cls": "11",
+    "stream": "Commerce",
+    "subject": "Economics",
+    "title": "Law of Supply and its explanation",
+    "tags": "law of supply economics price quantity supplied direct positive relationship upward sloping curve",
+    "answer": "The Law of Supply states that, other things remaining constant, the quantity supplied of a commodity tends to increase when its price rises and tends to decrease when its price falls. Thus, price and quantity supplied generally have a direct or positive relationship. A higher price can make production and sale more profitable, encouraging sellers to offer more. The supply curve generally slopes upward from left to right. The law assumes that factors such as technology, input prices, taxes and the number of sellers remain unchanged."
+  },
+  {
+    "cls": "11",
+    "stream": "Commerce",
+    "subject": "Economics",
+    "title": "Factors affecting Supply",
+    "tags": "factors determinants supply economics input cost technology taxes subsidies number sellers expectations natural conditions",
+    "answer": "Important factors affecting supply include the price of the commodity, prices of inputs such as raw materials and wages, production technology, taxes and subsidies, number of sellers, sellers' expectations about future prices, and natural conditions such as rainfall. A change in the commodity's own price causes a movement along the same supply curve. A change in other factors can increase or decrease supply and shift the entire supply curve."
+  },
+  {
+    "cls": "12",
+    "stream": "Commerce",
+    "subject": "Economics",
+    "title": "Meaning of Supply in Economics",
+    "tags": "supply economics meaning definition quantity offered sellers producers price time period",
+    "answer": "Supply in Economics means the quantity of a commodity that sellers are willing and able to offer for sale at different prices during a specified period. It is a flow concept, measured per day, week, month or another stated period. Supply differs from stock: stock is the total quantity available, whereas supply is the part offered for sale at a given price and time. For example, a shop may hold 200 units in stock but offer 120 units for sale this week."
+  },
+  {
+    "cls": "12",
+    "stream": "Commerce",
+    "subject": "Economics",
+    "title": "Law of Supply and its explanation",
+    "tags": "law of supply economics price quantity supplied direct positive relationship upward sloping curve",
+    "answer": "The Law of Supply states that, other things remaining constant, a rise in the price of a commodity generally leads to a rise in its quantity supplied, while a fall in price generally leads to a fall in quantity supplied. Price and quantity supplied therefore have a direct or positive relationship. The supply curve normally slopes upward from left to right. The law assumes that technology, input prices, taxes, the number of sellers and other relevant factors remain unchanged."
+  },
+  {
+    "cls": "12",
+    "stream": "Commerce",
+    "subject": "Economics",
+    "title": "Factors affecting Supply",
+    "tags": "factors determinants supply economics input cost technology taxes subsidies number sellers expectations natural conditions",
+    "answer": "Supply is influenced by the commodity's own price, prices of inputs, technology, taxes and subsidies, the number of sellers, expectations about future prices and natural conditions. A change in the commodity's own price causes an extension or contraction of quantity supplied along the same curve. A change in other determinants can increase or decrease supply, shifting the supply curve to the right or left."
+  }
 ];
