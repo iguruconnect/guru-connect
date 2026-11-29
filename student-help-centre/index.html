@@ -165,31 +165,47 @@ function doSearch(){
  var out=document.getElementById('results');
  var status=document.getElementById('searchStatus');
  if(!q){status.textContent='Please type a question or topic first.';return;}
- function normalise(s){return String(s||'').toLowerCase().replace(/[^a-z0-9\\s]/g,' ').replace(/\\s+/g,' ').trim();}
- var terms=normalise(q).split(' ').filter(function(x){return x.length>1 && !/^(the|and|for|why|what|how|is|are|of|a|an|does|do|in|to)$/.test(x);});
+ function normalise(s){return String(s||'').toLowerCase().replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();}
+ var terms=normalise(q).split(' ').filter(function(x){return x.length>1 && !/^(the|and|for|why|what|how|is|are|of|a|an|does|do|in|to|when|where|which|with|this|that|called|explain|define)$/.test(x);});
  if(!terms.length)terms=normalise(q).split(' ').filter(Boolean);
  function rank(list){
   return list.map(function(e){
-   var title=normalise(e.title), hay=normalise(e.title+' '+e.tags+' '+e.answer), score=0, hits=0;
+   var titleWords=normalise(e.title).split(' ');
+   var tagWords=normalise(e.tags).split(' ');
+   var bodyWords=normalise(e.answer).split(' ');
+   var strongHits=0, bodyHits=0, score=0;
    terms.forEach(function(t){
-    var found=hay.split(' ').some(function(w){return w===t||w.indexOf(t)>=0||t.indexOf(w)>=0||(Math.min(w.length,t.length)>=4&&editDistance(w,t)<=1);});
-    if(found){hits++;score+=title.indexOf(t)>=0?3:1;}
+    var exactTitle=titleWords.indexOf(t)>=0;
+    var exactTag=tagWords.indexOf(t)>=0;
+    var nearTitle=titleWords.some(function(w){return t.length>=4&&w.length>=4&&editDistance(w,t)<=1;});
+    var nearTag=tagWords.some(function(w){return t.length>=4&&w.length>=4&&editDistance(w,t)<=1;});
+    var prefixTitle=titleWords.some(function(w){return t.length>=4&&(w.indexOf(t)===0||t.indexOf(w)===0);});
+    var prefixTag=tagWords.some(function(w){return t.length>=4&&(w.indexOf(t)===0||t.indexOf(w)===0);});
+    if(exactTitle){strongHits++;score+=7;}
+    else if(exactTag){strongHits++;score+=5;}
+    else if(prefixTitle){strongHits++;score+=4;}
+    else if(prefixTag){strongHits++;score+=3;}
+    else if(nearTitle||nearTag){strongHits++;score+=2;}
+    else if(bodyWords.indexOf(t)>=0){bodyHits++;score+=1;}
    });
-   if(title.indexOf(normalise(q))>=0)score+=8;
-   return {entry:e,score:score,hits:hits};
-  }).filter(function(x){return x.hits>0;}).sort(function(a,b){return b.score-a.score||b.hits-a.hits;});
+   var requiredStrong=terms.length===1?1:2;
+   var phrase=normalise(q);
+   if(normalise(e.title).indexOf(phrase)>=0)score+=10;
+   return {entry:e,score:score,strongHits:strongHits,bodyHits:bodyHits};
+  }).filter(function(x){return x.strongHits>=(terms.length===1?1:Math.min(2,terms.length));})
+   .sort(function(a,b){return b.score-a.score||b.strongHits-a.strongHits||b.bodyHits-a.bodyHits;});
  }
  var filtered=entries.filter(function(e){return e.cls===cls&&(e.stream===stream||(stream==='Arts'&&e.subject==='English'))&&(subject==='all'||e.subject===subject);});
  var matches=rank(filtered);
  var usedAll=false;
  if(!matches.length){matches=rank(entries);usedAll=true;}
  if(!matches.length){
-  out.innerHTML='<div class="empty">No prepared answer for this wording is in the library yet. Try a shorter topic keyword, such as “GDP”, “demand”, “debit”, “electric field” or “DNA”.</div>';
-  status.textContent='No matching prepared explanation found. Try another keyword.';
+  out.innerHTML='<div class="empty">No sufficiently close prepared answer was found. Try the main topic words, such as “GDP”, “law of demand”, “debit and credit”, “electric field” or “DNA replication”.</div>';
+  status.textContent='No close match found in the current notes library. The library is still being expanded.';
   return;
  }
  out.innerHTML=matches.slice(0,8).map(function(x){return '<article class="result"><div class="meta">HSC CLASS '+x.entry.cls+' · '+escapeHtml(x.entry.stream)+' · '+escapeHtml(x.entry.subject)+(usedAll?' · Found across all classes/streams':'')+'</div><h3>'+escapeHtml(x.entry.title)+'</h3><div class="answer">'+escapeHtml(x.entry.answer)+'</div></article>';}).join('');
- status.textContent=matches.length+' prepared explanation(s) found. Search checks the full available notes library if the selected filters do not match.';
+ status.textContent=matches.length+' relevant prepared explanation(s) found. Results are ranked by topic/title match; the full available notes library is checked if the selected filters have no close match.';
 }
 document.getElementById('searchBtn').addEventListener('click',doSearch);
 document.getElementById('question').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch()});
