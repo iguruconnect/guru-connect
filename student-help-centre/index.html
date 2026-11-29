@@ -152,7 +152,8 @@ function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {'
 var subjectsByStream={
  Commerce:['English','Economics','Book-Keeping & Accountancy','Organisation of Commerce and Management','Secretarial Practice','Mathematics and Statistics','Co-operation','Geography','Information Technology (Commerce)'],
  Arts:['English','Economics','History','Geography','Political Science','Sociology','Psychology','Philosophy','Logic','Mathematics and Statistics'],
- Science:['English','Physics','Chemistry','Biology','Mathematics and Statistics']
+ Science:['English','Physics','Chemistry','Biology','Mathematics and Statistics'],
+ Other:['Other / Not Listed']
 };
 var streamSelect=document.getElementById('stream'),subjectSelect=document.getElementById('subject');
 function refreshSubjectOptions(){var list=subjectsByStream[streamSelect.value]||[],prev=subjectSelect.value;subjectSelect.innerHTML=list.map(function(v){return '<option value="'+escapeHtml(v)+'">'+escapeHtml(v)+'</option>'}).join('');subjectSelect.value=list.indexOf(prev)>=0?prev:list[0];}
