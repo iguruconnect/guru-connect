@@ -154,7 +154,6 @@ var subjectsByStream={Commerce:['English','Economics','Book-Keeping & Accountanc
 function refreshSubjectOptions(){var previous=subjectSelect.value,list=subjectsByStream[streamSelect.value]||[];subjectSelect.innerHTML='<option value="all">All subjects</option>'+list.map(function(v){return '<option value="'+escapeHtml(v)+'">'+escapeHtml(v)+'</option>';}).join('');subjectSelect.value=list.indexOf(previous)>=0?previous:'all';}
 streamSelect.addEventListener('change',refreshSubjectOptions);refreshSubjectOptions();
 
-if(Array.isArray(window.SMART_NOTES_EXTRA)) entries=entries.concat(window.SMART_NOTES_EXTRA);
 function count(key){try{return Number(localStorage.getItem(key)||0)}catch(e){return 0}}
 function setCount(key,n){try{localStorage.setItem(key,String(n))}catch(e){}}
 function updateUsage(){document.getElementById('usageText').textContent='Free searches used: '+count(SEARCH_KEY)+' / '+LIMIT_SEARCH+' today';document.getElementById('projectUsage').textContent='EVS drafts used: '+count(PROJECT_KEY)+' / '+LIMIT_PROJECT+' today';}
