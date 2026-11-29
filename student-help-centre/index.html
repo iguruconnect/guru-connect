@@ -209,7 +209,15 @@ function doSearch(){
   status.textContent='No reliable topic match found. No unrelated answer has been shown.';
   return;
  }
- out.innerHTML=matches.slice(0,8).map(function(x){return '<article class="result"><div class="meta">HSC CLASS '+x.entry.cls+' · '+escapeHtml(x.entry.stream)+' · '+escapeHtml(x.entry.subject)+(usedAll?' · Matched outside selected filters':'')+'</div><h3>'+escapeHtml(x.entry.title)+'</h3><div class="answer">'+escapeHtml(x.entry.answer)+'</div></article>';}).join('');
+ out.innerHTML=matches.slice(0,8).map(function(x){
+  var e=(x&&x.entry)?x.entry:x;
+  var noteClass=e.cls||e.class||e.classLevel||'HSC';
+  var noteStream=e.stream||e.group||'';
+  var noteSubject=e.subject||e.paper||'';
+  var noteTitle=e.title||e.topic||e.question||'Study topic';
+  var noteAnswer=e.answer||e.content||e.explanation||e.notes||'A prepared explanation for this topic is being added. Please try another topic.';
+  return '<article class="result"><div class="meta">HSC CLASS '+escapeHtml(noteClass)+' · '+escapeHtml(noteStream)+' · '+escapeHtml(noteSubject)+(usedAll?' · Matched outside selected filters':'')+'</div><h3>'+escapeHtml(noteTitle)+'</h3><div class="answer">'+escapeHtml(noteAnswer)+'</div></article>';
+ }).join('');
  status.textContent=matches.length+' topic match(es) found. '+(usedAll?'The exact topic was found in another class or stream.':'Results match your selected class and stream.')+' Search uses topic titles and keywords, not unrelated words in answer paragraphs.';
 }
 document.getElementById('searchBtn').addEventListener('click',doSearch);
