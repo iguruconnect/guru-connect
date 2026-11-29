@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102f60">
 <meta name="description" content="SMART NOTES by GURU CONNECT: Maharashtra HSC XI–XII study explanations and college EVS project planning resources.">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <title>Customised Smart Notes on Request | GURU CONNECT</title>
 <style>
 :root{--navy:#102f60;--blue:#174b87;--orange:#f47b20;--ink:#243247;--muted:#64748b;--line:#dce3ec;--paper:#fff;--bg:#f4f6f9;--green:#16834b}
@@ -177,9 +178,19 @@ body{background:#f3f5f8!important;color:var(--ink)!important;font-family:Arial,H
 
 </head>
 <body>
-<header class="top"><div class="nav"><a class="brand" href="/index.html"><img src="/guru-connect-brand.png" alt="GURU CONNECT"></a><div class="navlinks"><a class="library-link" href="#doubt-panel">Customised Smart Notes</a><a href="/index.html">Website Home</a><a class="premium" href="/login.html">Premium Student Login</a></div></div></header>
+<header class="top"><div class="nav"><a class="brand" href="/index.html"><img src="/guru-connect-brand.png" alt="GURU CONNECT"></a><div class="navlinks"><a class="library-link" href="#doubt-panel">Customised Smart Notes</a><a href="/index.html">Website Home</a><a class="premium" href="#smartNotesMemberLogin" id="snMemberLoginToggle">Student Member Login</a></div></div></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">Learn • Connect • Grow</div><h1>Customised Smart Notes on Request</h1><p><strong style='color:#f97316'>by GURU CONNECT</strong> · Your questions. Our Subject Expert Team. Personalised study support.</p><p>Submit up to three questions and receive subject-specific study material prepared by our team.</p><div class="pills"><span class="pill">Maharashtra HSC XI–XII</span><span class="pill">College EVS Projects</span><span class="pill">No registration for free access</span></div></section>
+<section class="panel hidden" id="smartNotesMemberLogin" style="margin-top:16px;border:1px solid #f5b06b;border-top:5px solid #f47b20;box-shadow:0 8px 24px #102f6012">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><h2 style="margin:0;color:#102f60">Smart Notes Student Login</h2><p class="intro" style="margin:6px 0 0">Login with your registered GURU CONNECT student email and password to check your Smart Notes membership.</p></div><a class="btn light" href="/buy-now/index.html">BUY SMART NOTES PLAN</a></div>
+<form id="snMemberLoginForm" style="max-width:520px;margin-top:16px">
+<div class="field"><label for="snMemberEmail">Registered Email *</label><input id="snMemberEmail" type="email" autocomplete="username" required placeholder="Enter your registered email"></div>
+<div class="field"><label for="snMemberPassword">Password *</label><input id="snMemberPassword" type="password" autocomplete="current-password" required placeholder="Enter your GURU CONNECT password"></div>
+<button class="btn primary" id="snMemberLoginSubmit" type="submit">LOGIN TO SMART NOTES</button>
+</form>
+<div id="snMemberLoginStatus" class="status" role="status" aria-live="polite" style="margin-top:12px"></div>
+<button class="btn light hidden" type="button" id="snMemberLogout" style="margin-top:10px">LOG OUT</button>
+</section>
 <div class="tabs" role="tablist"><button class="tab active" id="tab-doubt" type="button">HSC Doubt Solver</button><button class="tab" id="tab-evs" type="button">College EVS Project Assistant</button></div>
 <section class="panel" id="doubt-panel">
 <h2>Customised Smart Notes on Request</h2>
@@ -305,5 +316,33 @@ document.getElementById('clearProject').addEventListener('click',function(){['co
 updateUsage();
 })();
 </script>
+<script id="gc-smart-notes-student-member-login">(function(){
+ var box=document.getElementById('smartNotesMemberLogin'),toggle=document.getElementById('snMemberLoginToggle');
+ if(toggle)toggle.addEventListener('click',function(){box.classList.toggle('hidden');if(!box.classList.contains('hidden'))box.scrollIntoView({behavior:'smooth',block:'start'});});
+ var client=supabase.createClient('https://hzqqswrnawrfgufbxgay.supabase.co','sb_publishable_Oc5HvqDpisv76XrdsyFhiw_IpostIDu',{auth:{persistSession:true,autoRefreshToken:true}});
+ var form=document.getElementById('snMemberLoginForm'),status=document.getElementById('snMemberLoginStatus'),logout=document.getElementById('snMemberLogout'),submit=document.getElementById('snMemberLoginSubmit');
+ function showActive(profile){
+   var expiry=profile.smart_notes_valid_until?new Date(profile.smart_notes_valid_until+'T00:00:00').toLocaleDateString('en-IN'):'Not available';
+   status.innerHTML='<strong style="color:#16834b">✓ Smart Notes membership active</strong><br><b>'+String(profile.smart_notes_plan||'Smart Notes Member').replace(/[&<>"]/g,'')+'</b> · Valid until '+expiry+'. Your customised study material is prepared by the GURU CONNECT Subject Expert Team.';
+   logout.classList.remove('hidden');form.classList.add('hidden');
+ }
+ form.addEventListener('submit',async function(e){
+   e.preventDefault();submit.disabled=true;submit.textContent='CHECKING LOGIN…';status.textContent='Verifying your student account…';
+   try{
+     var auth=await client.auth.signInWithPassword({email:document.getElementById('snMemberEmail').value.trim(),password:document.getElementById('snMemberPassword').value});
+     if(auth.error)throw auth.error;
+     var user=auth.data.user;
+     var pr=await client.from('profiles').select('role,full_name,is_active,is_disabled,registration_approved,registration_approval_status,mobile_verified').eq('id',user.id).maybeSingle();
+     if(pr.error)throw pr.error;
+     if(!pr.data||String(pr.data.role||'').toLowerCase()!=='student'||pr.data.is_active===false||pr.data.is_disabled||pr.data.registration_approved===false||String(pr.data.registration_approval_status||'APPROVED').toUpperCase()!=='APPROVED'||pr.data.mobile_verified!==true)throw new Error('Student registration, mobile verification and Admin approval must be complete before Smart Notes membership login.');
+     var sp=await client.from('student_profiles').select('smart_notes_plan,smart_notes_status,smart_notes_valid_until,smart_notes_payment_status').eq('user_id',user.id).maybeSingle();
+     if(sp.error)throw sp.error;
+     if(!sp.data||String(sp.data.smart_notes_status||'').toUpperCase()!=='ACTIVE'||String(sp.data.smart_notes_payment_status||'').toUpperCase()!=='PAID'||!sp.data.smart_notes_valid_until||new Date(sp.data.smart_notes_valid_until+'T23:59:59')<new Date())throw new Error('No active Smart Notes membership was found. Please purchase SMART NOTES BASIC (₹99/month) or SMART NOTES PREMIUM (₹199/month) from Buy Now.');
+     showActive(sp.data);
+   }catch(err){status.textContent=err.message||'Unable to sign in. Please try again.';try{await client.auth.signOut({scope:'local'})}catch(_){}}
+   finally{submit.disabled=false;submit.textContent='LOGIN TO SMART NOTES'}
+ });
+ logout.addEventListener('click',async function(){await client.auth.signOut({scope:'local'});form.reset();form.classList.remove('hidden');logout.classList.add('hidden');status.textContent='You have been logged out.'});
+})();</script>
 </body>
 </html>
