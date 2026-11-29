@@ -100,6 +100,27 @@ body{background:#f3f5f8!important;color:var(--ink)!important;font-family:Arial,H
 #smartNotesConfirmation .smallnote{border:0!important;background:transparent!important;padding:0!important}
 @media(max-width:480px){#smartNotesConfirmation .sn-confirm-body{padding:10px!important}#smartNotesConfirmation .sn-confirm-title{font-size:15px!important}#smartNotesConfirmation .sn-confirm-body p{font-size:12px!important;padding:8px!important}}
 </style>
+
+<style id="gc-smart-notes-box-form-country-code">
+/* Flat box-form treatment with readable white text on orange/navy bands */
+#doubt-panel{border:1px solid #cbd2da!important;border-radius:3px!important;background:#eef0f3!important;box-shadow:none!important}
+#doubt-panel>h2{margin:-16px -16px 13px!important;padding:11px 14px!important;border-radius:2px!important;background:#f97316!important;color:#fff!important}
+#doubt-panel .intro{padding:9px 11px!important;border:1px solid #d4d9e0!important;background:#fff!important;color:#39485a!important}
+#smartNotesForm .field{padding:9px!important;border:1px solid #cbd2da!important;border-radius:2px!important;background:#e6e9ed!important;min-width:0}
+#smartNotesForm .field label{color:#26384d!important;font-weight:800!important}
+#smartNotesForm .field input,#smartNotesForm .field select,#smartNotesForm .field textarea{border:1px solid #bfc8d3!important;border-radius:2px!important;background:#fff!important;color:#202d3c!important}
+#smartNotesForm .sn-section-tab{display:block!important;margin:17px 0 9px!important;padding:10px 12px!important;border:1px solid #d45f10!important;border-radius:2px!important;background:#f97316!important;color:#fff!important;font-size:13px!important;font-weight:800!important;letter-spacing:.04em!important}
+#smartNotesForm .sn-contact-grid{grid-template-columns:minmax(125px,.72fr) minmax(170px,1.28fr) minmax(180px,1.4fr)!important;gap:9px!important}
+#smartNotesForm .sn-phone-hint{margin:7px 0 0!important;padding:8px 10px!important;border:1px solid #cbd2da!important;border-left:4px solid #f97316!important;background:#fff!important;color:#39485a!important;font-size:11px!important;line-height:1.5!important}
+#smartNotesForm .callout{border:1px solid #cbd2da!important;border-left:4px solid #f97316!important;border-radius:2px!important;background:#fff!important;color:#39485a!important}
+#smartNotesForm .searchrow .btn{background:#f97316!important;border:1px solid #f97316!important;color:#fff!important;border-radius:2px!important}
+#smartNotesForm .searchrow .btn.light{background:#173d70!important;border-color:#173d70!important;color:#fff!important}
+#smartNotesForm input[type=checkbox]{accent-color:#f97316}
+#smartNotesForm .sn-section-tab,#doubt-panel>h2{color:#fff!important}
+@media(max-width:760px){#doubt-panel>h2{margin:-12px -12px 12px!important}#smartNotesForm .sn-contact-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)!important}}
+@media(max-width:480px){#smartNotesForm .sn-contact-grid{grid-template-columns:1fr!important}#smartNotesForm .field{padding:8px!important}}
+</style>
+
 </head>
 <body>
 <header class="top"><div class="nav"><a class="brand" href="/index.html"><img src="/guru-connect-brand.png" alt="GURU CONNECT"></a><div class="navlinks"><a class="library-link" href="#doubt-panel">Customised Smart Notes</a><a href="/index.html">Website Home</a><a class="premium" href="/login.html">Premium Student Login</a></div></div></header>
@@ -120,11 +141,13 @@ body{background:#f3f5f8!important;color:var(--ink)!important;font-family:Arial,H
 <div class="field" style="margin-top:10px"><label for="question2">Question 2 (Optional)</label><textarea id="question2" rows="3" maxlength="3000" placeholder="Enter your second question"></textarea></div>
 <div class="field" style="margin-top:10px"><label for="question3">Question 3 (Optional)</label><textarea id="question3" rows="3" maxlength="3000" placeholder="Enter your third question"></textarea></div>
 <div class="callout">You may submit 1, 2 or 3 questions in one request. Please keep all questions within the same subject so our Subject Expert Team can prepare your notes together.</div>
-<h3 style="margin:18px 0 10px;color:var(--navy)">Contact Details for Dispatch</h3>
-<div class="filters">
-<div class="field"><label for="studentPhone">WhatsApp Phone Number *</label><input id="studentPhone" type="tel" maxlength="25" autocomplete="tel" required placeholder="Include country code, e.g. +91"></div>
+<h3 class="sn-section-tab">CONTACT DETAILS FOR DISPATCH</h3>
+<div class="filters sn-contact-grid">
+<div class="field"><label for="studentCountryCode">Country Code *</label><select id="studentCountryCode" required><option value="+91" selected>India (+91)</option><option value="+1">USA / Canada (+1)</option><option value="+44">United Kingdom (+44)</option><option value="+971">UAE (+971)</option><option value="+ sa">Other country code</option></select></div>
+<div class="field"><label for="studentPhone">WhatsApp Phone Number *</label><input id="studentPhone" type="tel" maxlength="20" autocomplete="tel-national" inputmode="tel" required placeholder="Enter number without country code"></div>
 <div class="field"><label for="studentEmail">Email Address *</label><input id="studentEmail" type="email" maxlength="254" autocomplete="email" required placeholder="Enter your email address"></div>
 </div>
+<p class="sn-phone-hint">Select your country code first. Enter only your phone number in the next box, without the country code. Example: India +91 and 9876543210.</p>
 <div class="field hidden" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" tabindex="-1" autocomplete="off"></div>
 <div style="margin-top:14px;display:grid;gap:9px">
 <label style="display:flex;gap:9px;align-items:flex-start;font-size:12px;line-height:1.5"><input id="snContactConsent" type="checkbox" required style="margin-top:2px"> I agree that GURU CONNECT may contact me through WhatsApp, phone or email regarding this request and its delivery.</label>
@@ -176,7 +199,7 @@ function submitSmartNotes(e){
  e.preventDefault();
  var form=document.getElementById('smartNotesForm'),btn=document.getElementById('submitSmartNotes'),status=document.getElementById('smartNotesStatus'),confirm=document.getElementById('smartNotesConfirmation');
  if(!form.reportValidity())return;
- var payload={student_name:document.getElementById('studentName').value.trim(),whatsapp_phone:document.getElementById('studentPhone').value.trim(),student_email:document.getElementById('studentEmail').value.trim(),course_standard:document.getElementById('classLevel').value,stream:streamSelect.value,subject:subjectSelect.value,question_1:document.getElementById('question').value.trim(),question_2:document.getElementById('question2').value.trim(),question_3:document.getElementById('question3').value.trim(),website:document.getElementById('website').value};
+ var localPhone=document.getElementById('studentPhone').value.replace(/[^0-9]/g,'');var countryCode=document.getElementById('studentCountryCode').value;if(localPhone.length<6||localPhone.length>15){status.textContent='Please enter a valid WhatsApp phone number (6 to 15 digits).';return;}var payload={student_name:document.getElementById('studentName').value.trim(),whatsapp_phone:countryCode+localPhone,student_email:document.getElementById('studentEmail').value.trim(),course_standard:document.getElementById('classLevel').value,stream:streamSelect.value,subject:subjectSelect.value,question_1:document.getElementById('question').value.trim(),question_2:document.getElementById('question2').value.trim(),question_3:document.getElementById('question3').value.trim(),website:document.getElementById('website').value};
  if(!payload.subject){status.textContent='Please select your subject.';return;}
  btn.disabled=true;btn.textContent='SUBMITTING REQUEST…';status.textContent='Submitting your request securely…';confirm.innerHTML='';
  fetch('https://hzqqswrnawrfgufbxgay.supabase.co/functions/v1/gc-smart-notes-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_Oc5HvqDpisv76XrdsyFhiw_IpostIDu'},body:JSON.stringify(payload)})
