@@ -611,4 +611,295 @@ window.SMART_NOTES_EXTRA = [
     "answer": "Solid waste management begins with reducing waste at source and separating it into suitable categories. Wet biodegradable waste can often be composted; clean dry recyclables can be channelled to authorised recovery systems; hazardous and sanitary waste require safe separate handling. The 3Rs—Reduce, Reuse and Recycle—help conserve resources and reduce landfill pressure."
   }
 ]
+,
+[
+  {
+    "cls": "11",
+    "stream": "Arts",
+    "subject": "History",
+    "title": "Sources of history: primary and secondary sources",
+    "tags": "history sources primary secondary archaeological literary oral inscriptions coins",
+    "answer": "Historical sources are evidence used to study and reconstruct the past. Primary sources originate in the period being studied, such as inscriptions, coins, official records, letters, photographs and artefacts. Secondary sources are later interpretations, such as history books and research articles. Historians compare sources, examine their context and authorship, and assess reliability before drawing conclusions."
+  },
+  {
+    "cls": "11",
+    "stream": "Arts",
+    "subject": "History",
+    "title": "Historical research: chronology and evidence",
+    "tags": "history chronology timeline evidence periodisation historical method",
+    "answer": "Chronology arranges events in their order of occurrence and helps identify sequence and change over time. A timeline presents selected events with dates. Historical research involves framing a question, collecting relevant sources, evaluating evidence, comparing interpretations and presenting a reasoned account. Dates should be checked carefully and events should not be explained through a single cause without evidence."
+  },
+  {
+    "cls": "12",
+    "stream": "Arts",
+    "subject": "History",
+    "title": "Understanding social and cultural change",
+    "tags": "history social cultural change reform movements continuity change",
+    "answer": "Social and cultural change refers to shifts in institutions, customs, beliefs, relationships and everyday life over time. Historians study causes such as education, technology, economic change, reform movements, political developments and contact between communities. A balanced answer identifies the context, explains more than one cause and discusses both continuity and change."
+  },
+  {
+    "cls": "12",
+    "stream": "Arts",
+    "subject": "History",
+    "title": "Writing a history answer using causes and consequences",
+    "tags": "history answer writing causes consequences significance continuity",
+    "answer": "For a causes-and-consequences question, begin by identifying the event and its context. Organise causes into political, economic, social and cultural factors where relevant. Explain how the event unfolded, then distinguish immediate consequences from long-term effects. Support points with accurate names, dates and examples, and end with a short assessment of historical significance."
+  },
+  {
+    "cls": "11",
+    "stream": "Arts",
+    "subject": "Geography",
+    "title": "Latitude, longitude and location",
+    "tags": "geography latitude longitude equator meridian coordinates location",
+    "answer": "Latitude measures angular distance north or south of the Equator, while longitude measures angular distance east or west of the Prime Meridian. Together they form a coordinate system used to locate places on Earth. Lines of latitude run east–west and are parallel; meridians of longitude run from pole to pole. Coordinates should be written with direction and appropriate degrees."
+  },
+  {
+    "cls": "11",
+    "stream": "Arts",
+    "subject": "Geography",
+    "title": "Weather and climate: difference",
+    "tags": "geography weather climate temperature rainfall humidity pressure",
+    "answer": "Weather is the short-term condition of the atmosphere at a place and time, including temperature, rainfall, humidity, wind and pressure. Climate is the long-term pattern of weather, described using observations over many years. Weather can change within hours or days, whereas climate describes typical conditions and variations over a much longer period."
+  },
+  {
+    "cls": "12",
+    "stream": "Arts",
+    "subject": "Geography",
+    "title": "Monsoon: factors affecting rainfall in India",
+    "tags": "geography monsoon India rainfall winds relief pressure seasonal",
+    "answer": "The Indian monsoon is a seasonal reversal of winds associated with land–sea heating contrasts and broader atmospheric circulation. Rainfall distribution is influenced by moisture-bearing winds, relief, the direction of mountain ranges, distance from the sea and the movement of monsoon systems. The Western Ghats cause heavy orographic rainfall on the windward side, while some leeward areas lie in a rain-shadow region."
+  },
+  {
+    "cls": "12",
+    "stream": "Arts",
+    "subject": "Geography",
+    "title": "Population density and demographic indicators",
+    "tags": "geography population density birth rate death rate literacy sex ratio demographic",
+    "answer": "Population density is the number of people living per unit area, commonly per square kilometre. Other demographic indicators include birth rate, death rate, fertility rate, life expectancy, literacy and sex ratio. These measures help compare population patterns, but each must be interpreted with its definition, reference period and data source."
+  },
+  {
+    "cls": "11",
+    "stream": "Arts",
+    "subject": "Political Science",
+    "title": "Meaning and features of democracy",
+    "tags": "political science democracy elections participation equality rights accountability",
+    "answer": "Democracy is a system of government in which political authority ultimately rests with the people. Its important features include free and fair elections, political participation, rule of law, protection of rights, equality before law, accountability and peaceful transfer of power. Elections are essential but do not alone guarantee a healthy democracy; institutions and civil liberties also matter."
+  },
+  {
+    "cls": "11",
+    "stream": "Arts",
+    "subject": "Political Science",
+    "title": "Constitution: meaning and importance",
+    "tags": "political science constitution rules institutions rights government",
+    "answer": "A constitution is the fundamental framework of rules and principles according to which a state is governed. It establishes institutions, distributes powers, limits government authority and may guarantee rights and set duties. A written constitution helps provide clarity and continuity, while constitutional values guide public institutions and citizens."
+  },
+  {
+    "cls": "12",
+    "stream": "Arts",
+    "subject": "Political Science",
+    "title": "Fundamental Rights and their role in India",
+    "tags": "political science Indian constitution fundamental rights equality freedom religion remedies",
+    "answer": "Fundamental Rights are constitutional guarantees that protect individual liberty, equality and dignity and place limits on state action. The Indian Constitution includes rights relating to equality, freedom, protection against exploitation, freedom of religion, cultural and educational rights, and constitutional remedies. Their scope and reasonable restrictions are governed by constitutional text and judicial interpretation."
+  },
+  {
+    "cls": "12",
+    "stream": "Arts",
+    "subject": "Political Science",
+    "title": "Federalism: division of powers",
+    "tags": "political science federalism union state concurrent list India",
+    "answer": "Federalism is a system in which constitutional powers are divided between a central government and regional governments. In India, legislative subjects are distributed through the Union List, State List and Concurrent List. Federalism allows national coordination alongside regional autonomy; effective functioning requires cooperation, constitutional procedures and respect for the division of powers."
+  },
+  {
+    "cls": "11",
+    "stream": "Arts",
+    "subject": "Sociology",
+    "title": "Society, community and association",
+    "tags": "sociology society community association social relationships",
+    "answer": "Society refers to a network of social relationships and institutions through which people live together. A community is generally associated with a sense of belonging and shared life in a locality or group. An association is a deliberately organised group formed to pursue a specific interest or goal. These concepts overlap but are not identical."
+  },
+  {
+    "cls": "11",
+    "stream": "Arts",
+    "subject": "Sociology",
+    "title": "Socialisation: meaning and agencies",
+    "tags": "sociology socialisation family school peer group media culture",
+    "answer": "Socialisation is the lifelong process through which individuals learn the values, norms, language, roles and behaviour of their society. Important agencies include family, school, peer groups, community, religion and mass media. Socialisation helps people develop identity and participate in social life, while also transmitting culture across generations."
+  },
+  {
+    "cls": "12",
+    "stream": "Arts",
+    "subject": "Sociology",
+    "title": "Social stratification and social mobility",
+    "tags": "sociology social stratification class caste inequality mobility",
+    "answer": "Social stratification is the structured ranking of people into unequal social layers based on factors such as class, caste, status, power or resources. Social mobility refers to movement between social positions, either upward, downward or horizontally. Education, occupation, economic change, public policy and discrimination can influence opportunities for mobility."
+  },
+  {
+    "cls": "12",
+    "stream": "Arts",
+    "subject": "Sociology",
+    "title": "Social change: factors and institutions",
+    "tags": "sociology social change technology education urbanisation industrialisation",
+    "answer": "Social change means significant changes in social relationships, institutions, values and patterns of life. Factors include technology, education, industrialisation, urbanisation, migration, social movements, demographic change and law. Change may be gradual or rapid and can benefit some groups while creating challenges for others."
+  },
+  {
+    "cls": "11",
+    "stream": "Arts",
+    "subject": "Psychology",
+    "title": "Meaning and goals of psychology",
+    "tags": "psychology behaviour mental processes description explanation prediction control",
+    "answer": "Psychology is the scientific study of behaviour and mental processes. Its commonly stated goals are to describe behaviour, explain why it occurs, predict when it may occur and apply knowledge to influence or improve outcomes. Psychological explanations should rely on systematic evidence rather than assumptions or stereotypes."
+  },
+  {
+    "cls": "11",
+    "stream": "Arts",
+    "subject": "Psychology",
+    "title": "Learning: meaning and types",
+    "tags": "psychology learning conditioning observation trial error reinforcement",
+    "answer": "Learning is a relatively lasting change in knowledge or behaviour that results from experience or practice. It can occur through trial and error, classical conditioning, operant conditioning, observation and insight. Feedback, motivation, attention and practice influence learning. Temporary changes caused only by fatigue or illness are not usually treated as learning."
+  },
+  {
+    "cls": "12",
+    "stream": "Arts",
+    "subject": "Psychology",
+    "title": "Memory: encoding storage and retrieval",
+    "tags": "psychology memory encoding storage retrieval forgetting",
+    "answer": "Memory involves encoding information, storing it over time and retrieving it when needed. Attention and meaningful organisation support encoding; rehearsal and connections with prior knowledge can support retention. Retrieval may involve recall or recognition. Forgetting can occur for several reasons, including weak encoding, interference and retrieval difficulty."
+  },
+  {
+    "cls": "12",
+    "stream": "Arts",
+    "subject": "Psychology",
+    "title": "Stress: causes and coping strategies",
+    "tags": "psychology stress coping problem focused emotion focused relaxation",
+    "answer": "Stress is a response that can arise when a person perceives demands as exceeding available resources. Sources may include academic pressure, relationships, health or financial concerns. Coping strategies include problem-focused action, seeking support, time planning, physical activity, relaxation and healthy sleep habits. Persistent or severe distress deserves support from a qualified professional."
+  },
+  {
+    "cls": "11",
+    "stream": "Arts",
+    "subject": "Philosophy",
+    "title": "Meaning and branches of philosophy",
+    "tags": "philosophy metaphysics epistemology ethics logic aesthetics",
+    "answer": "Philosophy examines fundamental questions about reality, knowledge, values, reasoning and human life. Metaphysics studies the nature of reality; epistemology examines knowledge and justification; ethics studies right and wrong; logic studies valid reasoning; and aesthetics considers beauty and art. Philosophical inquiry uses careful concepts, arguments and critical examination."
+  },
+  {
+    "cls": "11",
+    "stream": "Arts",
+    "subject": "Philosophy",
+    "title": "Knowledge and sources of knowledge",
+    "tags": "philosophy epistemology knowledge perception reason testimony memory",
+    "answer": "Epistemology is the branch of philosophy concerned with knowledge, belief and justification. Commonly discussed sources include perception, reasoning, memory, introspection and testimony. Each source can be useful but may also be mistaken or limited. A strong discussion distinguishes a claim from the evidence offered to support it."
+  },
+  {
+    "cls": "12",
+    "stream": "Arts",
+    "subject": "Philosophy",
+    "title": "Ethics: values and moral reasoning",
+    "tags": "philosophy ethics morality values duty consequences virtue",
+    "answer": "Ethics is the philosophical study of moral values, duties and conduct. Moral reasoning may consider consequences, duties and rights, or virtues and character. When analysing a dilemma, identify the stakeholders, relevant values, possible actions and likely effects, then justify a conclusion with clear reasons rather than merely stating a personal preference."
+  },
+  {
+    "cls": "12",
+    "stream": "Arts",
+    "subject": "Philosophy",
+    "title": "Indian philosophical traditions: overview",
+    "tags": "philosophy Indian traditions schools darshana knowledge liberation",
+    "answer": "Indian philosophy includes diverse traditions that investigate knowledge, reality, self, ethics and liberation. Classical discussions include the six commonly grouped orthodox systems—Nyaya, Vaisheshika, Samkhya, Yoga, Mimamsa and Vedanta—as well as Buddhist, Jain and other traditions. Each contains internal diversity; compare them through their specific arguments rather than treating them as one uniform view."
+  },
+  {
+    "cls": "11",
+    "stream": "Arts",
+    "subject": "Logic",
+    "title": "Proposition and argument",
+    "tags": "logic proposition statement premise conclusion argument",
+    "answer": "A proposition is a statement that can be assessed as true or false. An argument consists of premises offered in support of a conclusion. To analyse an argument, identify its conclusion, list the supporting premises and examine whether the premises provide adequate support. Questions, commands and exclamations are not ordinarily propositions."
+  },
+  {
+    "cls": "11",
+    "stream": "Arts",
+    "subject": "Logic",
+    "title": "Deductive and inductive reasoning",
+    "tags": "logic deductive inductive reasoning validity strength inference",
+    "answer": "Deductive reasoning aims to make the conclusion follow necessarily from the premises; a valid deductive argument cannot have true premises and a false conclusion. Inductive reasoning uses observations or evidence to support a probable conclusion. Inductive arguments are assessed by strength rather than deductive validity, and their conclusions may remain open to revision."
+  },
+  {
+    "cls": "12",
+    "stream": "Arts",
+    "subject": "Logic",
+    "title": "Fallacies in reasoning",
+    "tags": "logic fallacy ad hominem hasty generalisation false cause argument",
+    "answer": "A fallacy is an error in reasoning that weakens an argument. Examples include ad hominem (attacking the person instead of the claim), hasty generalisation (drawing a broad conclusion from too little evidence), false cause (assuming causation from sequence or correlation) and false dilemma (presenting only two choices when more exist). Identify the reasoning error and explain why it matters."
+  },
+  {
+    "cls": "12",
+    "stream": "Arts",
+    "subject": "Logic",
+    "title": "Syllogism: structure and validity",
+    "tags": "logic syllogism major premise minor premise conclusion validity",
+    "answer": "A categorical syllogism is a deductive argument made of two premises and a conclusion, using three terms. To test validity, examine the structure and distribution of terms rather than whether the conclusion sounds plausible. A valid form guarantees the conclusion if its premises are true; validity alone does not establish that the premises are actually true."
+  },
+  {
+    "cls": "11",
+    "stream": "Arts",
+    "subject": "Economics",
+    "title": "Basic economic problems: what, how and for whom",
+    "tags": "economics scarcity choice what how whom resources opportunity cost",
+    "answer": "Resources are scarce relative to human wants, so every economy faces choices. The basic problems are what goods and services to produce, how to produce them and for whom to produce them. These decisions involve allocation of resources, production methods and distribution of output. Opportunity cost is the next best alternative sacrificed when a choice is made."
+  },
+  {
+    "cls": "11",
+    "stream": "Arts",
+    "subject": "Economics",
+    "title": "Factors of production and their rewards",
+    "tags": "economics land labour capital entrepreneur rent wages interest profit",
+    "answer": "The traditional factors of production are land, labour, capital and entrepreneurship. Their commonly associated rewards are rent, wages, interest and profit respectively. In practice, production combines these inputs, and the categories help explain how income is generated and distributed."
+  },
+  {
+    "cls": "12",
+    "stream": "Arts",
+    "subject": "Economics",
+    "title": "Inflation: meaning, causes and effects",
+    "tags": "economics inflation price level demand pull cost push purchasing power",
+    "answer": "Inflation is a sustained rise in the general price level, not simply an increase in the price of one item. Demand-pull inflation can occur when aggregate demand rises faster than productive capacity; cost-push inflation can arise from higher input costs. Inflation reduces the purchasing power of money and affects households differently depending on income, savings and borrowing."
+  },
+  {
+    "cls": "12",
+    "stream": "Arts",
+    "subject": "Economics",
+    "title": "Unemployment: meaning and types",
+    "tags": "economics unemployment seasonal structural frictional cyclical disguised",
+    "answer": "Unemployment occurs when people who are willing and able to work at prevailing conditions cannot find work. Types commonly discussed include seasonal, frictional, structural, cyclical and disguised unemployment. The causes and appropriate remedies differ: skills development may address some structural gaps, while demand support may help during cyclical downturns."
+  },
+  {
+    "cls": "11",
+    "stream": "Arts",
+    "subject": "English",
+    "title": "Essay writing: structure and development",
+    "tags": "english essay introduction body conclusion thesis paragraphs",
+    "answer": "A clear essay has an introduction that establishes the topic and central idea, body paragraphs that develop distinct points with examples or evidence, and a conclusion that draws the discussion together. Use topic sentences, logical transitions and relevant vocabulary. Stay focused on the prompt and revise for clarity, grammar and repetition."
+  },
+  {
+    "cls": "12",
+    "stream": "Arts",
+    "subject": "English",
+    "title": "Poetry appreciation: theme imagery and tone",
+    "tags": "english poetry appreciation theme imagery figure speech tone rhyme",
+    "answer": "A poetry appreciation answer may discuss the poem's central theme, speaker, imagery, figures of speech, sound or rhyme, tone and message. Support each observation with a relevant word, phrase or example from the poem. Explain the effect of a poetic device instead of only naming it, and follow the format taught in class."
+  },
+  {
+    "cls": "11",
+    "stream": "Arts",
+    "subject": "Mathematics and Statistics",
+    "title": "Probability: basic concepts",
+    "tags": "mathematics statistics probability experiment outcome event sample space",
+    "answer": "Probability measures the likelihood of an event. For equally likely outcomes, P(A) = number of favourable outcomes divided by total number of outcomes. Probability lies between 0 and 1; an impossible event has probability 0 and a certain event has probability 1. Define the sample space carefully before counting outcomes."
+  },
+  {
+    "cls": "12",
+    "stream": "Arts",
+    "subject": "Mathematics and Statistics",
+    "title": "Correlation: meaning and interpretation",
+    "tags": "statistics correlation positive negative zero coefficient relationship",
+    "answer": "Correlation describes the direction and degree of association between two variables. Positive correlation means the variables tend to move together; negative correlation means one tends to increase as the other decreases; zero correlation indicates no linear association. Correlation does not by itself prove causation, and outliers can strongly affect the measured relationship."
+  }
+]
 ];
