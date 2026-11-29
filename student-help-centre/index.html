@@ -150,7 +150,7 @@ var entries=[
 ];
 if(Array.isArray(window.SMART_NOTES_EXTRA)) entries=entries.concat(window.SMART_NOTES_EXTRA);
 var subjectSelect=document.getElementById('subject'), streamSelect=document.getElementById('stream');
-var subjectsByStream={Commerce:['English','Economics','Book-Keeping & Accountancy','Organisation of Commerce and Management','Secretarial Practice','Mathematics and Statistics'],Arts:['English','Economics','History','Geography','Political Science','Sociology','Psychology','Philosophy','Mathematics and Statistics'],Science:['English','Physics','Chemistry','Biology','Mathematics and Statistics']};
+var subjectsByStream={Commerce:['English','English Literature','Economics','Book-Keeping & Accountancy','Organisation of Commerce and Management','Secretarial Practice','Mathematics and Statistics','Co-operation','Geography','Information Technology (Commerce)','Environmental Education','Occupational Orientation','Defence Studies'],Arts:['English','Economics','History','Geography','Political Science','Sociology','Psychology','Philosophy','Mathematics and Statistics'],Science:['English','Physics','Chemistry','Biology','Mathematics and Statistics']};
 function refreshSubjectOptions(){var previous=subjectSelect.value,list=subjectsByStream[streamSelect.value]||[];subjectSelect.innerHTML='<option value="all">All subjects</option>'+list.map(function(v){return '<option value="'+escapeHtml(v)+'">'+escapeHtml(v)+'</option>';}).join('');subjectSelect.value=list.indexOf(previous)>=0?previous:'all';}
 streamSelect.addEventListener('change',refreshSubjectOptions);refreshSubjectOptions();
 
