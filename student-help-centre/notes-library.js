@@ -320,4 +320,295 @@ window.SMART_NOTES_EXTRA = [
 {"cls":"11","stream":"Science","subject":"Chemistry","title":"Chapter guide: Nuclear Chemistry and Radioactivity","tags":"nuclear chemistry radioactivity alpha beta gamma half life fission fusion","answer":"Studies changes in atomic nuclei and spontaneous radiation from unstable nuclei. Learn alpha, beta and gamma radiation, radioactive decay, half-life, fission and fusion, and distinguish nuclear from ordinary chemical changes."},
 {"cls":"11","stream":"Science","subject":"Chemistry","title":"Chapter guide: Basic Principles of Organic Chemistry","tags":"organic chemistry carbon hybridisation functional groups isomerism nomenclature","answer":"Introduces carbon compounds, bonding and hybridisation, structural representation, classification, functional groups, homologous series, nomenclature, isomerism and basic reaction concepts."},
 {"cls":"11","stream":"Science","subject":"Chemistry","title":"Chapter guide: Hydrocarbons","tags":"hydrocarbons alkanes alkenes alkynes aromatic benzene substitution addition","answer":"Hydrocarbons contain carbon and hydrogen. Compare saturated alkanes, unsaturated alkenes and alkynes, and aromatic compounds such as benzene. Study nomenclature, preparation, characteristic reactions and uses."},
-{"cls":"11","stream":"Science","subject":"Chemistry","title":"Chapter guide: Chemistry in Everyday Life","tags":"chemistry everyday life medicines food cleansing agents chemicals","answer":"Connects chemical principles with everyday products, including selected substances used in medicines, food and cleansing. Learn their purposes, relevant chemical properties and safe, responsible use."}];
+{"cls":"11","stream":"Science","subject":"Chemistry","title":"Chapter guide: Chemistry in Everyday Life","tags":"chemistry everyday life medicines food cleansing agents chemicals","answer":"Connects chemical principles with everyday products, including selected substances used in medicines, food and cleansing. Learn their purposes, relevant chemical properties and safe, responsible use."},
+[
+  {
+    "cls": "11",
+    "stream": "Commerce",
+    "subject": "Book-Keeping & Accountancy",
+    "title": "Accounting equation and dual aspect concept",
+    "tags": "accounting equation assets liabilities capital owner equity dual aspect debit credit",
+    "answer": "The accounting equation is Assets = Capital + Liabilities. It expresses the fact that the resources of a business are financed either by the owner's claim (capital) or by outsiders' claims (liabilities). Every transaction has a dual effect, so the equation remains balanced. Example: when the owner introduces ₹50,000 cash, cash (asset) increases by ₹50,000 and capital also increases by ₹50,000."
+  },
+  {
+    "cls": "11",
+    "stream": "Commerce",
+    "subject": "Book-Keeping & Accountancy",
+    "title": "Rules of debit and credit",
+    "tags": "golden rules personal real nominal accounts debit credit",
+    "answer": "Under the traditional rules: Personal Account—debit the receiver and credit the giver; Real Account—debit what comes in and credit what goes out; Nominal Account—debit all expenses and losses and credit all incomes and gains. First identify the type of account, then apply its rule and record equal debit and credit amounts."
+  },
+  {
+    "cls": "11",
+    "stream": "Commerce",
+    "subject": "Book-Keeping & Accountancy",
+    "title": "Journal entries: cash purchase and credit sale",
+    "tags": "journal entry cash purchase credit sale purchases sales debtor creditor",
+    "answer": "For goods purchased for cash: debit Purchases Account and credit Cash Account. For goods sold on credit to a customer: debit the customer's Personal Account and credit Sales Account. The narration should briefly explain the transaction. Do not treat purchase of furniture or machinery as purchases of goods for resale; those are asset acquisitions."
+  },
+  {
+    "cls": "12",
+    "stream": "Commerce",
+    "subject": "Book-Keeping & Accountancy",
+    "title": "Partnership: meaning and essential features",
+    "tags": "partnership deed partners profit sharing mutual agency capital agreement",
+    "answer": "Partnership is a relationship between persons who agree to share the profits of a business carried on by all or any of them acting for all. Important features include an agreement, two or more persons, a lawful business, profit sharing and mutual agency. The partnership deed records agreed terms such as capital, profit-sharing ratio, interest and partner duties."
+  },
+  {
+    "cls": "12",
+    "stream": "Commerce",
+    "subject": "Book-Keeping & Accountancy",
+    "title": "Admission of a partner and new profit-sharing ratio",
+    "tags": "admission partner sacrificing ratio new profit sharing ratio goodwill",
+    "answer": "When a new partner is admitted, the existing partners usually sacrifice a part of their share in favour of the incoming partner. New ratio is the ratio in which all partners will share future profits. Sacrificing ratio = old share − new share for each sacrificing partner. Goodwill and revaluation adjustments are made according to the partnership agreement and the applicable accounting treatment."
+  },
+  {
+    "cls": "12",
+    "stream": "Commerce",
+    "subject": "Book-Keeping & Accountancy",
+    "title": "Retirement of a partner: gaining ratio",
+    "tags": "retirement partner gaining ratio goodwill revaluation settlement",
+    "answer": "On retirement, the remaining partners acquire the outgoing partner's share. Gaining ratio = new share − old share for each continuing partner. The gaining partners compensate for goodwill in the agreed manner. Assets and liabilities may be revalued, reserves and accumulated profits or losses are adjusted, and the retiring partner's final balance is settled as agreed."
+  },
+  {
+    "cls": "12",
+    "stream": "Commerce",
+    "subject": "Book-Keeping & Accountancy",
+    "title": "Non-profit organisation: receipts and payments account",
+    "tags": "non profit organisation NPO receipts payments cash basis income expenditure account",
+    "answer": "A Receipts and Payments Account is a summary of cash and bank transactions of a not-for-profit organisation during an accounting period. It records all receipts and payments, whether capital or revenue, and may include items relating to other periods. It starts with opening cash/bank balance and ends with closing cash/bank balance. It is prepared on a cash basis."
+  },
+  {
+    "cls": "11",
+    "stream": "Commerce",
+    "subject": "Organisation of Commerce and Management",
+    "title": "Forms of business organisation",
+    "tags": "sole trading partnership joint hindu family cooperative society company forms business",
+    "answer": "Common forms include sole trading concern, partnership, Joint Hindu Family business, co-operative society and joint stock company. They differ in ownership, formation, liability, continuity, control, capital and legal status. A suitable form depends on scale, resources, risk, need for expertise and the owners' objectives."
+  },
+  {
+    "cls": "11",
+    "stream": "Commerce",
+    "subject": "Organisation of Commerce and Management",
+    "title": "Sole trading concern: merits and limitations",
+    "tags": "sole proprietorship sole trader advantages disadvantages unlimited liability",
+    "answer": "A sole trading concern is owned, managed and controlled by one person. Merits include easy formation, quick decisions, direct motivation, secrecy and personal contact with customers. Limitations include limited capital, unlimited liability, dependence on one person and limited managerial capacity. It is often suitable for small businesses."
+  },
+  {
+    "cls": "12",
+    "stream": "Commerce",
+    "subject": "Organisation of Commerce and Management",
+    "title": "Principles of management",
+    "tags": "management principles unity command division work authority responsibility discipline",
+    "answer": "Management principles are broad guidelines for managerial decisions and action. Commonly studied principles include division of work, authority with responsibility, discipline, unity of command, unity of direction, subordination of individual interest, fair remuneration, scalar chain, order, equity, stability of tenure, initiative and esprit de corps. Apply each principle to a practical workplace example."
+  },
+  {
+    "cls": "12",
+    "stream": "Commerce",
+    "subject": "Organisation of Commerce and Management",
+    "title": "Functions of management",
+    "tags": "planning organising staffing directing coordinating controlling management functions",
+    "answer": "The main functions of management are planning, organising, staffing, directing and controlling. Planning sets objectives and courses of action; organising arranges tasks and resources; staffing obtains and develops people; directing guides and motivates employees; controlling compares actual performance with standards and takes corrective action. The functions are interrelated and continuous."
+  },
+  {
+    "cls": "12",
+    "stream": "Commerce",
+    "subject": "Organisation of Commerce and Management",
+    "title": "Marketing: meaning and marketing mix",
+    "tags": "marketing marketing mix 4Ps product price place promotion customer",
+    "answer": "Marketing is the process of identifying customer needs and creating, communicating and delivering value. The traditional marketing mix consists of Product, Price, Place and Promotion. Product concerns features and quality; Price concerns what the customer pays; Place concerns distribution and availability; Promotion communicates value through advertising, sales promotion, personal selling and public relations."
+  },
+  {
+    "cls": "11",
+    "stream": "Commerce",
+    "subject": "Secretarial Practice",
+    "title": "Meaning and importance of business correspondence",
+    "tags": "business correspondence letters communication enquiry order complaint adjustment",
+    "answer": "Business correspondence is written communication used by organisations with customers, suppliers, banks, government offices and other stakeholders. It creates a permanent record, communicates decisions clearly and supports professional relationships. A good business letter is clear, concise, courteous, complete, correct and written for a definite purpose."
+  },
+  {
+    "cls": "11",
+    "stream": "Commerce",
+    "subject": "Secretarial Practice",
+    "title": "Enquiry letter and quotation",
+    "tags": "enquiry letter quotation business letter price availability terms",
+    "answer": "An enquiry letter requests information about goods or services, such as price, quality, quantity, delivery, discount and payment terms. A reply may provide a quotation stating specifications, rates, taxes, delivery schedule, validity and conditions. Both letters should identify the subject clearly and use polite, precise language."
+  },
+  {
+    "cls": "12",
+    "stream": "Commerce",
+    "subject": "Secretarial Practice",
+    "title": "Company meetings: notice, agenda and minutes",
+    "tags": "company meeting notice agenda minutes chairman quorum resolution",
+    "answer": "A meeting is a formal gathering called to discuss and decide matters. A notice informs eligible participants about the date, time, place and business; an agenda lists the matters in order; minutes are the official written record of proceedings and decisions. Follow the applicable law, articles and prescribed notice periods; requirements vary with the type of meeting."
+  },
+  {
+    "cls": "12",
+    "stream": "Commerce",
+    "subject": "Secretarial Practice",
+    "title": "Types of company resolutions",
+    "tags": "ordinary resolution special resolution company meeting voting",
+    "answer": "An ordinary resolution is generally passed by a simple majority of votes cast by members entitled to vote, subject to the applicable law. A special resolution requires the prescribed higher majority and proper notice stating the intention to propose it as special. The exact procedure and voting threshold must be checked against the current Companies Act and rules."
+  },
+  {
+    "cls": "11",
+    "stream": "Commerce",
+    "subject": "Economics",
+    "title": "Utility and types of utility",
+    "tags": "utility total utility marginal utility economics satisfaction",
+    "answer": "Utility is the want-satisfying power of a commodity. Total Utility (TU) is the aggregate satisfaction from consuming a given quantity. Marginal Utility (MU) is the additional satisfaction from consuming one more unit. In the simple framework, MU is the change in TU when consumption increases by one unit. Utility is subjective and differs among consumers."
+  },
+  {
+    "cls": "11",
+    "stream": "Commerce",
+    "subject": "Economics",
+    "title": "Law of diminishing marginal utility",
+    "tags": "diminishing marginal utility MU total utility consumption economics",
+    "answer": "The Law of Diminishing Marginal Utility states that, other things remaining constant, as a consumer consumes successive units of a commodity, the marginal utility from each additional unit tends to decline. For example, the satisfaction from the first glass of water when thirsty may be greater than from the fourth. The law assumes continuous consumption and unchanged tastes and circumstances."
+  },
+  {
+    "cls": "12",
+    "stream": "Commerce",
+    "subject": "Economics",
+    "title": "Gross Domestic Product and National Income",
+    "tags": "GDP national income domestic product factor income depreciation net factor income",
+    "answer": "GDP measures the market value of final goods and services produced within a country's domestic territory during a period. National Income is commonly expressed as Net National Product at factor cost in the traditional national-income framework. Moving from domestic to national measures requires net factor income from abroad; moving from gross to net requires deducting depreciation; market-price and factor-cost measures differ by net indirect taxes. State the convention used in the question."
+  },
+  {
+    "cls": "12",
+    "stream": "Commerce",
+    "subject": "Economics",
+    "title": "Fiscal policy: taxation and government expenditure",
+    "tags": "fiscal policy government taxation public expenditure budget demand",
+    "answer": "Fiscal policy uses government taxation, expenditure and borrowing to influence economic activity. Higher public spending or lower taxes can support demand during a slowdown, while lower spending or higher taxes can help restrain excessive demand. Policy choices also affect public services, income distribution, employment and the budget deficit."
+  },
+  {
+    "cls": "11",
+    "stream": "Commerce",
+    "subject": "Mathematics and Statistics",
+    "title": "Simple interest and compound interest",
+    "tags": "simple interest compound interest principal rate time amount mathematics",
+    "answer": "Simple Interest (SI) is calculated on the original principal: SI = (P × R × T)/100 when rate is annual and time is in years. Amount = P + SI. Compound Interest (CI) is calculated on principal plus accumulated interest. For annual compounding, Amount = P(1 + R/100)^T and CI = Amount − P. Match the time period and rate period before substituting values."
+  },
+  {
+    "cls": "11",
+    "stream": "Commerce",
+    "subject": "Mathematics and Statistics",
+    "title": "Measures of central tendency: mean median mode",
+    "tags": "mean median mode average central tendency statistics",
+    "answer": "Mean is the arithmetic average, found by dividing the sum of observations by their number. Median is the middle value after arranging data in order; for an even number of observations it is the average of the two middle values. Mode is the value occurring most frequently. Mean uses all observations but is sensitive to extremes; median is useful for skewed data; mode identifies the most common value."
+  },
+  {
+    "cls": "12",
+    "stream": "Commerce",
+    "subject": "Mathematics and Statistics",
+    "title": "Time series: components and trend",
+    "tags": "time series trend seasonal cyclical irregular variation statistics",
+    "answer": "A time series is a set of observations recorded in chronological order, usually at equal time intervals. Its commonly studied components are trend (long-term direction), seasonal variation (regular within-year pattern), cyclical variation (multi-year business-cycle movement) and irregular variation (unpredictable events). Analysis helps describe past patterns and support cautious forecasting."
+  },
+  {
+    "cls": "12",
+    "stream": "Commerce",
+    "subject": "Mathematics and Statistics",
+    "title": "Index numbers: meaning and uses",
+    "tags": "index numbers price index cost living consumer price index base year",
+    "answer": "An index number measures the relative change in a variable or group of variables compared with a base period, usually expressed with the base set to 100. Price indices help track price-level changes; quantity and value indices track other changes. Choose a suitable base year, representative items and weights. An index is a summary measure, not a direct measure of every individual's experience."
+  },
+  {
+    "cls": "11",
+    "stream": "Commerce",
+    "subject": "Co-operation",
+    "title": "Meaning and principles of co-operation",
+    "tags": "cooperation co-operative society voluntary membership democratic control mutual help",
+    "answer": "Co-operation is a form of organisation in which people voluntarily work together to meet common economic or social needs. A co-operative society is generally based on open and voluntary membership, democratic member control, member economic participation, autonomy, education, co-operation among co-operatives and concern for community. Its primary purpose is member service rather than maximising returns for outside investors."
+  },
+  {
+    "cls": "11",
+    "stream": "Commerce",
+    "subject": "Co-operation",
+    "title": "Types of co-operative societies",
+    "tags": "cooperative credit consumer producer marketing housing farming society",
+    "answer": "Common types include consumer co-operatives that supply goods to members, producer co-operatives that support small producers, marketing co-operatives that help sell members' output, credit co-operatives that provide savings and loans, housing co-operatives that support members' housing needs and farming co-operatives that enable shared agricultural services. Their exact structure depends on applicable law."
+  },
+  {
+    "cls": "12",
+    "stream": "Commerce",
+    "subject": "Co-operation",
+    "title": "Role of co-operative banks",
+    "tags": "cooperative banks rural credit deposits loans agriculture banking",
+    "answer": "Co-operative banks mobilise savings and provide credit to members and other eligible customers under the applicable regulatory framework. They can support agriculture, small businesses and local communities, particularly where local knowledge matters. Their effectiveness depends on sound governance, prudent lending, recovery, transparency and regulatory compliance."
+  },
+  {
+    "cls": "11",
+    "stream": "Commerce",
+    "subject": "Information Technology (Commerce)",
+    "title": "Computer hardware and software",
+    "tags": "information technology computer hardware software input output storage operating system",
+    "answer": "Hardware refers to the physical components of a computer, such as the CPU, keyboard, monitor, memory and storage devices. Software is the set of programs and instructions that direct hardware. System software, including the operating system, manages computer resources; application software helps users perform tasks such as word processing, spreadsheets and accounting."
+  },
+  {
+    "cls": "12",
+    "stream": "Commerce",
+    "subject": "Information Technology (Commerce)",
+    "title": "Cyber safety: passwords, phishing and data protection",
+    "tags": "cyber safety password phishing malware privacy data protection internet",
+    "answer": "Use long, unique passwords or passphrases and enable multi-factor authentication where available. Phishing messages try to trick users into revealing information or opening harmful links; verify the sender and destination before clicking. Keep software updated, back up important files, limit personal information shared online and never disclose OTPs or banking credentials."
+  },
+  {
+    "cls": "11",
+    "stream": "Commerce",
+    "subject": "Geography",
+    "title": "Resources and sustainable development",
+    "tags": "geography resources sustainable development conservation renewable nonrenewable",
+    "answer": "Resources are materials, energy or services that people can use. They may be renewable or non-renewable, but even renewable resources can be depleted if used faster than they regenerate. Sustainable development seeks to meet present needs while protecting the ability of future generations to meet theirs through conservation, efficient use and fair access."
+  },
+  {
+    "cls": "12",
+    "stream": "Commerce",
+    "subject": "Geography",
+    "title": "Population distribution and migration",
+    "tags": "geography population distribution density migration push pull factors",
+    "answer": "Population distribution describes how people are spread across an area; population density expresses the number of people per unit area. Migration is movement from one place to another, temporarily or permanently. Push factors may include lack of jobs or environmental stress; pull factors may include employment, education and safety. Migration affects both origin and destination regions."
+  },
+  {
+    "cls": "11",
+    "stream": "Commerce",
+    "subject": "English",
+    "title": "Formal letter and email writing",
+    "tags": "english formal letter email format subject salutation closing",
+    "answer": "A formal letter or email should state its purpose clearly. Include an appropriate recipient, subject line, salutation, concise opening, logically organised details and a polite closing. Use a professional tone, correct names and dates, and check spelling before sending. Follow the exact format prescribed by the teacher or examination question."
+  },
+  {
+    "cls": "12",
+    "stream": "Commerce",
+    "subject": "English",
+    "title": "Reading comprehension: answering with evidence",
+    "tags": "english comprehension inference evidence summary reading",
+    "answer": "Read the passage once for its overall meaning and again to locate details relevant to each question. Answer in your own words unless the question asks for a quotation. Support inferences with clues from the passage, distinguish the author's view from your own and keep answers focused on the marks and word limit."
+  },
+  {
+    "cls": "11",
+    "stream": "Commerce",
+    "subject": "English",
+    "title": "Summary writing: main idea and concise expression",
+    "tags": "english summary précis main idea concise writing",
+    "answer": "Identify the central idea and essential supporting points. Remove repetition, examples and minor details without changing the meaning. Write in a logical order using your own words, avoid adding opinions and respect the word limit. A good summary is accurate, coherent and substantially shorter than the original passage."
+  },
+  {
+    "cls": "11",
+    "stream": "Commerce",
+    "subject": "Environmental Education",
+    "title": "Environmental education and sustainable living",
+    "tags": "environment education sustainability conservation biodiversity pollution",
+    "answer": "Environmental education develops understanding of ecosystems, natural resources, pollution and human impacts. Sustainable living involves reducing waste, conserving water and energy, protecting biodiversity, choosing responsible consumption and participating in community action. Recommendations should be practical and based on observed local conditions."
+  },
+  {
+    "cls": "12",
+    "stream": "Commerce",
+    "subject": "Environmental Education",
+    "title": "Solid waste management: segregation and the 3Rs",
+    "tags": "solid waste management segregation reduce reuse recycle wet dry waste",
+    "answer": "Solid waste management begins with reducing waste at source and separating it into suitable categories. Wet biodegradable waste can often be composted; clean dry recyclables can be channelled to authorised recovery systems; hazardous and sanitary waste require safe separate handling. The 3Rs—Reduce, Reuse and Recycle—help conserve resources and reduce landfill pressure."
+  }
+]
+];
