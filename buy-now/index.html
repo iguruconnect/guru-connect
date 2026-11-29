@@ -1667,7 +1667,7 @@ function helplinePlanDetails(p){
  const n=String(p.title||'').toUpperCase().replace(/[^A-Z0-9]+/g,' ').trim();
  const plans={
  'FREE PLAN':{features:'Ask any 1 question on 1 particular topic from 1 chapter of 1 subject (doubt or concept explanation).',eligibility:'Register on our website, submit your College ID and Aadhaar Number for verification, and submit your generated ID card through the official GURU CONNECT helpdesk.',conditions:'Available only once per applicant. Restricted to 1 specific topic/chapter/subject session.'},
- 'PRIME PLAN':{features:'Regular weekly classes (1 topic per week). The entire syllabus is covered systematically. Stay in regular touch with subject experts for the entire academic year. Complimentary SMART NOTES BASIC: 10 questions per month for one selected subject, activated after Admin confirms the paid Helpline membership. The benefit remains active only while PRIME PLAN is active.',validity:'From registration date to the forthcoming year’s 10th February (Class 12) or 31st March (Class 11).',conditions:'Missed sessions cannot be reclaimed, re-explained, or compensated.'},
+ 'PRIME PLAN':{features:'Regular weekly classes (1 topic per week). The entire syllabus is covered systematically. Stay in regular touch with subject experts for the entire academic year. Complimentary SMART NOTES BASIC: 3 questions per month for one selected subject, activated after Admin confirms the paid Helpline membership. The benefit remains active only while PRIME PLAN is active.',validity:'From registration date to the forthcoming year’s 10th February (Class 12) or 31st March (Class 11).',conditions:'Missed sessions cannot be reclaimed, re-explained, or compensated.'},
  'PRO PLAN':{features:'Guaranteed session (1 question of 1 topic of 1 chapter). Duration: 25 to 30 minutes.',validity:'Up to 10th February (Class 12) / 31st March (Class 11).'},
  'PREMIUM PLAN':{features:'Guaranteed weekly 1 session for your preferred 1 question/topic/chapter/subject to learn, clear doubts, and get guidance. Complimentary SMART NOTES BASIC: 10 questions per month for one selected subject, activated after Admin confirms the paid Helpline membership. The benefit remains active only while PREMIUM PLAN is active.',validity:'Up to 10th February (Class 12) / 31st March (Class 11).'},
  'GENX PLAN':{features:'Includes 5 PRO sessions and all Pro Plan features.',conditions:'Cannot be clubbed, transferred, or shared with another person.'},
@@ -1678,9 +1678,9 @@ function openProductDetails(p){
  const plan=p.category==='helpline'?helplinePlanDetails(p):null;
  const smartName=String(p.title||'').toUpperCase();
  const smartPlan=p.category==='smart_notes'?({
-  'SMART NOTES BASIC':{questions:10,features:'Standard, well-structured answers prepared by the GURU CONNECT Subject Expert Team.'},
-  'SMART NOTES PLUS':{questions:20,features:'Detailed structured answers with explanations, examples and key points.'},
-  'SMART NOTES PRO':{questions:30,features:'Comprehensive, exam-oriented answers with step-by-step explanations, examples, key points, and tables/diagrams wherever suitable.'}
+  'SMART NOTES BASIC':{questions:3,features:'Standard, well-structured answers prepared by the GURU CONNECT Subject Expert Team.'},
+  'SMART NOTES PLUS':{questions:6,features:'Detailed structured answers with explanations, examples and key points.'},
+  'SMART NOTES PRO':{questions:10,features:'Comprehensive, exam-oriented answers with step-by-step explanations, examples, key points, and tables/diagrams wherever suitable.'}
  }[smartName]||null):null;
  let blocks='<p>'+esc((smartPlan&&smartPlan.features)||(plan&&plan.features)||p.description||productIntro(p))+'</p>';
  if(smartPlan){blocks+='<h3>Included features</h3><ul><li>'+smartPlan.questions+' individual questions per month</li><li>One selected subject per membership</li><li>One-month validity from Admin payment activation</li><li>Up to 3 questions may be submitted in one request; each distinct question counts separately</li><li>Unused questions expire at the end of the membership period</li><li>Additional subjects require separate memberships</li></ul><h3>Monthly price</h3><p><b>'+money(p.price_inr)+' per subject / month</b></p>';}
