@@ -100,7 +100,7 @@ body{background:#f3f5f8!important;color:var(--ink)!important;font-family:Arial,H
 <div class="field"><label for="subject">Subject</label><select id="subject"><option value="all">All subjects</option></select></div>
 </div>
 <div class="searchrow"><input id="question" type="search" placeholder="Type your question or a topic (e.g. national income)"><button class="btn" id="searchBtn" type="button">Search answers</button></div>
-<div class="usage"><span id="usageText">Free access: 5 searches per day on this browser</span><span>No account needed</span></div>
+<div class="usage"><span id="usageText">Free topic search · No account needed</span><span>No account needed</span></div>
 <div class="status" id="searchStatus" aria-live="polite"></div>
 <div class="results" id="results"><div class="empty">Try searching a topic such as “national income”, “GDP”, “journal entry”, “electric field” or “photosynthesis”.</div></div>
 <div class="callout">Study support note: These are independently written learning explanations, not official Board answers. Always check your current Maharashtra State Board syllabus, prescribed textbook and teacher's instructions.</div>
@@ -156,7 +156,7 @@ streamSelect.addEventListener('change',refreshSubjectOptions);refreshSubjectOpti
 
 function count(key){try{return Number(localStorage.getItem(key)||0)}catch(e){return 0}}
 function setCount(key,n){try{localStorage.setItem(key,String(n))}catch(e){}}
-function updateUsage(){document.getElementById('usageText').textContent='Free searches used: '+count(SEARCH_KEY)+' / '+LIMIT_SEARCH+' today';document.getElementById('projectUsage').textContent='EVS drafts used: '+count(PROJECT_KEY)+' / '+LIMIT_PROJECT+' today';}
+function updateUsage(){document.getElementById('usageText').textContent='Free topic search · No account needed';document.getElementById('projectUsage').textContent='EVS drafts used: '+count(PROJECT_KEY)+' / '+LIMIT_PROJECT+' today';}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function editDistance(a,b){
  if(Math.abs(a.length-b.length)>1)return 2;
