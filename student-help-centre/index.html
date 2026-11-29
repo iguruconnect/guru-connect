@@ -180,8 +180,8 @@ body{background:#f3f5f8!important;color:var(--ink)!important;font-family:Arial,H
 <body>
 <header class="top"><div class="nav"><a class="brand" href="/index.html"><img src="/guru-connect-brand.png" alt="GURU CONNECT"></a><div class="navlinks"><a class="library-link" href="#doubt-panel">Customised Smart Notes</a><a href="/index.html">Website Home</a><a class="premium" href="#smartNotesMemberLogin" id="snMemberLoginToggle">Student Member Login</a></div></div></header>
 <main class="wrap">
-<section class="hero"><div class="eyebrow">Learn • Connect • Grow</div><h1>Customised Smart Notes on Request</h1><p><strong style='color:#f97316'>by GURU CONNECT</strong> · Your questions. Our Subject Expert Team. Personalised study support.</p><p>Submit up to three questions and receive subject-specific study material prepared by our team.</p><div class="pills"><span class="pill">Maharashtra HSC XI–XII</span><span class="pill">College EVS Projects</span><span class="pill">No registration for free access</span></div></section>
-<section class="panel hidden" id="smartNotesMemberLogin" style="margin-top:16px;border:1px solid #f5b06b;border-top:5px solid #f47b20;box-shadow:0 8px 24px #102f6012">
+<section class="hero"><div class="eyebrow">Learn • Connect • Grow</div><h1>Customised Smart Notes on Request</h1><p><strong style='color:#f97316'>by GURU CONNECT</strong> · Your questions. Our Subject Expert Team. Personalised study support.</p><p>Submit up to three questions after signing in with an active, paid GURU CONNECT Student Smart Notes membership.</p><div class="pills"><span class="pill">Maharashtra HSC XI–XII</span><span class="pill">College EVS Projects</span><span class="pill">Active paid student membership required</span></div></section>
+<section class="panel" id="smartNotesMemberLogin" style="margin-top:16px;border:1px solid #f5b06b;border-top:5px solid #f47b20;box-shadow:0 8px 24px #102f6012">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><h2 style="margin:0;color:#102f60">Smart Notes Student Login</h2><p class="intro" style="margin:6px 0 0">Login with your registered GURU CONNECT student email and password to check your Smart Notes membership.</p></div><a class="btn light" href="/buy-now/index.html">BUY SMART NOTES PLAN</a></div>
 <form id="snMemberLoginForm" style="max-width:520px;margin-top:16px">
 <div class="field"><label for="snMemberEmail">Registered Email *</label><input id="snMemberEmail" type="email" autocomplete="username" required placeholder="Enter your registered email"></div>
@@ -192,9 +192,9 @@ body{background:#f3f5f8!important;color:var(--ink)!important;font-family:Arial,H
 <button class="btn light hidden" type="button" id="snMemberLogout" style="margin-top:10px">LOG OUT</button>
 </section>
 <div class="tabs" role="tablist"><button class="tab active" id="tab-doubt" type="button">HSC Doubt Solver</button><button class="tab" id="tab-evs" type="button">College EVS Project Assistant</button></div>
-<section class="panel" id="doubt-panel">
+<section class="panel hidden" id="doubt-panel">
 <h2>Customised Smart Notes on Request</h2>
-<p class="intro">Submit up to three questions from the same subject. Our Subject Expert Team will prepare the answers and send the completed study material to your WhatsApp or email.</p>
+<p class="intro">Available only to approved GURU CONNECT students with an active, paid Smart Notes membership (BASIC ₹99/month or PREMIUM ₹199/month). Our Subject Expert Team will prepare the answers and send the completed study material to your WhatsApp or email.</p>
 <form id="smartNotesForm" novalidate>
 <div class="field" style="margin-bottom:12px"><label for="studentName">Student Name *</label><input id="studentName" maxlength="120" autocomplete="name" required placeholder="Enter your full name"></div>
 <div class="filters">
@@ -266,8 +266,10 @@ function submitSmartNotes(e){
  if(!form.reportValidity())return;
  var rawPhone=document.getElementById('studentPhone').value.trim();var localPhone=rawPhone.replace(/[^0-9]/g,'');var countryCode=document.getElementById('studentCountryCode').value||'+91';if(localPhone.startsWith('00'))localPhone=localPhone.slice(2);if(localPhone.startsWith('0')&&localPhone.length===11)localPhone=localPhone.slice(1);var fullPhone;if(localPhone.startsWith(countryCode.replace(/[^0-9]/g,''))&&localPhone.length>10){fullPhone=localPhone;}else if(countryCode==='+91'&&localPhone.length===10){fullPhone='91'+localPhone;}else{fullPhone=countryCode.replace(/[^0-9]/g,'')+localPhone;}if(fullPhone.length<8||fullPhone.length>15){status.textContent='Please enter a valid WhatsApp number with country code.';return;}var payload={student_name:document.getElementById('studentName').value.trim(),whatsapp_phone:'+'+fullPhone,student_email:document.getElementById('studentEmail').value.trim(),course_standard:document.getElementById('classLevel').value,stream:streamSelect.value,subject:subjectSelect.value,question_1:document.getElementById('question').value.trim(),question_2:document.getElementById('question2').value.trim(),question_3:document.getElementById('question3').value.trim(),website:document.getElementById('website').value};
  if(!payload.subject){status.textContent='Please select your subject.';return;}
- btn.disabled=true;btn.textContent='SUBMITTING REQUEST…';status.textContent='Submitting your request securely…';confirm.innerHTML='';
- fetch('https://hzqqswrnawrfgufbxgay.supabase.co/functions/v1/gc-smart-notes-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_Oc5HvqDpisv76XrdsyFhiw_IpostIDu'},body:JSON.stringify(payload)})
+ btn.disabled=true;btn.textContent='SUBMITTING REQUEST…';status.textContent='Checking your paid membership…';confirm.innerHTML='';
+ var memberClient=window.gcSmartNotesClient;
+ if(!memberClient){status.textContent='Please sign in with your active paid Smart Notes membership.';btn.disabled=false;btn.textContent='Submit Smart Notes Request';return;}
+ memberClient.auth.getSession().then(function(sessionResult){var token=sessionResult.data&&sessionResult.data.session&&sessionResult.data.session.access_token;if(!token)throw new Error('Please sign in with your active paid Smart Notes membership.');status.textContent='Submitting your request securely…';return fetch('https://hzqqswrnawrfgufbxgay.supabase.co/functions/v1/gc-smart-notes-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_Oc5HvqDpisv76XrdsyFhiw_IpostIDu','Authorization':'Bearer '+token},body:JSON.stringify(payload)});})
  .then(function(r){return r.json().then(function(d){if(!r.ok||!d.success)throw new Error(d.message||'Your request could not be submitted. Please try again.');return d;});})
  .then(function(d){status.textContent='';confirm.innerHTML='<div class="sn-popup-backdrop" role="presentation"><section class="sn-popup-box" role="dialog" aria-modal="true" aria-labelledby="snPopupTitle"><div class="sn-popup-top"><span>GURU CONNECT</span><span>SMART NOTES</span></div><div class="sn-popup-band">REQUEST ACKNOWLEDGEMENT</div><div class="sn-popup-content"><div class="sn-popup-check">✓</div><h3 id="snPopupTitle">Your Request Has Been Received!</h3><p class="sn-popup-thanks">Thank you, <b>'+escapeHtml(payload.student_name)+'</b>. Your Smart Notes request has been successfully submitted to GURU CONNECT.</p><div class="sn-popup-ref"><small>YOUR REQUEST REFERENCE</small><strong>'+escapeHtml(d.reference_number)+'</strong></div><div class="sn-popup-detail"><span>SUBJECT</span><b>'+escapeHtml(payload.subject)+'</b></div><div class="sn-popup-detail"><span>COURSE / STANDARD</span><b>'+escapeHtml(payload.course_standard)+'</b></div><div class="sn-popup-next"><b>WHAT HAPPENS NEXT?</b><p>Your request has been forwarded to our Subject Expert Team. Our team will prepare the customised study material and contact you when it is ready for dispatch.</p></div><div class="sn-popup-email">'+(d.student_email_sent?'✓ Acknowledgement email sent to '+escapeHtml(payload.student_email):'Your request is saved. The acknowledgement email could not be sent at this moment.')+'</div><p class="sn-popup-note">Please keep your Request Reference for future communication.</p><button type="button" class="sn-popup-close" onclick="document.getElementById(\'smartNotesConfirmation\').innerHTML=\'\'">CLOSE</button></div></section></div>';form.reset();refreshSubjectOptions();})
  .catch(function(err){status.textContent=err.message||'Unable to submit your request. Please try again.';})
@@ -317,14 +319,15 @@ updateUsage();
 })();
 </script>
 <script id="gc-smart-notes-student-member-login">(function(){
- var box=document.getElementById('smartNotesMemberLogin'),toggle=document.getElementById('snMemberLoginToggle');
- if(toggle)toggle.addEventListener('click',function(){box.classList.toggle('hidden');if(!box.classList.contains('hidden'))box.scrollIntoView({behavior:'smooth',block:'start'});});
+ var box=document.getElementById('smartNotesMemberLogin');
+ var doubtPanel=document.getElementById('doubt-panel');
  var client=supabase.createClient('https://hzqqswrnawrfgufbxgay.supabase.co','sb_publishable_Oc5HvqDpisv76XrdsyFhiw_IpostIDu',{auth:{persistSession:true,autoRefreshToken:true}});
+ window.gcSmartNotesClient=client;
  var form=document.getElementById('snMemberLoginForm'),status=document.getElementById('snMemberLoginStatus'),logout=document.getElementById('snMemberLogout'),submit=document.getElementById('snMemberLoginSubmit');
  function showActive(profile){
    var expiry=profile.smart_notes_valid_until?new Date(profile.smart_notes_valid_until+'T00:00:00').toLocaleDateString('en-IN'):'Not available';
    status.innerHTML='<strong style="color:#16834b">✓ Smart Notes membership active</strong><br><b>'+String(profile.smart_notes_plan||'Smart Notes Member').replace(/[&<>"]/g,'')+'</b> · Valid until '+expiry+'. Your customised study material is prepared by the GURU CONNECT Subject Expert Team.';
-   logout.classList.remove('hidden');form.classList.add('hidden');
+   logout.classList.remove('hidden');form.classList.add('hidden');doubtPanel.classList.remove('hidden');doubtPanel.scrollIntoView({behavior:'smooth',block:'start'});
  }
  form.addEventListener('submit',async function(e){
    e.preventDefault();submit.disabled=true;submit.textContent='CHECKING LOGIN…';status.textContent='Verifying your student account…';
@@ -342,7 +345,7 @@ updateUsage();
    }catch(err){status.textContent=err.message||'Unable to sign in. Please try again.';try{await client.auth.signOut({scope:'local'})}catch(_){}}
    finally{submit.disabled=false;submit.textContent='LOGIN TO SMART NOTES'}
  });
- logout.addEventListener('click',async function(){await client.auth.signOut({scope:'local'});form.reset();form.classList.remove('hidden');logout.classList.add('hidden');status.textContent='You have been logged out.'});
+ logout.addEventListener('click',async function(){await client.auth.signOut({scope:'local'});form.reset();form.classList.remove('hidden');logout.classList.add('hidden');doubtPanel.classList.add('hidden');status.textContent='You have been logged out.'});
 })();</script>
 </body>
 </html>
