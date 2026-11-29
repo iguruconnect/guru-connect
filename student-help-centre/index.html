@@ -162,11 +162,11 @@ function doSearch(){
  var out=document.getElementById('results'), status=document.getElementById('searchStatus');
  if(!q){status.textContent='Please type a question or topic first.';return}
  if(count(SEARCH_KEY)>=LIMIT_SEARCH){status.textContent='Your free daily search limit has been reached on this browser. Please try again tomorrow.';return}
- var terms=q.replace(/[^a-z0-9\\s]/g,' ').split(/\\s+/).filter(function(x){return x.length>2});
+ var terms=q.replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(function(x){return x.length>2});
  var pool=entries.filter(function(e){return e.cls===cls&&(e.stream===stream||stream==='Arts'&&e.subject==='English')&&(subject==='all'||e.subject===subject)});
  var matches=pool.map(function(e){
-   var hay=(e.title+' '+e.tags+' '+e.answer).toLowerCase().replace(/[^a-z0-9\\s]/g,' ');
-   var words=hay.split(/\\s+/);var score=0;
+   var hay=(e.title+' '+e.tags+' '+e.answer).toLowerCase().replace(/[^a-z0-9\s]/g,' ');
+   var words=hay.split(/\s+/);var score=0;
    terms.forEach(function(t){
      var found=words.some(function(w){return w.indexOf(t)>=0||t.indexOf(w)>=0||(Math.min(w.length,t.length)>=4&&editDistance(w,t)<=1)});
      if(found)score++;
