@@ -97,7 +97,7 @@ body{background:#f3f5f8!important;color:var(--ink)!important;font-family:Arial,H
 <div class="filters">
 <div class="field"><label for="classLevel">Class</label><select id="classLevel"><option value="12">HSC Class XII</option><option value="11">HSC Class XI</option></select></div>
 <div class="field"><label for="stream">Stream</label><select id="stream"><option>Commerce</option><option>Science</option><option>Arts</option></select></div>
-<div class="field"><label for="subject">Subject</label><select id="subject"><option value="all">All subjects</option><option>Economics</option><option>Book-Keeping & Accountancy</option><option>Physics</option><option>Chemistry</option><option>Biology</option><option>English</option></select></div>
+<div class="field"><label for="subject">Subject</label><select id="subject"><option value="all">All subjects</option></select></div>
 </div>
 <div class="searchrow"><input id="question" type="search" placeholder="Type your question or a topic (e.g. national income)"><button class="btn" id="searchBtn" type="button">Search answers</button></div>
 <div class="usage"><span id="usageText">Free access: 5 searches per day on this browser</span><span>No account needed</span></div>
@@ -124,6 +124,7 @@ body{background:#f3f5f8!important;color:var(--ink)!important;font-family:Arial,H
 <div class="premiumbox"><div><h3>Already a GURU CONNECT Premium Student?</h3><p>Use your existing GURU CONNECT account to sign in. Premium-only access and saved project history will be connected after the membership check is safely integrated.</p></div><a class="btn secondary" href="/login.html">Sign in</a></div>
 <div class="footer">GURU CONNECT · Learn • Connect • Grow<br>Independent study support. Verify course-specific requirements with your college or Board.</div>
 </main>
+<script src="/student-help-centre/notes-library.js"></script>
 <script>
 (function(){
 'use strict';
@@ -147,6 +148,13 @@ var entries=[
 {cls:'11',stream:'Science',subject:'Physics',title:'Why do passengers move forward when a moving bus stops suddenly?',tags:'inertia motion newton first law',answer:'This happens due to inertia of motion. Before the bus stops, the passenger’s body is moving with the bus. When the bus stops suddenly, the part of the body in contact with the bus stops first, but the upper body tends to continue in its state of motion.\\n\\nNewton’s first law explains that an object continues in its state of rest or uniform straight-line motion unless acted upon by an external unbalanced force.'},
 {cls:'12',stream:'Arts',subject:'English',title:'How should I expand a short point into an exam-style answer?',tags:'english writing answer expansion exam',answer:'Begin with a direct opening sentence that answers the question. Explain the main idea in two or three connected points, add a relevant example where suitable, and close with a short concluding sentence.\\n\\nAvoid repeating the same idea in different words. Use clear paragraphs, subject-specific vocabulary and the word limit or marks guidance given by your teacher.'}
 ];
+if(Array.isArray(window.SMART_NOTES_EXTRA)) entries=entries.concat(window.SMART_NOTES_EXTRA);
+var subjectSelect=document.getElementById('subject'), streamSelect=document.getElementById('stream');
+var subjectsByStream={Commerce:['English','Economics','Book-Keeping & Accountancy','Organisation of Commerce and Management','Secretarial Practice','Mathematics and Statistics'],Arts:['English','Economics','History','Geography','Political Science','Sociology','Psychology','Philosophy','Mathematics and Statistics'],Science:['English','Physics','Chemistry','Biology','Mathematics and Statistics']};
+function refreshSubjectOptions(){var previous=subjectSelect.value,list=subjectsByStream[streamSelect.value]||[];subjectSelect.innerHTML='<option value="all">All subjects</option>'+list.map(function(v){return '<option value="'+escapeHtml(v)+'">'+escapeHtml(v)+'</option>';}).join('');subjectSelect.value=list.indexOf(previous)>=0?previous:'all';}
+streamSelect.addEventListener('change',refreshSubjectOptions);refreshSubjectOptions();
+
+if(Array.isArray(window.SMART_NOTES_EXTRA)) entries=entries.concat(window.SMART_NOTES_EXTRA);
 function count(key){try{return Number(localStorage.getItem(key)||0)}catch(e){return 0}}
 function setCount(key,n){try{localStorage.setItem(key,String(n))}catch(e){}}
 function updateUsage(){document.getElementById('usageText').textContent='Free searches used: '+count(SEARCH_KEY)+' / '+LIMIT_SEARCH+' today';document.getElementById('projectUsage').textContent='EVS drafts used: '+count(PROJECT_KEY)+' / '+LIMIT_PROJECT+' today';}
