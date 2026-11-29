@@ -1988,7 +1988,7 @@ window.gcLoadSmartNotesRequests = async function(){
    const date=r.created_at?new Date(r.created_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'})+' IST':'—';
    const updated=r.updated_at?new Date(r.updated_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'})+' IST':'—';
    const qs=[r.question_1,r.question_2,r.question_3].filter(Boolean).map((v,i)=>'<div class="snQuestion"><b>Question '+(i+1)+'</b><div>'+esc(v)+'</div></div>').join('');
-   const digits=String(r.whatsapp_phone||'').replace(/[^0-9]/g,'');
+   let digits=String(r.whatsapp_phone||'').replace(/[^0-9]/g,'');if(digits.startsWith('00'))digits=digits.slice(2);if(digits.length===10)digits='91'+digits;if(digits.length===11&&digits.startsWith('0'))digits='91'+digits.slice(1);if(digits.length===12&&digits.startsWith('91')){}else if(digits.length>12&&digits.startsWith('91')){}else if(digits.length===10)digits='91'+digits;
    const wa='https://wa.me/'+digits+'?text='+encodeURIComponent('Hello '+r.student_name+', regarding your GURU CONNECT Smart Notes request. Reference: '+r.id);
    const events=histories.filter(x=>String(x.request_id)===String(r.id));
    const timeline=events.length?events.map(x=>'<div class="snTimelineItem"><b>'+esc(x.action.replace(/_/g,' '))+'</b><span>'+esc(new Date(x.changed_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}))+' IST</span>'+(x.admin_remark?'<p>'+esc(x.admin_remark)+'</p>':'')+'</div>').join(''):'<div class="snMuted">No admin actions recorded yet.</div>';
