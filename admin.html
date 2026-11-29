@@ -601,6 +601,41 @@ body,body button,body input,body select,body textarea,body table,body th,body td
 }
 </style>
  <style id="gc-admin-session-visibility-20261128">.head{display:none!important}body.gc-admin-authorized .head{display:block!important}</style>
+
+<style id="gc-smart-notes-admin-history">
+#sec-smartnotes .secHead{background:linear-gradient(110deg,#fff0df,#e5e7eb);border-bottom:2px solid #e87524}
+#sec-smartnotes .secHead h2{color:#873b08}
+.snToolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;margin:0 0 14px}
+.snToolbar input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:700 13px Calibri,Arial}
+.snCard{border:1px solid #cbd5e1;border-left:6px solid #e87524;border-radius:12px;background:linear-gradient(135deg,#fffaf5,#f8fafc);padding:14px;margin:0 0 14px;box-shadow:0 4px 14px rgba(15,23,42,.06)}
+.snCardHead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding-bottom:10px;border-bottom:1px solid #e2e8f0}
+.snStudent{font-size:17px;font-weight:950;color:#12315b}
+.snBadges{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.snStatus,.snDecision{font-size:10px;font-weight:950;padding:6px 8px;border-radius:7px;background:#ffedd5;color:#9a3412}
+.snDecision{background:#e2e8f0;color:#334155}
+.snMuted{font-size:10px;color:#64748b;margin-top:4px;overflow-wrap:anywhere}
+.snMeta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.snMeta>div{padding:8px;border:1px solid #d8dee8;border-radius:8px;background:#fff;font-size:11px;overflow-wrap:anywhere}
+.snMeta b{display:block;color:#64748b;font-size:9px;margin-bottom:4px}
+.snBlockTitle{font-size:11px;font-weight:950;color:#873b08;margin:12px 0 6px}
+.snQuestion{padding:10px;background:#fff;border:1px solid #d8dee8;border-radius:8px;margin:7px 0;font-size:12px;line-height:1.55;white-space:pre-wrap}
+.snQuestion b{display:block;color:#64748b;font-size:10px;margin-bottom:4px}
+.snAdminFields{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+.snRemark{margin-top:10px}
+.snRemark textarea{min-height:70px}
+.snActions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid #d8dee8}
+.snActions .btn{font-size:10px;padding:10px 11px;text-decoration:none}
+.snHistory{margin-top:12px;padding:10px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:9px}
+.snHistory summary{cursor:pointer;font-size:11px;font-weight:950;color:#334155}
+.snTimeline{margin-top:9px}
+.snTimelineItem{border-left:3px solid #e87524;padding:4px 0 8px 10px;margin:7px 0;font-size:10px}
+.snTimelineItem span{display:block;color:#64748b;margin-top:3px}
+.snTimelineItem p{margin:4px 0 0;white-space:pre-wrap}
+.snPdf{margin-top:10px;font-size:11px;font-weight:900}
+.snArchivedNote{margin-top:10px;padding:8px;background:#e5e7eb;border-radius:8px;font-size:10px;color:#475569}
+@media(max-width:700px){.snToolbar,.snAdminFields{grid-template-columns:1fr}.snMeta{grid-template-columns:repeat(2,minmax(0,1fr))}.snCardHead{flex-direction:column}.snBadges{justify-content:flex-start}.snActions .btn{width:100%;text-align:center;min-height:40px}}
+</style>
+
 </head><body>
 <header class="head"><div class="headin"><div class="gc-admin-brand"><img src="GURU_CONNECT_EXACT_BRAND.png" alt="GURU CONNECT — Connecting Mind - Creating Future"></div><div class="gc-admin-titlebar"><span class="gc-admin-title-icon">▦</span><div><h1>Admin Dashboard</h1><p>Manage Your Platform Efficiently</p></div></div><div class="gc-admin-helpline"><span class="gc-admin-headset">◉</span><div><b>Helpline</b><a href="mailto:support@guruconnnect.in">support@guruconnnect.in</a></div></div><div class="gc-admin-user"><span>AJ</span><b>Admin</b></div><button id="logout" class="btn light">↪ LOG OUT</button></div></header>
 <main class="wrap"><div id="gate" class="gate">Admin page loaded — preparing login scripts…</div><section id="app" style="display:none"><div class="notice">All member edits below are sent to Supabase. The admin directory reads the live <b>profiles</b>, <b>student_profiles</b> and <b>tutor_profiles</b> records, so verified registrations can be found even when the old combined search RPC misses them. <b>PROFILE / ACCOUNT</b> now contains Verification, Payments, Coins, Directory Visibility and Activity.</div><div class="gc-admin-stat-grid"><div class="gc-admin-stat stat-blue"><span class="gc-stat-icon">👥</span><div><small>Total Inquiries</small><strong id="gcStatTotalInquiry">—</strong><em>Visitor requests</em></div><b class="gc-stat-arrow">›</b></div><div class="gc-admin-stat stat-green"><span class="gc-stat-icon">🎓</span><div><small>Tutor Inquiries</small><strong id="gcStatTutorInquiry">—</strong><em>Public tutor search</em></div><b class="gc-stat-arrow">›</b></div><div class="gc-admin-stat stat-purple"><span class="gc-stat-icon">🛡️</span><div><small>Pending Approval</small><strong id="gcStatPending">—</strong><em>Needs review</em></div><b class="gc-stat-arrow">›</b></div><div class="gc-admin-stat stat-orange"><span class="gc-stat-icon">📚</span><div><small>Learning Requests</small><strong>LRR</strong><em>Manage requests</em></div><b class="gc-stat-arrow">›</b></div></div>
@@ -1872,37 +1907,97 @@ function gcGetWriteRow(button){const id=button?.dataset?.id;return window.gcWrit
 window.gcDownloadWriteForm=button=>{const r=gcGetWriteRow(button);if(!r){alert('Please refresh the messages and try again.');return}const blob=new Blob([gcWriteFormHtml(r)],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='GURU-CONNECT-Write-To-Us-'+String(r.id).slice(0,8)+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 window.gcPrintWriteForm=button=>{const r=gcGetWriteRow(button);if(!r){alert('Please refresh the messages and try again.');return}const w=window.open('','_blank');if(!w){alert('Please allow pop-ups to view/print the form.');return}w.document.open();w.document.write(gcWriteFormHtml(r));w.document.close();w.onload=()=>w.print()};
 window.gcUpdateWriteStatus=async select=>{const id=select.dataset.id,status=select.value;select.disabled=true;try{const q=await sb.from('gc_write_to_us_submissions').update({status}).eq('id',id);if(q.error)throw q.error;await gcLoadWriteToUs()}catch(e){alert('Could not update status: '+(e.message||String(e)));select.disabled=false}};
-async function gcLoadSmartNotesRequests(){
+
+// GURU CONNECT SMART NOTES — lifetime request history and admin workflow
+window.gcSmartNotesShowArchived = false;
+window.gcLoadSmartNotesRequests = async function(){
  const out=$('gcSmartNotesResults'),status=$('gcSmartNotesStatus'),count=$('gcSmartNotesCount');
  if(!out||!status)return;
- status.textContent='Loading Smart Notes requests…';out.innerHTML='';
+ status.textContent='Loading Smart Notes request history…';out.innerHTML='';
  try{
-  const q=await sb.from('gc_smart_notes_requests').select('*').order('created_at',{ascending:false}).limit(500);
-  if(q.error)throw q.error;
-  const rows=q.data||[];window.gcSmartNotesRows=rows;count.textContent=rows.length+' REQUESTS';
-  if(!rows.length){out.innerHTML='<div class="empty">No Smart Notes requirements have been received yet.</div>';status.textContent='No requests found.';return}
-  out.innerHTML=rows.map(r=>{
+  let query=sb.from('gc_smart_notes_requests').select('*').order('created_at',{ascending:false}).limit(500);
+  query=window.gcSmartNotesShowArchived?query.not('deleted_at','is',null):query.is('deleted_at',null);
+  const q=await query;if(q.error)throw q.error;
+  const rows=q.data||[];window.gcSmartNotesRows=rows;
+  const h=await sb.from('gc_smart_notes_request_history').select('*').order('changed_at',{ascending:false}).limit(2000);
+  if(h.error)throw h.error;
+  const histories=h.data||[];
+  count.textContent=rows.length+(window.gcSmartNotesShowArchived?' ARCHIVED':' ACTIVE')+' REQUESTS';
+  const toggle='<button class="btn '+(window.gcSmartNotesShowArchived?'orange':'light')+'" type="button" onclick="gcSmartNotesToggleArchive()">'+(window.gcSmartNotesShowArchived?'SHOW ACTIVE REQUESTS':'VIEW ARCHIVED / DELETED')+'</button>';
+  const controls='<div class="snToolbar"><input id="gcSmartNotesSearch" placeholder="Search student, email, phone, subject or reference…" oninput="gcSmartNotesFilterCards(this.value)">'+toggle+'</div>';
+  if(!rows.length){out.innerHTML=controls+'<div class="empty">No '+(window.gcSmartNotesShowArchived?'archived':'active')+' Smart Notes requests found.</div>';status.textContent='History checked. No matching requests.';return}
+  const labels={RECEIVED:'Received',NOTES_IN_PROGRESS:'Notes in Progress',READY_TO_DISPATCH:'Ready to Dispatch',DISPATCHED:'Dispatched'};
+  const decisions={PENDING:'Pending',ACCEPTED:'Request Accepted',REJECTED:'Rejected',COMPLETED:'Completed'};
+  out.innerHTML=controls+rows.map(r=>{
    const date=r.created_at?new Date(r.created_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'})+' IST':'—';
-   const qs=[r.question_1,r.question_2,r.question_3].filter(Boolean).map((v,i)=>'<div style="padding:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;margin-top:7px"><b>Question '+(i+1)+'</b><div style="white-space:pre-wrap;line-height:1.55;margin-top:4px">'+esc(v)+'</div></div>').join('');
+   const updated=r.updated_at?new Date(r.updated_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'})+' IST':'—';
+   const qs=[r.question_1,r.question_2,r.question_3].filter(Boolean).map((v,i)=>'<div class="snQuestion"><b>Question '+(i+1)+'</b><div>'+esc(v)+'</div></div>').join('');
    const digits=String(r.whatsapp_phone||'').replace(/[^0-9]/g,'');
-   const wa='https://wa.me/'+digits+'?text='+encodeURIComponent('Hello '+r.student_name+', your customised Smart Notes from GURU CONNECT are ready. Reference: '+r.id);
-   return '<article class="user" style="margin-bottom:13px"><div class="userHead"><div class="identity"><b>'+esc(r.student_name)+'</b><span class="badge">'+esc(r.status)+'</span><div class="muted">📱 '+esc(r.whatsapp_phone)+' · ✉️ '+esc(r.student_email)+'<br>Course: '+esc(r.course_standard)+' · '+esc(r.stream)+' · '+esc(r.subject)+'<br>Received: '+esc(date)+' · Reference: '+esc(r.id)+'</div></div></div><div style="margin-top:12px"><b>Student Questions</b>'+qs+'</div><div class="grid" style="margin-top:12px"><div class="field"><label>Update Status</label><select id="sn-status-'+esc(r.id)+'"><option value="NEW" '+(r.status==='NEW'?'selected':'')+'>New Request</option><option value="UNDER_PREPARATION" '+(r.status==='UNDER_PREPARATION'?'selected':'')+'>Under Preparation</option><option value="READY_FOR_DISPATCH" '+(r.status==='READY_FOR_DISPATCH'?'selected':'')+'>Ready for Dispatch</option><option value="SENT" '+(r.status==='SENT'?'selected':'')+'>Sent</option></select></div><div class="field"><label>PDF Link (optional)</label><input id="sn-pdf-'+esc(r.id)+'" value="'+esc(r.pdf_url||'')+'" placeholder="Paste prepared PDF link"></div></div><div class="actions"><button class="btn primary" type="button" onclick="gcSaveSmartNotesRequest(\''+esc(r.id)+'\')">SAVE STATUS</button><a class="btn light" style="text-decoration:none" href="mailto:'+encodeURIComponent(r.student_email)+'?subject='+encodeURIComponent('Your GURU CONNECT Smart Notes')+'">EMAIL STUDENT</a><a class="btn green" style="text-decoration:none" target="_blank" rel="noopener" href="'+wa+'">WHATSAPP STUDENT</a></div></article>';
+   const wa='https://wa.me/'+digits+'?text='+encodeURIComponent('Hello '+r.student_name+', regarding your GURU CONNECT Smart Notes request. Reference: '+r.id);
+   const events=histories.filter(x=>String(x.request_id)===String(r.id));
+   const timeline=events.length?events.map(x=>'<div class="snTimelineItem"><b>'+esc(x.action.replace(/_/g,' '))+'</b><span>'+esc(new Date(x.changed_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}))+' IST</span>'+(x.admin_remark?'<p>'+esc(x.admin_remark)+'</p>':'')+'</div>').join(''):'<div class="snMuted">No admin actions recorded yet.</div>';
+   const archived=!!r.deleted_at;
+   return '<article class="snCard" data-search="'+esc([r.student_name,r.student_email,r.whatsapp_phone,r.subject,r.course_standard,r.stream,r.id].join(' ').toLowerCase())+'">'+
+    '<div class="snCardHead"><div><div class="snStudent">'+esc(r.student_name)+'</div><div class="snMuted">Reference: '+esc(r.id)+'</div></div><div class="snBadges"><span class="snStatus">'+esc(labels[r.status]||r.status)+'</span><span class="snDecision">'+esc(decisions[r.decision]||r.decision||'Pending')+'</span></div></div>'+
+    '<div class="snMeta"><div><b>WHATSAPP</b>'+esc(r.whatsapp_phone)+'</div><div><b>EMAIL</b>'+esc(r.student_email)+'</div><div><b>COURSE / STANDARD</b>'+esc(r.course_standard)+'</div><div><b>STREAM</b>'+esc(r.stream)+'</div><div><b>SUBJECT</b>'+esc(r.subject)+'</div><div><b>REQUEST RECEIVED</b>'+esc(date)+'</div><div><b>LAST UPDATED</b>'+esc(updated)+'</div><div><b>QUESTION COUNT</b>'+([r.question_1,r.question_2,r.question_3].filter(Boolean).length)+'</div></div>'+
+    '<div class="snBlockTitle">STUDENT QUESTIONS</div>'+qs+
+    '<div class="snAdminFields"><div class="field"><label>WORK STATUS</label><select id="sn-status-'+esc(r.id)+'"><option value="RECEIVED" '+(r.status==='RECEIVED'?'selected':'')+'>Received</option><option value="NOTES_IN_PROGRESS" '+(r.status==='NOTES_IN_PROGRESS'?'selected':'')+'>Notes in Progress</option><option value="READY_TO_DISPATCH" '+(r.status==='READY_TO_DISPATCH'?'selected':'')+'>Ready to Dispatch</option><option value="DISPATCHED" '+(r.status==='DISPATCHED'?'selected':'')+'>Dispatched</option></select></div><div class="field"><label>PREPARED NOTES PDF LINK</label><input id="sn-pdf-'+esc(r.id)+'" value="'+esc(r.pdf_url||'')+'" placeholder="Paste PDF link (optional)"></div></div>'+
+    '<div class="field snRemark"><label>ADMIN REMARK / INTERNAL NOTE</label><textarea id="sn-remark-'+esc(r.id)+'" placeholder="Write progress, rejection reason, dispatch details or team remarks…">'+esc(r.admin_note||'')+'</textarea></div>'+
+    '<div class="snActions"><button class="btn primary" type="button" onclick="gcSmartNotesSave(\''+esc(r.id)+'\')">SAVE STATUS & REMARK</button>'+
+    (archived?'':'<button class="btn green" type="button" onclick="gcSmartNotesAction(\''+esc(r.id)+'\',\'ACCEPTED\')">REQUEST ACCEPTED</button><button class="btn red" type="button" onclick="gcSmartNotesAction(\''+esc(r.id)+'\',\'REJECTED\')">REJECTED</button><button class="btn teal" type="button" onclick="gcSmartNotesAction(\''+esc(r.id)+'\',\'COMPLETED\')">COMPLETED</button><button class="btn orange" type="button" onclick="gcSmartNotesArchive(\''+esc(r.id)+'\')">DELETE / ARCHIVE</button>')+
+    '<a class="btn light" href="mailto:'+encodeURIComponent(r.student_email)+'?subject='+encodeURIComponent('Your GURU CONNECT Smart Notes')+'">EMAIL STUDENT</a><a class="btn green" target="_blank" rel="noopener" href="'+wa+'">WHATSAPP STUDENT</a></div>'+
+    (r.pdf_url?'<div class="snPdf"><a target="_blank" rel="noopener" href="'+esc(r.pdf_url)+'">OPEN PREPARED PDF</a></div>':'')+
+    '<details class="snHistory"><summary>VIEW ADMIN ACTION HISTORY ('+events.length+')</summary><div class="snTimeline">'+timeline+'</div></details>'+
+    (archived?'<div class="snArchivedNote">Archived on '+esc(new Date(r.deleted_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'}))+' IST</div>':'')+
+   '</article>';
   }).join('');
-  status.textContent='Loaded '+rows.length+' Smart Notes request(s).';
- }catch(e){status.textContent='Could not load Smart Notes requests: '+(e.message||String(e));out.innerHTML='<div class="empty">Please refresh or check the Admin login.</div>';}
-}
-window.gcSaveSmartNotesRequest=async function(id){
- const statusEl=$('sn-status-'+id),pdfEl=$('sn-pdf-'+id);if(!statusEl)return;
- statusEl.disabled=true;
- try{
-  const status=statusEl.value,pdf_url=pdfEl?pdfEl.value.trim():null;
-  const patch={status,pdf_url:pdf_url||null};
-  if(status==='SENT')patch.sent_at=new Date().toISOString();
-  const q=await sb.from('gc_smart_notes_requests').update(patch).eq('id',id);
-  if(q.error)throw q.error;
-  await gcLoadSmartNotesRequests();
- }catch(e){alert('Could not update request: '+(e.message||String(e)));statusEl.disabled=false;}
+  status.textContent='Loaded '+rows.length+' '+(window.gcSmartNotesShowArchived?'archived':'active')+' request(s). All received requests remain in history.';
+ }catch(e){status.textContent='Could not load Smart Notes history: '+(e.message||String(e));out.innerHTML='<div class="empty">Please refresh or check the Admin login.</div>';}
 };
+window.gcSmartNotesToggleArchive=function(){window.gcSmartNotesShowArchived=!window.gcSmartNotesShowArchived;gcLoadSmartNotesRequests()};
+window.gcSmartNotesFilterCards=function(term){const t=String(term||'').toLowerCase();document.querySelectorAll('#gcSmartNotesResults .snCard').forEach(x=>x.style.display=x.dataset.search.includes(t)?'block':'none')};
+window.gcSmartNotesSave=async function(id,action){
+ const statusEl=$('sn-status-'+id),pdfEl=$('sn-pdf-'+id),remarkEl=$('sn-remark-'+id);
+ try{
+  const old=(window.gcSmartNotesRows||[]).find(x=>String(x.id)===String(id));if(!old)throw new Error('Request not found. Refresh and try again.');
+  const nextStatus=statusEl?statusEl.value:old.status;
+  const remark=remarkEl?remarkEl.value.trim():(old.admin_note||'');
+  const patch={status:nextStatus,pdf_url:pdfEl?pdfEl.value.trim()||null:old.pdf_url,admin_note:remark,updated_at:new Date().toISOString()};
+  if(nextStatus==='DISPATCHED'&&old.status!=='DISPATCHED')patch.sent_at=new Date().toISOString();
+  const u=await sb.from('gc_smart_notes_requests').update(patch).eq('id',id);if(u.error)throw u.error;
+  const user=await sb.auth.getUser();
+  const log=await sb.from('gc_smart_notes_request_history').insert({request_id:id,action:action||'STATUS_OR_REMARK_UPDATED',old_status:old.status,new_status:nextStatus,old_decision:old.decision||'PENDING',new_decision:old.decision||'PENDING',admin_remark:remark||null,changed_by:user.data?.user?.id||null});
+  if(log.error)throw log.error;
+  await gcLoadSmartNotesRequests();
+ }catch(e){alert('Could not save Smart Notes update: '+(e.message||String(e)))}
+};
+window.gcSmartNotesAction=async function(id,decision){
+ const r=(window.gcSmartNotesRows||[]).find(x=>String(x.id)===String(id));if(!r)return;
+ const remark=$('sn-remark-'+id)?.value.trim()||r.admin_note||'';
+ if(decision==='REJECTED'&&!remark){alert('Please enter a short admin remark explaining why this request is rejected.');$('sn-remark-'+id)?.focus();return}
+ if(!confirm('Confirm '+decision.replace(/_/g,' ')+' for this Smart Notes request?'))return;
+ try{
+  const stamp=new Date().toISOString(),patch={decision,admin_note:remark,updated_at:stamp};
+  if(decision==='ACCEPTED')patch.accepted_at=stamp;
+  if(decision==='REJECTED')patch.rejected_at=stamp;
+  if(decision==='COMPLETED')patch.completed_at=stamp;
+  const u=await sb.from('gc_smart_notes_requests').update(patch).eq('id',id);if(u.error)throw u.error;
+  const user=await sb.auth.getUser();
+  const log=await sb.from('gc_smart_notes_request_history').insert({request_id:id,action:decision,old_status:r.status,new_status:r.status,old_decision:r.decision||'PENDING',new_decision:decision,admin_remark:remark||null,changed_by:user.data?.user?.id||null});
+  if(log.error)throw log.error;await gcLoadSmartNotesRequests();
+ }catch(e){alert('Could not update request: '+(e.message||String(e)))}
+};
+window.gcSmartNotesArchive=async function(id){
+ const r=(window.gcSmartNotesRows||[]).find(x=>String(x.id)===String(id));if(!r)return;
+ if(!confirm('Move this request to ARCHIVED history? It will be hidden from active requests but NOT permanently erased.'))return;
+ try{
+  const stamp=new Date().toISOString(),user=await sb.auth.getUser();
+  const u=await sb.from('gc_smart_notes_requests').update({deleted_at:stamp,deleted_by:user.data?.user?.id||null,updated_at:stamp}).eq('id',id);if(u.error)throw u.error;
+  const log=await sb.from('gc_smart_notes_request_history').insert({request_id:id,action:'ARCHIVED',old_status:r.status,new_status:r.status,old_decision:r.decision||'PENDING',new_decision:r.decision||'PENDING',admin_remark:$('sn-remark-'+id)?.value.trim()||null,changed_by:user.data?.user?.id||null});
+  if(log.error)throw log.error;await gcLoadSmartNotesRequests();
+ }catch(e){alert('Could not archive request: '+(e.message||String(e)))}
+};
+
 function switchSection(name){
   if(!name||activeSection===name)return;
   activeSection=name;
