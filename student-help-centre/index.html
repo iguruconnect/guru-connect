@@ -175,7 +175,7 @@ function doSearch(){
  function normalise(s){return String(s||'').toLowerCase().replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();}
  var stop=/^(the|and|for|why|what|how|is|are|of|a|an|does|do|in|to|when|where|which|with|this|that|explain|define|meaning|write|about|tell|me|please)$/;
  var terms=normalise(q).split(' ').filter(function(x){return x.length>1&&!stop.test(x);});
- if(!terms.length)terms=normalise(q).split(' ').filter(Boolean);
+ if(!terms.length){out.innerHTML='<div class="empty">Please enter a meaningful topic, such as photosynthesis, demand, depreciation or Newton’s laws.</div>';status.textContent='Please enter a subject topic to search.';return;}
  function rank(list){
   return list.map(function(e){
    var titleWords=normalise(e.title).split(' ');
