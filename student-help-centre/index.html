@@ -124,7 +124,7 @@ body{background:#f3f5f8!important;color:var(--ink)!important;font-family:Arial,H
 <div class="premiumbox"><div><h3>Already a GURU CONNECT Premium Student?</h3><p>Use your existing GURU CONNECT account to sign in. Premium-only access and saved project history will be connected after the membership check is safely integrated.</p></div><a class="btn secondary" href="/login.html">Sign in</a></div>
 <div class="footer">GURU CONNECT · Learn • Connect • Grow<br>Independent study support. Verify course-specific requirements with your college or Board.</div>
 </main>
-<script src="/student-help-centre/notes-library.js?v=20261129-0910"></script>
+<script src="/student-help-centre/notes-library.js?v=20261129-0925"></script>
 <script>
 (function(){
 'use strict';
@@ -201,7 +201,30 @@ function doSearch(){
   }).filter(function(x){return x.strongHits>=(terms.length===1?1:2);})
     .sort(function(a,b){return b.score-a.score||b.strongHits-a.strongHits;});
  }
- var filtered=entries.filter(function(e){return e.cls===cls&&(e.stream===stream||(stream==='Arts'&&e.subject==='English'))&&(subject==='all'||e.subject===subject);});
+ // If the student names a subject in the query, honour that subject instead of a stale dropdown selection.
+ var querySubject=null;
+ var subjectHints=[
+  {name:'Economics',words:['economics','economic']},
+  {name:'Physics',words:['physics']},
+  {name:'Chemistry',words:['chemistry']},
+  {name:'Biology',words:['biology']},
+  {name:'Book-Keeping & Accountancy',words:['accountancy','book keeping','bookkeeping','accounts','accounting']},
+  {name:'Organisation of Commerce and Management',words:['organisation of commerce','organization of commerce','principles of management','management']},
+  {name:'Secretarial Practice',words:['secretarial practice']},
+  {name:'Mathematics and Statistics',words:['mathematics','statistics','maths']},
+  {name:'History',words:['history']},
+  {name:'Geography',words:['geography']},
+  {name:'Political Science',words:['political science']},
+  {name:'Sociology',words:['sociology']},
+  {name:'Psychology',words:['psychology']}
+ ];
+ subjectHints.some(function(h){if(h.words.some(function(w){return normalise(q).indexOf(w)>=0;})){querySubject=h.name;return true;}return false;});
+ var effectiveSubject=querySubject||subject;
+ var filtered=entries.filter(function(e){
+  return String(e.cls)===String(cls) &&
+   (e.stream===stream||(stream==='Arts'&&e.subject==='English')) &&
+   (effectiveSubject==='all'||e.subject===effectiveSubject);
+ });
  var matches=rank(filtered),usedAll=false;
  if(!matches.length){
   out.innerHTML='<div class="empty">No matching prepared note was found. Try a specific topic name or check the class, stream and subject filters. We will add missing chapter notes progressively.</div>';
