@@ -86,6 +86,18 @@ body{background:#f3f5f8!important;color:var(--ink)!important;font-family:Arial,H
 }
 </style>
 
+
+<style id="gc-smart-notes-confirmation-flat">
+#smartNotesConfirmation{margin-top:14px!important;gap:0!important}
+#smartNotesConfirmation .result{padding:0!important;border:1px solid #d6dee8!important;border-left:4px solid #f97316!important;border-radius:3px!important;background:#fff!important;box-shadow:none!important;overflow:hidden}
+#smartNotesConfirmation .sn-confirm-tab{padding:9px 12px;background:#f97316;color:#fff;font-size:12px;font-weight:900;letter-spacing:.04em}
+#smartNotesConfirmation .sn-confirm-body{padding:14px}
+#smartNotesConfirmation .sn-confirm-title{margin:0 0 8px!important;padding:9px 11px;background:#173d70;color:#fff!important;border-radius:3px;font-size:17px!important;line-height:1.3}
+#smartNotesConfirmation .sn-confirm-body p{margin:8px 0;color:#465568;font-size:13px;line-height:1.6}
+#smartNotesConfirmation .sn-confirm-ref{margin:12px 0;padding:10px 12px;border:1px solid #d6dee8;border-left:4px solid #f97316;background:#f7f8fa;color:#173d70;font-weight:900;font-size:13px}
+#smartNotesConfirmation .sn-confirm-status{padding:9px 11px;border:1px solid #cfe5d7;background:#f1f8f3;color:#23613a;font-size:12px;line-height:1.55}
+@media(max-width:480px){#smartNotesConfirmation .sn-confirm-body{padding:10px}#smartNotesConfirmation .sn-confirm-title{font-size:15px!important}}
+</style>
 </head>
 <body>
 <header class="top"><div class="nav"><a class="brand" href="/index.html"><img src="/guru-connect-brand.png" alt="GURU CONNECT"></a><div class="navlinks"><a class="library-link" href="#doubt-panel">Customised Smart Notes</a><a href="/index.html">Website Home</a><a class="premium" href="/login.html">Premium Student Login</a></div></div></header>
@@ -167,7 +179,7 @@ function submitSmartNotes(e){
  btn.disabled=true;btn.textContent='SUBMITTING REQUEST…';status.textContent='Submitting your request securely…';confirm.innerHTML='';
  fetch('https://hzqqswrnawrfgufbxgay.supabase.co/functions/v1/gc-smart-notes-request',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_Oc5HvqDpisv76XrdsyFhiw_IpostIDu'},body:JSON.stringify(payload)})
  .then(function(r){return r.json().then(function(d){if(!r.ok||!d.success)throw new Error(d.message||'Your request could not be submitted. Please try again.');return d;});})
- .then(function(d){status.textContent='';confirm.innerHTML='<div class="result"><div class="meta">GURU CONNECT · SMART NOTES ON REQUEST</div><h3 style="color:var(--green)">✓ Your request has been received</h3><p style="font-size:13px;line-height:1.6">Your questions have been forwarded to our concerned Subject Expert Team. We will notify you when your customised Smart Notes are ready for dispatch.</p><p><b>Request Reference: '+escapeHtml(d.reference_number)+'</b></p><p class="smallnote">'+(d.student_email_sent?'An acknowledgement email has been sent to your email address.':'Your request is saved, but the acknowledgement email could not be sent at this moment.')+'</p></div>';form.reset();refreshSubjectOptions();})
+ .then(function(d){status.textContent='';confirm.innerHTML='<div class="result"><div class="sn-confirm-tab">GURU CONNECT · SMART NOTES ON REQUEST</div><div class="sn-confirm-body"><h3 class="sn-confirm-title">✓ Request Successfully Received</h3><p>Thank you, '+escapeHtml(payload.student_name)+'. Your questions have been successfully submitted to GURU CONNECT.</p><div class="sn-confirm-ref">REQUEST REFERENCE: '+escapeHtml(d.reference_number)+'</div><p><b>Next Step:</b> Your request has been forwarded to our Subject Expert Team. We will notify you when your customised Smart Notes are ready for dispatch.</p><div class="sn-confirm-status">'+(d.student_email_sent?'✓ Acknowledgement email sent to '+escapeHtml(payload.student_email):'Your request is saved. The acknowledgement email could not be sent at this moment.')+'</div><p><b>Subject:</b> '+escapeHtml(payload.subject)+' &nbsp; | &nbsp; <b>Course:</b> '+escapeHtml(payload.course_standard)+'</p><p class="smallnote">Please keep your Request Reference for future communication.</p></div></div>';form.reset();refreshSubjectOptions();})
  .catch(function(err){status.textContent=err.message||'Unable to submit your request. Please try again.';})
  .finally(function(){btn.disabled=false;btn.textContent='Submit Smart Notes Request';});
 }
