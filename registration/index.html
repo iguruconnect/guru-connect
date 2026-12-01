@@ -556,6 +556,12 @@ html,body,body *:not(svg):not(path):not(i):not(.material-icons):not(.material-sy
     });
     grid.appendChild(choice);
   });
+  const inquiry=document.createElement('a');
+  inquiry.className='role gc-inquiry-choice';
+  inquiry.href='https://guruconnnect.in/write-to-us/';
+  inquiry.setAttribute('aria-label','INQUIRY — Contact GURU CONNECT');
+  inquiry.innerHTML='<span class="gc-role-art" aria-hidden="true"><svg viewBox="0 0 160 140" xmlns="http://www.w3.org/2000/svg"><circle cx="80" cy="70" r="66" fill="#fff7ed"/><path d="M35 35h90a12 12 0 0 1 12 12v47a12 12 0 0 1-12 12H77l-26 19v-19H35a12 12 0 0 1-12-12V47a12 12 0 0 1 12-12Z" fill="#fff" stroke="#f97316" stroke-width="6" stroke-linejoin="round"/><path d="M47 61h66M47 78h48" stroke="#1764d8" stroke-width="7" stroke-linecap="round"/></svg></span><span class="gc-role-copy"><b>INQUIRY</b><small>Have a question? Contact us</small><em>Send an Inquiry →</em></span>';
+  grid.appendChild(inquiry);
   const oldHeading=originalRoles.parentElement.querySelector('.section-title');if(oldHeading)oldHeading.style.display='none';
   originalRoles.style.display='none';gate.classList.add('gc-waiting-for-role');gate.parentNode.insertBefore(card,gate);
   const requestedRole=new URLSearchParams(location.search).get('role');
@@ -697,4 +703,28 @@ window.gcUnlockRegistrationForm=function(){
 </style>
 
 
+
+<style id="gc-registration-inquiry-choice-20261201">
+#gcRoleFirstCard .gc-role-choice-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px}
+#gcRoleFirstCard .gc-inquiry-choice{box-sizing:border-box;display:flex;align-items:center;gap:14px;min-width:0;min-height:174px;padding:18px;text-decoration:none!important;color:inherit;border:2px solid #fed7aa;background:linear-gradient(135deg,#fff7ed,#fff 72%);box-shadow:0 12px 30px #f9731612;cursor:pointer}
+#gcRoleFirstCard .gc-inquiry-choice:focus-visible{outline:3px solid #f97316;outline-offset:3px}
+#gcRoleFirstCard .gc-inquiry-choice .gc-role-copy b{color:#c2410c}
+#gcRoleFirstCard .gc-inquiry-choice .gc-role-copy em{color:#ea580c}
+@media(max-width:760px){
+ #gcRoleFirstCard .gc-role-choice-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px}
+ #gcRoleFirstCard .role,#gcRoleFirstCard .gc-inquiry-choice{min-height:0!important;padding:9px 5px!important;gap:5px!important;border-radius:13px}
+ #gcRoleFirstCard .gc-role-art{flex:0 0 43px!important;width:43px!important;height:43px!important}
+ #gcRoleFirstCard .gc-role-copy{align-items:center!important;text-align:center!important;gap:4px!important}
+ #gcRoleFirstCard .gc-role-copy b{font-size:10px!important;line-height:1.2!important}
+ #gcRoleFirstCard .gc-role-copy small{font-size:8px!important;line-height:1.25!important}
+ #gcRoleFirstCard .gc-role-copy em{font-size:8px!important;line-height:1.2!important;margin-top:1px!important}
+}
+@media(max-width:360px){
+ #gcRoleFirstCard .gc-role-choice-grid{gap:5px}
+ #gcRoleFirstCard .role,#gcRoleFirstCard .gc-inquiry-choice{padding:8px 3px!important}
+ #gcRoleFirstCard .gc-role-art{flex-basis:36px!important;width:36px!important;height:36px!important}
+ #gcRoleFirstCard .gc-role-copy b{font-size:9px!important}
+ #gcRoleFirstCard .gc-role-copy small,#gcRoleFirstCard .gc-role-copy em{font-size:7px!important}
+}
+</style>
 </body></html>
