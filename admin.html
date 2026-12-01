@@ -3416,6 +3416,16 @@ $('idGenerateBtn').onclick=async()=>{
   const file=$('idPhoto').files?.[0];if(!file){$('idGenStatus').textContent='Please select the photograph again before generating the permanent QR ID.';return}
   const btn=$('idGenerateBtn');btn.disabled=true;$('idGenStatus').textContent='Saving member photo online and preparing the digital ID…';
   try{
+    // Ensure the QR library is available; use jsDelivr if the primary cdnjs script was blocked or unavailable.
+    if(typeof window.QRCode!=='function'){
+      await new Promise((resolve,reject)=>{
+        const script=document.createElement('script');
+        script.src='https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js';
+        script.onload=()=>typeof window.QRCode==='function'?resolve():reject(new Error('QR generator library loaded but is unavailable. Please refresh and retry.'));
+        script.onerror=()=>reject(new Error('QR generator could not load from either source. Please check your internet connection and retry.'));
+        document.head.appendChild(script);
+      });
+    }
     const existingCard=await gcIdFindExistingCard();
     const safeId=String($('idNumber').value).trim().replace(/[^a-z0-9_-]/gi,'-');
     const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
