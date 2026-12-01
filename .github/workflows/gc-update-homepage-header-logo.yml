@@ -19,26 +19,36 @@ jobs:
           import re
           p = Path("index.html")
           s = p.read_text(encoding="utf-8")
-          headers = list(re.finditer(r'<header\\b(?=[^>]*class=["\\'][^"\\']*gc-beautiful-header[^"\\']*["\\'])[^>]*>[\\s\\S]*?</header>', s, re.I))
-          if len(headers) != 1:
-              raise SystemExit(f"STOP: expected exactly one homepage brand header, found {len(headers)}. No changes made.")
-          h = headers[0]
-          block = h.group(0)
-          lockup = re.search(r'<[^>]+class=["\\'][^"\\']*gc-beautiful-lockup[^"\\']*["\\'][^>]*>[\\s\\S]*?</a>', block, re.I)
-          if not lockup:
-              raise SystemExit("STOP: brand lockup not found inside homepage header. No changes made.")
-          logo = re.search(r'<img\\b[^>]*>', lockup.group(0), re.I)
-          if not logo:
-              raise SystemExit("STOP: logo image not found inside brand lockup. No changes made.")
-          tag = logo.group(0)
-          if re.search(r'\\bsrc=["\\']/R-g%20final\\.png["\\']', tag, re.I):
+          hs = s.find("<header")
+          if hs < 0:
+              raise SystemExit("STOP: header element not found.")
+          he = s.find(">", hs)
+          if he < 0 or "gc-beautiful-header" not in s[hs:he]:
+              raise SystemExit("STOP: expected homepage brand header not found.")
+          end = s.find("</header>", he)
+          if end < 0:
+              raise SystemExit("STOP: homepage header closing tag not found.")
+          block = s[hs:end+9]
+          ls = block.find("gc-beautiful-lockup")
+          if ls < 0:
+              raise SystemExit("STOP: brand lockup not found inside homepage header.")
+          astart = block.rfind("<a", 0, ls)
+          aend = block.find("</a>", ls)
+          if astart < 0 or aend < 0:
+              raise SystemExit("STOP: brand lockup anchor not found.")
+          lockup = block[astart:aend+4]
+          im = re.search(r'<img\\b[^>]*>', lockup, re.I)
+          if not im:
+              raise SystemExit("STOP: logo image not found inside brand lockup.")
+          tag = im.group(0)
+          if 'src="/R-g%20final.png"' in tag or "src='/R-g%20final.png'" in tag:
               print("Logo already points to /R-g%20final.png; no change needed.")
           else:
-              new_tag, n = re.subn(r'\\bsrc=(["\\'])[^"\\']*\\1', 'src="/R-g%20final.png"', tag, count=1, flags=re.I)
+              new_tag, n = re.subn(r'src=(["\\'])[^"\\']*\\1', 'src="/R-g%20final.png"', tag, count=1, flags=re.I)
               if n != 1:
-                  raise SystemExit("STOP: could not safely identify the logo src attribute. No changes made.")
-              new_block = block[:logo.start()] + new_tag + block[logo.end():]
-              s = s[:h.start()] + new_block + s[h.end():]
+                  raise SystemExit("STOP: logo src could not be safely replaced.")
+              new_block = block[:astart] + lockup[:im.start()] + new_tag + lockup[im.end():] + block[aend+4:]
+              s = s[:hs] + new_block + s[end+9:]
               p.write_text(s, encoding="utf-8")
               print("Updated only the homepage header logo image source. Brand name, tagline, styling and all other functionality were preserved.")
           PY
