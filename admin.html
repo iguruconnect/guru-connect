@@ -1973,7 +1973,7 @@ function gcWriteFormHtml(r){
 }
 function gcGetWriteRow(button){const id=button?.dataset?.id;return window.gcWriteRows?.find(r=>String(r.id)===String(id))}
 window.gcDownloadWriteForm=button=>{const r=gcGetWriteRow(button);if(!r){alert('Please refresh the messages and try again.');return}const blob=new Blob([gcWriteFormHtml(r)],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='GURU-CONNECT-Write-To-Us-'+String(r.id).slice(0,8)+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-window.gcPrintWriteForm=button=>{const r=gcGetWriteRow(button);if(!r){alert('Please refresh the messages and try again.');return}const w=window.open('','_blank');if(!w){alert('Please allow pop-ups to view/print the form.');return}w.document.open();w.document.write(gcWriteFormHtml(r));w.document.close();w.onload=()=>w.print()};
+window.gcPrintWriteForm=button=>{const r=gcGetWriteRow(button);if(!r){alert('Please refresh the messages and try again.');return}const w=window.open('','_blank');if(!w){alert('Please allow pop-ups to view the form.');return}w.document.open();w.document.write(gcWriteFormHtml(r));w.document.close();};
 window.gcUpdateWriteStatus=async select=>{const id=select.dataset.id,status=select.value;select.disabled=true;try{const q=await sb.from('gc_write_to_us_submissions').update({status}).eq('id',id);if(q.error)throw q.error;await gcLoadWriteToUs()}catch(e){alert('Could not update status: '+(e.message||String(e)));select.disabled=false}};
 
 // GURU CONNECT SMART NOTES — lifetime request history and admin workflow
