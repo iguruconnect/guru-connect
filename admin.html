@@ -1973,7 +1973,27 @@ function gcWriteFormHtml(r){
 }
 function gcGetWriteRow(button){const id=button?.dataset?.id;return window.gcWriteRows?.find(r=>String(r.id)===String(id))}
 window.gcDownloadWriteForm=button=>{const r=gcGetWriteRow(button);if(!r){alert('Please refresh the messages and try again.');return}const blob=new Blob([gcWriteFormHtml(r)],{type:'text/html;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='GURU-CONNECT-Write-To-Us-'+String(r.id).slice(0,8)+'.html';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
-window.gcPrintWriteForm=button=>{const r=gcGetWriteRow(button);if(!r){alert('Please refresh the messages and try again.');return}const w=window.open('','_blank');if(!w){alert('Please allow pop-ups to view the form.');return}w.document.open();w.document.write(gcWriteFormHtml(r));w.document.close();};
+window.gcPrintWriteForm=button=>{
+ const r=gcGetWriteRow(button);
+ if(!r){alert('Please refresh the messages and try again.');return}
+ const html=gcWriteFormHtml(r);
+ let modal=document.getElementById('gcWritePreviewModal');
+ if(!modal){
+  modal=document.createElement('div');modal.id='gcWritePreviewModal';
+  modal.innerHTML='<section class="gc-write-preview-card" role="dialog" aria-modal="true" aria-label="Write to Us submission preview"><header class="gc-write-preview-head"><div><b>GURU CONNECT · WRITE TO US</b><small>Submission form preview</small></div><div class="gc-write-preview-actions"><button type="button" class="btn green" id="gcWritePreviewPrint">🖨 PRINT / SAVE PDF</button><button type="button" class="btn light" id="gcWritePreviewDownload">⬇ DOWNLOAD</button><button type="button" class="btn orange" id="gcWritePreviewClose">✕ CLOSE</button></div></header><iframe id="gcWritePreviewFrame" title="Write to Us submission form preview"></iframe></section>';
+  document.body.appendChild(modal);
+  const style=document.createElement('style');style.id='gc-write-preview-style';
+  style.textContent='#gcWritePreviewModal{position:fixed;inset:0;z-index:1000001;display:flex;align-items:center;justify-content:center;padding:12px;background:rgba(8,20,38,.82)}#gcWritePreviewModal .gc-write-preview-card{width:100%;max-width:1100px;height:96vh;display:flex;flex-direction:column;overflow:hidden;background:#e8edf2;border:1px solid #cbd5e1;box-shadow:0 18px 60px #0006}#gcWritePreviewModal .gc-write-preview-head{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 14px;background:#fff;border-bottom:1px solid #cbd5e1}#gcWritePreviewModal .gc-write-preview-head b{display:block;color:#173d70;font:700 14px Calibri,Arial,sans-serif}#gcWritePreviewModal .gc-write-preview-head small{display:block;margin-top:3px;color:#64748b;font:12px Calibri,Arial,sans-serif}#gcWritePreviewModal .gc-write-preview-actions{display:flex;gap:7px;flex-wrap:wrap}#gcWritePreviewModal iframe{display:block;flex:1 1 auto;width:100%;min-width:0;min-height:0;border:0;background:#e8edf2}@media(max-width:600px){#gcWritePreviewModal{padding:0}#gcWritePreviewModal .gc-write-preview-card{width:100vw;height:100dvh;max-width:none;border:0}#gcWritePreviewModal .gc-write-preview-head{align-items:flex-start;flex-direction:column;padding:9px}#gcWritePreviewModal .gc-write-preview-actions{width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}#gcWritePreviewModal .gc-write-preview-actions .btn{padding:9px 5px;font-size:10px;white-space:nowrap}}';
+  document.head.appendChild(style);
+  document.getElementById('gcWritePreviewClose').onclick=()=>{modal.style.display='none';document.body.style.overflow=''};
+  modal.addEventListener('click',e=>{if(e.target===modal){modal.style.display='none';document.body.style.overflow=''}});
+ }
+ modal.style.display='flex';document.body.style.overflow='hidden';
+ const frame=document.getElementById('gcWritePreviewFrame');
+ frame.srcdoc=html;
+ document.getElementById('gcWritePreviewPrint').onclick=()=>{try{frame.contentWindow.focus();frame.contentWindow.print()}catch(e){alert('Please use the browser print option to save this form as PDF.')}};
+ document.getElementById('gcWritePreviewDownload').onclick=()=>window.gcDownloadWriteForm(button);
+};
 window.gcUpdateWriteStatus=async select=>{const id=select.dataset.id,status=select.value;select.disabled=true;try{const q=await sb.from('gc_write_to_us_submissions').update({status}).eq('id',id);if(q.error)throw q.error;await gcLoadWriteToUs()}catch(e){alert('Could not update status: '+(e.message||String(e)));select.disabled=false}};
 
 // GURU CONNECT SMART NOTES — lifetime request history and admin workflow
