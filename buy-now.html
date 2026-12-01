@@ -60,64 +60,50 @@
 #catalogue img{border-radius:0!important}
 
 </style><link rel="stylesheet" href="/gc-unified-typography.css?v=20261125">
-<style id="gc-boxy-flat-final">\n
-/* Flat boxy catalogue: orange outline with a clean grey product surface */
-#catalogue.grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(245px,1fr))!important;gap:14px!important;align-items:stretch!important}
-#catalogue .product-card,#catalogue .card{
- display:flex!important;flex-direction:column!important;gap:10px!important;min-width:0!important;
- padding:12px!important;border:2px solid #f58220!important;border-radius:0!important;
- background:#e9edf2!important;box-shadow:none!important;transform:none!important;transition:none!important;overflow:hidden!important
+<style id="gc-boxy-flat-final">
+/* FINAL HARD OVERRIDE: square orange-outline / grey catalogue cards */
+#catalogue.grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+#catalogue>article.card.product-card,
+#catalogue .card.product-card,
+#catalogue .product-card{
+ border:2px solid #f58220!important;border-radius:0!important;background:#e9edf2!important;
+ box-shadow:none!important;overflow:hidden!important;transform:none!important;padding:0!important
 }
-#catalogue .product-card:hover,#catalogue .card:hover{border-color:#e87513!important;box-shadow:none!important;transform:none!important}
-#catalogue .gc-card-brand{
- display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:42px!important;padding:7px 10px!important;
- border:1px solid #174b9b!important;border-radius:0!important;background:#174b9b!important;color:#fff!important;box-shadow:none!important
+#catalogue .product-card:before{display:none!important;content:none!important}
+#catalogue .product-card .gc-card-brand{
+ border:0!important;border-bottom:2px solid #f58220!important;border-radius:0!important;
+ margin:0!important;min-height:42px!important;background:#174b9b!important;
+ box-shadow:none!important;overflow:hidden!important
 }
-#catalogue .gc-brand-copy b,#catalogue .gc-brand-copy small{color:#fff!important}
-#catalogue .photo,#catalogue .avatar-mini{
- position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:158px!important;min-height:158px!important;
- padding:8px!important;overflow:hidden!important;border:1px solid #c6ccd5!important;border-radius:0!important;background:#f4f5f7!important;box-shadow:none!important
+#catalogue .product-card .gc-card-brand:before,
+#catalogue .product-card .gc-card-brand:after{display:none!important;content:none!important}
+#catalogue .product-card .photo,
+#catalogue .product-card .avatar-mini{
+ border:0!important;border-bottom:2px solid #f58220!important;border-radius:0!important;
+ background:#dfe4eb!important;box-shadow:none!important;margin:0!important;
+ width:100%!important;height:140px!important;min-height:140px!important
 }
-#catalogue .photo:before{display:none!important;content:none!important}
-#catalogue .photo img,#catalogue .photo .unique-art,#catalogue .photo svg,#catalogue .avatar-mini img{
- display:block!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;border-radius:0!important;box-shadow:none!important
+#catalogue .product-card .cardbody{
+ border:0!important;border-radius:0!important;background:#e9edf2!important;
+ padding:10px!important;box-shadow:none!important
 }
-#catalogue .photo .unique-art{width:100%!important;height:100%!important}
-#catalogue .avatar-mini .tile-icon{font-size:64px!important;line-height:1!important}
-#catalogue .cardbody{
- display:flex!important;flex:1 1 auto!important;flex-direction:column!important;gap:8px!important;padding:8px!important;
- border:1px solid #d2d7df!important;border-radius:0!important;background:#f1f3f6!important
+#catalogue .product-card h3,
+#catalogue .product-card .product-name{border-radius:0!important}
+#catalogue .product-card .desc{
+ border:1px solid #c5cbd4!important;border-radius:0!important;background:#dfe4eb!important
 }
-#catalogue .category-row{display:flex!important;align-items:center!important;gap:7px!important}
-#catalogue .category{color:#174b9b!important;font-size:10px!important;font-weight:900!important;letter-spacing:.8px!important;text-transform:uppercase!important}
-#catalogue h3{margin:0!important;min-height:40px!important;color:#172b4d!important;font-size:17px!important;font-weight:900!important;line-height:1.3!important}
-#catalogue .product-name{padding:0!important;border:0!important;background:transparent!important;color:#172b4d!important;text-align:left!important;font:inherit!important}
-#catalogue .desc{
- display:block!important;min-height:48px!important;padding:8px 9px!important;border:1px solid #c6ccd5!important;border-radius:0!important;
- background:#e5e8ed!important;color:#4b5563!important;font-size:12px!important;line-height:1.45!important;box-shadow:none!important
+#catalogue .product-card .buy{
+ border:1px solid #d96c12!important;border-radius:0!important;background:#f58220!important;
+ box-shadow:none!important
 }
-#catalogue .desc strong{color:#174b9b!important;font-size:10px!important;letter-spacing:.4px!important}
-#catalogue .prices{display:flex!important;align-items:center!important;gap:8px!important;flex-wrap:wrap!important;margin:2px 0 0!important;padding-top:8px!important;border-top:1px solid #c6ccd5!important}
-#catalogue .sell{color:#e66b12!important;font-size:23px!important;font-weight:950!important}
-#catalogue .mrp{color:#7b8493!important}
-#catalogue .save,#catalogue .audience-label,#catalogue .badge{border:1px solid #d5dce5!important;border-radius:0!important;box-shadow:none!important}
-#catalogue .valid{margin:0!important;color:#657184!important;font-size:11px!important}
-#catalogue .buy{
- width:100%!important;min-height:43px!important;margin-top:auto!important;padding:11px 8px!important;border:1px solid #d96c12!important;border-radius:0!important;
- background:#f58220!important;color:#fff!important;font-size:13px!important;font-weight:950!important;box-shadow:none!important
-}
-#catalogue .buy:hover{background:#e87513!important;filter:none!important;transform:none!important}
+#catalogue .product-card *{box-shadow:none!important}
+#catalogue .product-card img{border-radius:0!important}
 @media(max-width:620px){
  #catalogue.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
- #catalogue .product-card,#catalogue .card{padding:8px!important;gap:8px!important}
- #catalogue .gc-card-brand{min-height:36px!important;padding:6px!important}
- #catalogue .photo,#catalogue .avatar-mini{height:116px!important;min-height:116px!important;padding:5px!important}
- #catalogue .avatar-mini .tile-icon{font-size:48px!important}
- #catalogue h3{font-size:14px!important;min-height:37px!important}
- #catalogue .desc{font-size:10px!important;min-height:48px!important;padding:6px!important}
- #catalogue .sell{font-size:18px!important}
- #catalogue .buy{min-height:38px!important;font-size:11px!important;padding:9px 5px!important}
-}\n</style>
+ #catalogue .product-card .photo,#catalogue .product-card .avatar-mini{height:116px!important;min-height:116px!important}
+ #catalogue .product-card .cardbody{padding:8px!important}
+}
+</style>
 </head><body>
 <div class="top"><div class="brand">GURU CONNECT</div><div><small>Learn • Connect • Grow</small>　<a href="/"><b>Home</b></a></div></div>
 <header class="hero"><div class="wrap"><div class="eyebrow">THE GURU CONNECT STORE</div><h1>Discover. Choose.<br>Grow with us.</h1><p>Explore memberships, learning support and useful services in one place. Find the right option and buy securely through your GURU CONNECT member account.</p><div class="hero-tags"><span class="tag">✦ Curated services</span><span class="tag">✦ Clear pricing</span><span class="tag">✦ Secure UPI checkout</span></div></div></header>
