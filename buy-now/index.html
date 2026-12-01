@@ -1858,4 +1858,42 @@ $('utr').onsubmit=async e=>{e.preventDefault();if(!currentOrder)return;$('paymen
 $('logoutBtn').onclick=async()=>{const {error}=await sb.auth.signOut();if(error){alert('Unable to sign out: '+error.message);return}member=null;role='';pendingBuy=null;$('memberWelcome').textContent='';$('memberWelcome').classList.add('hidden');$('logoutBtn').classList.add('hidden');$('ordersPanel').classList.add('hidden');$('payment').classList.add('hidden');$('authModal').classList.add('hidden')};$('checkout').onclick=checkout;$('cartJump').onclick=()=>{if(!cart.size)return;totals();$('cartDetails').classList.toggle('hidden');if(!$('cartDetails').classList.contains('hidden'))$('cartDetails').scrollIntoView({behavior:'smooth',block:'start'})};$('closeCart').onclick=()=>$('cartDetails').classList.add('hidden');$('search').oninput=render;$('sort').onchange=render;$('filters').onclick=e=>{const b=e.target.closest('button[data-cat]');if(!b)return;category=b.dataset.cat;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));render()};$('closeModal').onclick=$('cancelLogin').onclick=()=>$('authModal').classList.add('hidden');$('refreshOrders').onclick=loadOrders;
 $('catalogue').addEventListener('click',e=>{const b=e.target.closest('[data-details]');if(!b)return;const p=products.find(x=>String(x.id)===String(b.dataset.details));if(p)openProductDetails(p)});$('catalogue').addEventListener('keydown',e=>{const b=e.target.closest('.desc[data-details]');if(!b||!['Enter',' '].includes(e.key))return;e.preventDefault();const p=products.find(x=>String(x.id)===String(b.dataset.details));if(p)openProductDetails(p)});$('detailsClose').onclick=()=>$('detailsModal').classList.add('hidden');$('detailsModal').addEventListener('click',e=>{if(e.target.id==='detailsModal')$('detailsModal').classList.add('hidden')});$('detailsBuy').onclick=()=>{$('detailsModal').classList.add('hidden');const p=products.find(x=>x.title===$('detailsTitle').textContent);if(p)buy(p)};document.addEventListener('keydown',e=>{if(e.key==='Escape')$('detailsModal').classList.add('hidden')});
 (async()=>{await loadCatalogue();const {data}=await sb.auth.getSession();if(data.session)await enter(data.session.user)})();
-</script></body></html>
+</script>
+<style id="gc-boxy-flat-last">
+/* Last-loaded product-card geometry: flat grey boxes with orange square borders */
+#catalogue > article.product-card,
+#catalogue > article.card.product-card,
+#catalogue article.product-card.card {
+  border:2px solid #f58220 !important; border-radius:0 !important;
+  background:#e3e6eb !important; box-shadow:none !important;
+  outline:0 !important; overflow:hidden !important; transform:none !important; padding:0 !important;
+}
+#catalogue > article.product-card::before,
+#catalogue > article.product-card::after { content:none !important; display:none !important; }
+#catalogue article.product-card .gc-card-brand {
+  border:0 !important; border-bottom:2px solid #f58220 !important;
+  border-radius:0 !important; margin:0 !important; background:#174b9b !important;
+  box-shadow:none !important; overflow:hidden !important;
+}
+#catalogue article.product-card .gc-card-brand::before,
+#catalogue article.product-card .gc-card-brand::after { content:none !important; display:none !important; }
+#catalogue article.product-card .avatar-mini,
+#catalogue article.product-card .photo,
+#catalogue article.product-card .cardbody,
+#catalogue article.product-card .desc,
+#catalogue article.product-card .buy,
+#catalogue article.product-card .prices,
+#catalogue article.product-card .valid { border-radius:0 !important; box-shadow:none !important; }
+#catalogue article.product-card .avatar-mini,
+#catalogue article.product-card .photo {
+  background:#d5d9df !important; border:0 !important; border-bottom:2px solid #f58220 !important;
+}
+#catalogue article.product-card .cardbody { background:#e3e6eb !important; }
+#catalogue article.product-card .desc { background:#d5d9df !important; border:1px solid #aeb5bf !important; }
+#catalogue article.product-card .buy { background:#f58220 !important; border:1px solid #d96c12 !important; color:#fff !important; }
+#catalogue article.product-card * { box-shadow:none !important; }
+#catalogue article.product-card img { border-radius:0 !important; }
+@media(max-width:620px) { #catalogue > article.product-card { border-radius:0 !important; } }
+</style>
+
+</body></html>
