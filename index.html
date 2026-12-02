@@ -13255,7 +13255,7 @@ async function loadJsPdf(){
 async function pdfRows(doc,rows,title,subtitle){
  const W=doc.internal.pageSize.getWidth(),H=doc.internal.pageSize.getHeight();let y=18;
  const page=()=>{doc.addPage();y=18};
- try{const img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src='guru-connect-new-header.png'});doc.addImage(img,'PNG',12,6,58,13);y=25;}catch(_){y=18;}
+ try{const img=await new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src='EMB.png?v=20261204'});doc.addImage(img,'PNG',12,6,58,13);y=25;}catch(_){y=18;}
  doc.setFontSize(15);doc.setFont(undefined,'bold');doc.text(title,12,y);y+=7;doc.setFontSize(8);doc.setFont(undefined,'normal');doc.text(subtitle,12,y);y+=7;
  const heads=['DATE / TIME','USER','ROLE','ID','TYPE','AMOUNT','REASON','REQUEST ID','TXN ID'];
  const widths=[24,25,15,22,24,16,38,28,27];let x=6;
