@@ -42,11 +42,11 @@ function cardMarkupM(d,qrMarkup){
  const cardNo=formatCardNumberM(d.cardNumber||d.membershipNo);
  const memberType=tutor?'PREMIUM TUTOR MEMBER':'PREMIUM STUDENT MEMBER';
  return '<article class="gcm-card '+(tutor?'tutor':'student')+'" id="gcmCardFace">'+
-  '<div class="gcm-top"><div class="gcm-brand"><img class="gcm-brand-logo" src="/R-EMB.webp?v=20261208" alt="Official GURU CONNECT logo"></div>'+
+  '<div class="gcm-top"><div class="gcm-brand"><img class="gcm-brand-logo" src="/R-EMB.webp?v=20261208" alt="Official GURU CONNECT symbol"><span class="gcm-brand-text"><b>GURU CONNECT</b><small>Connecting Mind - Creating Future</small></span></div>'+
   '<div class="gcm-plan"><b>'+plan+'</b><small>'+ (tutor?'PREMIUM TUTOR MEMBER':'PREMIUM STUDENT MEMBER') +'</small></div></div>'+
   '<div class="gcm-main"><div class="gcm-chip" aria-hidden="true"></div><div class="gcm-contactless" aria-hidden="true">)))</div>'+
   '<div class="gcm-premium-label">PREMIUM MEMBERSHIP</div><div class="gcm-number">'+escM(cardNo)+'</div>'+
-  '<div class="gcm-qr">'+(qrMarkup||'<span class="gcm-qr-placeholder">QR<br>VERIFY</span>')+'<small>SCAN FOR VERIFICATION</small></div>'+
+  '<div class="gcm-qr">'+(qrMarkup||'<span class="gcm-qr-placeholder">QR<br>VERIFY</span>')+'<small>SCAN TO VERIFY</small></div>'+
   '<div class="gcm-holder"><div class="gcm-name">'+escM(d.name||'MEMBER NAME')+'</div><div class="gcm-member-type">'+memberType+'</div></div>'+
   '<div class="gcm-details"><div><small>MEMBER SINCE</small><b>'+fmtM(d.from)+'</b></div><div><small>VALID THRU</small><b>'+fmtM(d.to)+'</b></div></div>'+
   '<div class="gcm-seal"><span>✦</span><b>PREMIUM</b><small>MEMBER</small><span>★ ★ ★</span></div></div>'+
