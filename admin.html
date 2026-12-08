@@ -703,25 +703,43 @@ body,body button,body input,body select,body textarea,body table,body th,body td
 .gcm-note{padding:10px 12px;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;color:#1e3a8a;font-size:11px;font-weight:800;line-height:1.5;margin-bottom:12px}
 .gcm-check{display:flex;gap:9px;align-items:flex-start;padding:11px;border:1px solid #fbbf24;background:#fffbeb;border-radius:10px;font-size:11px;font-weight:800;color:#92400e}
 .gcm-check input{width:auto;margin-top:2px}
-.gcm-card{width:100%;aspect-ratio:1.586;border-radius:16px;overflow:hidden;position:relative;color:#fff;box-shadow:0 15px 30px #0f172a28;border:2px solid #d7ad54;background:#064b39;display:flex;flex-direction:column}
-.gcm-card.student{background:#970d18}
-.gcm-card:before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle at 15% 28%,#ffffff18 0 2px,transparent 3px),radial-gradient(circle at 35% 70%,#ffffff16 0 2px,transparent 3px),radial-gradient(circle at 68% 30%,#ffffff16 0 2px,transparent 3px),linear-gradient(135deg,transparent 30%,#ffffff0d 30.2%,transparent 30.6%),linear-gradient(30deg,transparent 48%,#ffffff10 48.2%,transparent 48.6%);background-size:120px 100px,170px 130px,150px 120px,100% 100%,100% 100%;pointer-events:none}
-.gcm-top{height:25%;display:flex;align-items:center;justify-content:space-between;padding:2.3% 3%;background:linear-gradient(110deg,#fff9e9,#f6d88b 70%,#dcae4a);color:#092f69;position:relative;z-index:1}
-.gcm-brand{display:flex;align-items:center;min-width:0;width:54%;height:100%}.gcm-brand-logo{display:block;width:100%;max-height:90%;object-fit:contain;object-position:left center}
-.gcm-brandwords b{display:block;font-size:clamp(12px,2vw,21px);white-space:nowrap}.gcm-brandwords i{font-style:normal;font-weight:400}.gcm-brandwords small{display:block;font-size:clamp(7px,1vw,10px);font-style:italic;font-weight:700;margin-top:2px}
-.gcm-plan{background:linear-gradient(135deg,#f7e6b0,#d7a63c);border:1px solid #fff1bf;padding:5px 8px;text-align:center;color:#2b210c;min-width:24%}.gcm-plan b{display:block;font-size:clamp(8px,1.3vw,14px)}.gcm-plan small{font-size:clamp(6px,.9vw,9px);font-weight:900}
-.gcm-main{height:60%;position:relative;padding:3% 3%;z-index:1;flex:1}
-.gcm-chip{width:8%;height:23%;border-radius:7px;background:linear-gradient(135deg,#fff1ae,#d6a83e);border:2px solid #f8df8c;position:absolute;left:3%;top:12%;box-shadow:0 3px 7px #0005}.gcm-chip:before,.gcm-chip:after{content:"";position:absolute;left:33%;top:0;height:100%;width:33%;border-left:1px solid #916a20;border-right:1px solid #916a20}.gcm-chip:after{left:0;top:33%;width:100%;height:33%;border:0;border-top:1px solid #916a20;border-bottom:1px solid #916a20}
-.gcm-premium-label{position:absolute;left:14%;top:17%;font-size:clamp(10px,1.8vw,20px);font-weight:900;color:#f6d77e;text-shadow:0 2px 4px #0008}
-.gcm-name{position:absolute;left:3%;top:45%;font-size:clamp(14px,2.3vw,25px);font-weight:800;text-shadow:0 2px 5px #0008;max-width:58%;overflow-wrap:anywhere}
-.gcm-details{position:absolute;left:3%;bottom:9%;display:flex;gap:2.5%;width:67%}.gcm-details div{border-right:1px solid #e7c96a;padding-right:2.5%;min-width:0}.gcm-details small{display:block;font-size:clamp(6px,.8vw,9px);color:#f6dda0;font-weight:800}.gcm-details b{display:block;font-size:clamp(8px,1.1vw,12px);color:#ffdc62;white-space:nowrap}
-.gcm-qr{position:absolute;right:19%;top:11%;width:14%;text-align:center;background:#fff;padding:3px;border-radius:5px}.gcm-qr img{width:100%;display:block}.gcm-qr small{font-size:clamp(5px,.65vw,7px);color:#1e293b;font-weight:900;white-space:nowrap}.gcm-qr-placeholder{display:grid;place-items:center;aspect-ratio:1;color:#1d4ed8;background:#eff6ff;font-size:9px;font-weight:900}
-.gcm-seal{position:absolute;right:3%;bottom:6%;width:16%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#111827 48%,#b98a2f 50%,#f4d77d 58%,#8c641c 63%,#f7e3a2 68%,#946b24 73%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffdf75;text-align:center;text-shadow:0 1px 2px #000;font-weight:900}.gcm-seal b{font-size:clamp(7px,1vw,11px)}.gcm-seal small{font-size:clamp(6px,.8vw,8px)}.gcm-seal span{font-size:clamp(7px,1vw,10px)}
-.gcm-bottom{height:15%;position:relative;z-index:1;padding:1.5% 3%;background:linear-gradient(100deg,#d6a73d,#f9e6aa 50%,#bc8a2a);color:#082f6c}.gcm-bottom b{display:block;font-size:clamp(11px,1.8vw,19px)}.gcm-bottom small{font-size:clamp(7px,1vw,10px);font-style:italic;font-weight:700}
+.gcm-card{--card-a:#063c31;--card-b:#0b5947;--card-c:#032b24;width:100%;aspect-ratio:1.586;border-radius:17px;overflow:hidden;position:relative;color:#f7e8bc;box-shadow:0 18px 38px rgba(4,18,15,.28),inset 0 0 0 1px rgba(255,239,187,.32);border:1px solid #c8a85c;background:linear-gradient(128deg,var(--card-a),var(--card-b) 48%,var(--card-c));display:flex;flex-direction:column;isolation:isolate}
+.gcm-card.student{--card-a:#710d18;--card-b:#a91420;--card-c:#4a0710}
+.gcm-card:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.58;background:radial-gradient(ellipse at 82% 12%,rgba(255,220,143,.22),transparent 32%),repeating-radial-gradient(ellipse at 100% 0%,transparent 0 12px,rgba(245,211,139,.12) 13px 14px,transparent 15px 25px),linear-gradient(145deg,transparent 0 42%,rgba(255,255,255,.055) 42.2%,transparent 42.7%),linear-gradient(32deg,transparent 0 65%,rgba(255,255,255,.055) 65.2%,transparent 65.7%)}
+.gcm-card:after{content:"";position:absolute;inset:5px;border:1px solid rgba(240,211,144,.48);border-radius:13px;pointer-events:none;z-index:5}
+.gcm-top{height:23%;display:flex;align-items:center;justify-content:space-between;padding:2.6% 4%;position:relative;z-index:2;border-bottom:1px solid rgba(236,208,142,.38);background:linear-gradient(90deg,rgba(0,0,0,.18),rgba(255,255,255,.035))}
+.gcm-brand{display:flex;align-items:center;min-width:0;width:43%;height:100%}
+.gcm-brand-logo{display:block;width:100%;max-height:90%;object-fit:contain;object-position:left center;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}
+.gcm-plan{min-width:29%;max-width:38%;padding:6px 10px;text-align:center;color:#35250a;background:linear-gradient(135deg,#f8edc9 0%,#dfc17a 45%,#f6e4ad 70%,#b88b3b 100%);border:1px solid #fff0bd;border-radius:5px;box-shadow:0 3px 10px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.75)}
+.gcm-plan b{display:block;font-size:clamp(8px,1.35vw,14px);font-weight:950;letter-spacing:.055em;white-space:nowrap}
+.gcm-plan small{display:block;font-size:clamp(6px,.82vw,9px);font-weight:900;letter-spacing:.08em;margin-top:2px;white-space:nowrap}
+.gcm-main{height:62%;position:relative;padding:0 4%;z-index:1;flex:1}
+.gcm-chip{position:absolute;left:4%;top:11%;width:8.2%;height:24%;border-radius:7px;background:linear-gradient(135deg,#f8e8b0,#c79c4e 48%,#f2d98d);border:1px solid #f9e9b4;box-shadow:0 3px 7px rgba(0,0,0,.35),inset 0 0 0 1px rgba(112,76,24,.35)}
+.gcm-chip:before,.gcm-chip:after{content:"";position:absolute;left:33%;top:0;height:100%;width:33%;border-left:1px solid #8c682c;border-right:1px solid #8c682c}
+.gcm-chip:after{left:0;top:33%;width:100%;height:33%;border:0;border-top:1px solid #8c682c;border-bottom:1px solid #8c682c}
+.gcm-contactless{position:absolute;left:13.2%;top:15%;font-size:clamp(13px,2.3vw,24px);line-height:1;color:#f2d78d;letter-spacing:-.18em;transform:rotate(90deg);opacity:.95}
+.gcm-premium-label{position:absolute;left:4%;top:40%;font-size:clamp(9px,1.4vw,15px);font-weight:900;letter-spacing:.19em;color:#f1d58c;text-shadow:0 1px 3px #0008}
+.gcm-number{position:absolute;left:4%;top:53%;width:70%;font-family:"Courier New",monospace;font-size:clamp(13px,2.35vw,25px);font-weight:700;letter-spacing:.09em;color:#f6e6b8;text-shadow:0 2px 3px rgba(0,0,0,.55);white-space:nowrap}
+.gcm-qr{position:absolute;right:4.2%;top:10%;width:15%;padding:4px;background:#fff;border:1px solid #e6d5a4;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,.3);text-align:center}
+.gcm-qr img{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+.gcm-qr small{display:block;margin-top:3px;font-size:clamp(5px,.67vw,7px);line-height:1.2;color:#263342;font-weight:950;letter-spacing:.04em;white-space:nowrap}
+.gcm-qr-placeholder{display:grid;place-items:center;aspect-ratio:1;color:#1d3558;background:#f7f3e8;font-size:9px;font-weight:950;letter-spacing:.08em}
+.gcm-holder{position:absolute;left:4%;bottom:9%;max-width:64%;min-width:0}
+.gcm-name{font-size:clamp(12px,1.9vw,20px);font-weight:950;letter-spacing:.055em;color:#fff2cd;text-shadow:0 2px 4px #0008;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gcm-member-type{margin-top:2px;font-size:clamp(6px,.82vw,9px);font-weight:850;letter-spacing:.14em;color:#e8d39b}
+.gcm-details{position:absolute;left:4%;bottom:1.5%;display:flex;gap:5%;width:64%}
+.gcm-details div{min-width:0}
+.gcm-details small{display:block;font-size:clamp(5px,.68vw,7px);color:#e8d39b;font-weight:850;letter-spacing:.09em}
+.gcm-details b{display:block;font-size:clamp(7px,.95vw,10px);color:#fff0c4;font-weight:900;white-space:nowrap}
+.gcm-seal{position:absolute;right:4%;bottom:7%;width:15%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#193c32 0 43%,#d6b66a 44% 49%,#f5e1a4 50% 55%,#9b762f 56% 62%,#f0d78f 63% 68%,#805c20 69% 73%,transparent 74%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f4dc9a;text-align:center;text-shadow:0 1px 2px #000;font-weight:950;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}
+.gcm-card.student .gcm-seal{background:radial-gradient(circle,#6e101a 0 43%,#d6b66a 44% 49%,#f5e1a4 50% 55%,#9b762f 56% 62%,#f0d78f 63% 68%,#805c20 69% 73%,transparent 74%)}
+.gcm-seal b{font-size:clamp(6px,.9vw,10px);letter-spacing:.06em}.gcm-seal small{font-size:clamp(5px,.65vw,7px);letter-spacing:.08em}.gcm-seal span{font-size:clamp(7px,1vw,11px)}
+.gcm-bottom{height:15%;position:relative;z-index:2;padding:1.3% 4%;display:flex;align-items:center;justify-content:space-between;border-top:1px solid rgba(236,208,142,.42);background:rgba(0,0,0,.16);color:#e9d49a}
+.gcm-bottom b{font-size:clamp(7px,1vw,10px);letter-spacing:.16em}.gcm-bottom small{font-size:clamp(6px,.8vw,8px);font-weight:800;letter-spacing:.09em}
 .gcm-record{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1px solid #dbe3ef;border-radius:10px;padding:10px;margin-top:8px;background:#fff}.gcm-record small{display:block;color:#64748b;font-size:10px;margin-top:3px}.gcm-record-actions{display:flex;gap:6px;flex-wrap:wrap}.gcm-record-actions button{border:0;border-radius:7px;padding:8px;background:#0f766e;color:#fff;font-weight:900;font-size:10px;cursor:pointer}.gcm-record-actions button[data-gcm-revoke]{background:#b91c1c}
 #gcmLiveLinkWrap[hidden]{display:none}
 @media(max-width:850px){#gcmAdminLayout{grid-template-columns:1fr}.gcm-card{max-width:700px;margin:auto}}
-@media(max-width:560px){#gcmAdminLayout .gcm-fields{grid-template-columns:1fr}.gcm-field.wide{grid-column:auto}.gcm-record{align-items:flex-start;flex-direction:column}.gcm-record-actions{width:100%}.gcm-record-actions button{flex:1}.gcm-card{border-radius:10px}.gcm-details b{font-size:7px}.gcm-details small{font-size:5px}}
+@media(max-width:560px){#gcmAdminLayout .gcm-fields{grid-template-columns:1fr}.gcm-field.wide{grid-column:auto}.gcm-record{align-items:flex-start;flex-direction:column}.gcm-record-actions{width:100%}.gcm-record-actions button{flex:1}.gcm-card{border-radius:10px}.gcm-number{font-size:clamp(11px,2.1vw,18px)}}
 </style>
 </head><body>
 <header class="head"><div class="headin"><div class="gc-admin-brand"><img src="/R-EMB.webp?v=20261204" alt="GURU CONNECT — Connecting Mind - Creating Future"></div><div class="gc-admin-titlebar"><span class="gc-admin-title-icon">▦</span><div><h1>Admin Dashboard</h1><p>Manage Your Platform Efficiently</p></div></div><div class="gc-admin-helpline"><span class="gc-admin-headset">◉</span><div><b>Helpline</b><a href="mailto:support@guruconnnect.in">support@guruconnnect.in</a></div></div><div class="gc-admin-user"><span>AJ</span><b>Admin</b></div><button id="logout" class="btn light">↪ LOG OUT</button></div></header>
@@ -932,7 +950,7 @@ body,body button,body input,body select,body textarea,body table,body th,body td
      <div class="gcm-field"><label for="gcmPlan">Membership plan</label><select id="gcmPlan"><option value="TUTOR PREMIUM MEMBERSHIP">Tutor Premium Membership</option><option value="STUDENT HELPLINE MEMBERSHIP">Student Helpline Membership</option></select></div>
      <div class="gcm-field wide"><label for="gcmName">Member name (printed on card)</label><input id="gcmName" placeholder="Member full name"></div>
      <div class="gcm-field"><label for="gcmMemberPublicId">Existing member ID</label><input id="gcmMemberPublicId" placeholder="Public member ID"></div>
-     <div class="gcm-field"><label for="gcmMembershipNo">Membership number (auto if blank)</label><input id="gcmMembershipNo" placeholder="Generated when issuing"></div>
+     <div class="gcm-field"><label for="gcmMembershipNo">16-digit card number (auto if blank)</label><input id="gcmMembershipNo" placeholder="8801 0000 0000 0000"></div>
      <div class="gcm-field"><label for="gcmAmount">Annual plan amount (₹)</label><select id="gcmAmount"><option value="5000">₹5,000</option><option value="6000">₹6,000</option><option value="0">Tutor / Admin exception</option></select></div>
      <div class="gcm-field"><label>Subscription duration</label><label class="gcm-check" style="text-transform:none"><input id="gcmAnnual" type="checkbox" checked> Annual subscription</label></div>
      <div class="gcm-field wide"><label class="gcm-check"><input id="gcmPaymentConfirmed" type="checkbox"> Admin confirms that the annual membership payment has been received / verified.</label></div>
@@ -950,7 +968,7 @@ body,body button,body input,body select,body textarea,body table,body th,body td
    <div class="gcm-panel">
     <h3>2. Live membership card preview</h3>
     <div id="gcmPreview"></div>
-    <p class="muted">Tutor cards use Emerald Green + Gold. Student Helpline cards use Premium Red + Gold. QR verification is generated only after the membership record is saved.</p>
+    <p class="muted">Credit-card format: 16-digit card number, chip, contactless mark, QR, premium seal and annual validity. Scan the QR to open a live digital card with a five-minute verification window.</p>
    </div>
   </div>
  </div>
