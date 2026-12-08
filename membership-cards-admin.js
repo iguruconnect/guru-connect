@@ -10,6 +10,7 @@ const plusYearM=s=>{const d=new Date((s||todayM())+'T12:00:00');d.setFullYear(d.
 const fmtM=s=>{if(!s)return '—';const p=String(s).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:s};
 const normM=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
 function formatCardNumberM(value){const digits=String(value||'').replace(/\D/g,'').slice(0,16);return digits.replace(/(\d{4})(?=\d)/g,'$1 ').trim()||'---- ---- ---- ----'}
+window.formatCardNumberM=formatCardNumberM;
 function membersM(){
  try{return (users||[]).filter(u=>['student','tutor'].includes(String(u.role||'').toLowerCase()))}catch(_){return []}
 }
