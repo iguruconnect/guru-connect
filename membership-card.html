@@ -20,7 +20,33 @@
 .notice{margin-top:13px;color:#596579;font-size:11px;text-align:center;line-height:1.55}
 @media(max-width:560px){body{padding:12px}.live-head{padding:12px}.gcm-card{border-radius:10px}.gcm-number{font-size:clamp(10px,2.1vw,18px);letter-spacing:.04em}.gcm-plan{padding:4px 6px}.timer-value{font-size:20px}}@media(max-width:390px){.gcm-number{font-size:9px}.gcm-name{font-size:10px}.gcm-plan b{font-size:7px}.gcm-plan small{font-size:5px}}
 @media print{@page{size:86mm 54mm;margin:0}html,body{margin:0;padding:0;background:#fff}.wrap{width:86mm}.live-head,.timer-panel,.status,.notice{display:none!important}.gcm-card{width:86mm;height:54mm;aspect-ratio:auto;border-radius:3mm;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}}
-</style></head>
+<style id="gcmPremiumReferenceDesign">
+.gcm-card{--card-a:#064b3d;--card-b:#08705a;--card-c:#02372e;width:100%;aspect-ratio:1.586;border-radius:17px;overflow:hidden;position:relative;color:#f7e7b6;border:1px solid #d2b46c;background:linear-gradient(115deg,var(--card-a) 0%,var(--card-b) 56%,var(--card-c) 100%);box-shadow:0 18px 42px rgba(0,0,0,.27),inset 0 0 0 1px rgba(255,238,185,.28);display:flex;flex-direction:column;isolation:isolate}
+.gcm-card.student{--card-a:#a20d18;--card-b:#d21b20;--card-c:#7b0711}
+.gcm-card:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.8;background:radial-gradient(circle at 65% 18%,rgba(255,226,164,.24),transparent 24%),repeating-radial-gradient(ellipse at 100% 0%,transparent 0 13px,rgba(255,225,157,.17) 14px 15px,transparent 16px 27px),linear-gradient(32deg,transparent 0 45%,rgba(255,255,255,.09) 45.2%,transparent 45.7%),linear-gradient(145deg,transparent 0 68%,rgba(255,255,255,.08) 68.2%,transparent 68.7%),linear-gradient(90deg,transparent 0 48%,rgba(255,255,255,.07) 48.2%,transparent 48.5%)}
+.gcm-card:after{content:"";position:absolute;inset:5px;border:1px solid rgba(241,216,151,.55);border-radius:13px;pointer-events:none;z-index:6}
+.gcm-top{height:25%;flex:0 0 25%;display:flex;align-items:center;justify-content:space-between;padding:2.6% 4%;position:relative;z-index:2;border:0;background:linear-gradient(90deg,rgba(0,0,0,.12),rgba(255,255,255,.035))}
+.gcm-brand{width:59%;gap:8px}.gcm-brand-logo{width:clamp(29px,5.8vw,54px);height:clamp(29px,5.8vw,54px)}
+.gcm-brand-text{color:#f4dfa6}.gcm-brand-text b{font-size:clamp(9px,1.55vw,17px);letter-spacing:.025em}.gcm-brand-text small{font-size:clamp(5px,.78vw,8px);font-weight:600;letter-spacing:.015em}
+.gcm-plan{min-width:31%;max-width:39%;padding:6px 9px;border-radius:5px;background:linear-gradient(135deg,#fff2c9,#d9bd78 48%,#f8e7b1 72%,#b18b43);border:1px solid #fff0bd;box-shadow:0 3px 9px #0005,inset 0 1px 0 #fff}
+.gcm-plan b{font-size:clamp(8px,1.3vw,14px);letter-spacing:.025em}.gcm-plan small{font-size:clamp(5px,.72vw,8px);letter-spacing:.035em}
+.gcm-main{height:75%;flex:1;position:relative;padding:0 4%;z-index:1}
+.gcm-chip{left:9%;top:20%;width:13%;height:24%;border-radius:7px;background:linear-gradient(135deg,#fff0b8,#c69b4d 48%,#f3dc9b);border:1px solid #f8e5aa;box-shadow:0 3px 8px #0006,inset 0 0 0 1px #86642d}
+.gcm-chip:before{left:33%;width:33%;border-color:#89682e}.gcm-chip:after{top:33%;height:33%;border-color:#89682e}
+.gcm-contactless{left:2.5%;top:25%;font-size:clamp(14px,2.5vw,25px);color:#f1d88f}
+.gcm-premium-label{left:27%;top:29%;font-size:clamp(9px,1.45vw,16px);letter-spacing:.055em;color:#f4d98f;text-shadow:0 2px 4px #0008}
+.gcm-number{left:9%;top:53%;width:83%;font-size:clamp(13px,2.45vw,26px);letter-spacing:.11em;color:#fff0c4;text-shadow:0 2px 3px #0009}
+.gcm-qr{right:5%;top:13%;width:15%;padding:4px;border:1px solid #e6d5a4;border-radius:3px;z-index:2}
+.gcm-holder{left:9%;bottom:9%;max-width:68%;z-index:2}.gcm-name{font-size:clamp(11px,1.8vw,19px);letter-spacing:.035em;color:#f7e6b6}.gcm-member-type{font-size:clamp(6px,.82vw,9px);letter-spacing:.08em;color:#ead59c}
+.gcm-details{left:9%;bottom:1.5%;width:58%;gap:8%;z-index:2}.gcm-details small{font-size:clamp(5px,.66vw,7px)}.gcm-details b{font-size:clamp(7px,.94vw,10px)}
+.gcm-seal{right:4%;bottom:6%;width:16%;z-index:3;background:radial-gradient(circle,#174c3e 0 42%,#d9b96d 43% 49%,#f8e6b1 50% 55%,#a17b34 56% 63%,#f4dc98 64% 69%,#805c20 70% 74%,transparent 75%)}
+.gcm-card.student .gcm-seal{background:radial-gradient(circle,#8f111b 0 42%,#d9b96d 43% 49%,#f8e6b1 50% 55%,#a17b34 56% 63%,#f4dc98 64% 69%,#805c20 70% 74%,transparent 75%)}
+.gcm-seal b{font-size:clamp(6px,.88vw,10px)}.gcm-bottom{display:none}
+.gcm-main:after{content:"";position:absolute;right:-1%;bottom:-1%;width:31%;height:23%;z-index:1;pointer-events:none;background:linear-gradient(145deg,transparent 0 34%,rgba(255,232,174,.98) 35% 44%,#a77d31 45% 49%,#f6e2a5 50% 59%,transparent 60%);clip-path:polygon(38% 0,100% 0,100% 100%,0 100%)}
+.gcm-live-stamp{z-index:2}
+@media(max-width:560px){.gcm-card{border-radius:10px}.gcm-number{font-size:clamp(10px,2.1vw,18px)}.gcm-plan{padding:4px 6px}}
+@media(max-width:390px){.gcm-number{font-size:9px}.gcm-name{font-size:10px}.gcm-plan b{font-size:7px}.gcm-plan small{font-size:5px}}
+</style></style></head>
 <body><main class="wrap">
 <header class="live-head"><div><b>GURU CONNECT</b><small>PREMIUM MEMBERSHIP VERIFICATION</small></div><span class="live-indicator"><i class="live-dot"></i> LIVE CHECK</span></header>
 <section class="timer-panel" id="timerPanel" hidden><div class="timer-top"><span class="timer-label">LIVE VERIFICATION WINDOW</span><strong class="timer-value" id="timerValue">05:00</strong></div><div class="timer-track"><div class="timer-fill" id="timerFill"></div></div></section>
