@@ -9,6 +9,7 @@ const todayM=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMont
 const plusYearM=s=>{const d=new Date((s||todayM())+'T12:00:00');d.setFullYear(d.getFullYear()+1);d.setDate(d.getDate()-1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const fmtM=s=>{if(!s)return '—';const p=String(s).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:s};
 const normM=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]/g,'');
+function formatCardNumberM(value){const digits=String(value||'').replace(/\D/g,'').slice(0,16);return digits.replace(/(\d{4})(?=\d)/g,'$1 ').trim()||'---- ---- ---- ----'}
 function membersM(){
  try{return (users||[]).filter(u=>['student','tutor'].includes(String(u.role||'').toLowerCase()))}catch(_){return []}
 }
