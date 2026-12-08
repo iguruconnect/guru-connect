@@ -30,10 +30,11 @@
 <script>
 (async()=>{
  const status=document.getElementById('status'),host=document.getElementById('card'),timerPanel=document.getElementById('timerPanel'),timerValue=document.getElementById('timerValue'),timerFill=document.getElementById('timerFill'),notice=document.getElementById('notice');
+ let interval=null,recheckTimer=null;
  const esc=v=>String(v??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const date=s=>{if(!s)return '—';const p=String(s).split('-');return p.length===3?p[2]+'/'+p[1]+'/'+p[0]:s};
  const cardNo=v=>{const n=String(v||'').replace(/\D/g,'');return n.length===16?n.match(/.{1,4}/g).join(' '):esc(v||'—')};
- function expireScreen(){host.innerHTML='';timerPanel.hidden=true;status.textContent='VERIFICATION WINDOW EXPIRED — PLEASE SCAN THE MEMBERSHIP CARD QR AGAIN';status.className='status expired';notice.textContent='For security, this live verification screen is available for five minutes per scan.'}
+ function expireScreen(){if(interval)clearInterval(interval);if(recheckTimer)clearInterval(recheckTimer);host.innerHTML='';timerPanel.hidden=true;status.textContent='VERIFICATION WINDOW EXPIRED — PLEASE SCAN THE MEMBERSHIP CARD QR AGAIN';status.className='status expired';notice.textContent='For security, this live verification screen is available for five minutes per scan.'}
  try{
   const token=new URLSearchParams(location.search).get('id');
   if(!token||!/^[a-f0-9-]{32,36}$/i.test(token))throw new Error('Invalid membership verification link.');
@@ -53,9 +54,9 @@
    '<div class="gcm-qr gcm-live-stamp"><strong>✓</strong><small>LIVE VERIFIED</small></div><div class="gcm-holder"><div class="gcm-name">'+esc(d.name)+'</div><div class="gcm-member-type">'+memberType+'</div></div>'+
    '<div class="gcm-details"><div><small>MEMBER SINCE</small><b>'+date(d.from)+'</b></div><div><small>VALID THRU</small><b>'+date(d.to)+'</b></div></div><div class="gcm-seal"><span>✦</span><b>PREMIUM</b><small>MEMBER</small><span>★ ★ ★</span></div></div>'+
    '<div class="gcm-bottom"><b>GURU CONNECT</b><small>CONNECTING MIND · CREATING FUTURE</small></div></article>';
-  let interval;
-  const tick=()=>{const left=Math.max(0,expiresAt-Date.now()),seconds=Math.ceil(left/1000),mm=String(Math.floor(seconds/60)).padStart(2,'0'),ss=String(seconds%60).padStart(2,'0');timerValue.textContent=mm+':'+ss;timerValue.classList.toggle('urgent',seconds<=30);timerFill.style.width=(left/300000*100)+'%';if(left<=0){clearInterval(interval);expireScreen()}};
-  tick();interval=setInterval(tick,250);
+  const tick=()=>{const left=Math.max(0,expiresAt-Date.now()),seconds=Math.ceil(left/1000),mm=String(Math.floor(seconds/60)).padStart(2,'0'),ss=String(seconds%60).padStart(2,'0');timerValue.textContent=mm+':'+ss;timerValue.classList.toggle('urgent',seconds<=30);timerFill.style.width=(left/300000*100)+'%';if(left<=0)expireScreen()};
+  const recheck=async()=>{try{const check=await fetch(endpoint,{method:'GET',cache:'no-store',headers:{'Accept':'application/json'}});const latest=await check.json().catch(()=>({}));const latestState=String(latest.membership?.status||'').toUpperCase();if(check.ok&&latestState!=='ACTIVE'){if(interval)clearInterval(interval);if(recheckTimer)clearInterval(recheckTimer);host.innerHTML='';timerPanel.hidden=true;status.textContent=latestState==='REVOKED'?'THIS MEMBERSHIP HAS BEEN REVOKED':'THIS MEMBERSHIP IS NO LONGER ACTIVE';status.className='status '+(latestState==='REVOKED'?'revoked':'expired');notice.textContent='The membership status changed while this verification screen was open.'}}catch(_){/* Keep the current display during a temporary network interruption. */}};
+  tick();interval=setInterval(tick,250);recheckTimer=setInterval(recheck,20000);
  }catch(e){status.textContent=e.message||'Unable to verify membership';status.className='status '+(e.kind==='revoked'?'revoked':e.kind==='expired'?'expired':'invalid');host.innerHTML='';timerPanel.hidden=true;notice.textContent='Please contact GURU CONNECT Admin if you believe this status is incorrect.'}
 })();
 </script></body></html>
