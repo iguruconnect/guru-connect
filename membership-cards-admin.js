@@ -121,6 +121,8 @@ function printCardM(){
 function initM(){
  if(!$m('gcmMember'))return;
  $m('gcmMemberSearch').addEventListener('input',fillMembersM);
+ $m('gcmMember').addEventListener('focus',fillMembersM);
+ document.querySelector('[data-sec="membership"]')?.addEventListener('click',()=>setTimeout(fillMembersM,0));
  $m('gcmMember').addEventListener('change',()=>{
   selectedMember=memberByIdM($m('gcmMember').value);
   if(!selectedMember){renderPreviewM();return}
