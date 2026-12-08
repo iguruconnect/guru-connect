@@ -38,9 +38,19 @@ function eligibilityM(d){
  return false;
 }
 function cardMarkupM(d,qrMarkup){
- const tutor=d.category==='tutor',primary=tutor?'#07563f':'#a70f19',secondary=tutor?'#003f32':'#76070f';
- const plan=tutor?'TUTOR PREMIUM MEMBERSHIP':'STUDENT PREMIUM HELPLINE MEMBERSHIP';
- return '<article class="gcm-card '+(tutor?'tutor':'student')+'" id="gcmCardFace"><div class="gcm-top"><div class="gcm-brand"><img class="gcm-brand-logo" src="/R-EMB.webp?v=20261208" alt="GURU CONNECT logo"></div><div class="gcm-plan"><b>'+plan+'</b><small>ANNUAL MEMBERSHIP</small></div></div><div class="gcm-main"><div class="gcm-chip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="gcm-premium-label">PREMIUM MEMBERSHIP</div><div class="gcm-name">'+escM(d.name||'MEMBER NAME')+'</div><div class="gcm-details"><div><small>MEMBERSHIP NO.</small><b>'+escM(d.membershipNo||'GC-MEM-000000')+'</b></div><div><small>MEMBER SINCE</small><b>'+fmtM(d.from)+'</b></div><div><small>VALID THRU</small><b>'+fmtM(d.to)+'</b></div></div><div class="gcm-qr">'+(qrMarkup||'<span class="gcm-qr-placeholder">QR<br>VERIFY</span>')+'<small>SCAN FOR LIVE VERIFICATION</small></div><div class="gcm-seal"><span>✦</span><b>PREMIUM</b><small>MEMBER</small><span>★ ★ ★</span></div></div><div class="gcm-bottom"><b>GURU CONNECT</b><small>'+(tutor?'Empowering Tutors for a Better Tomorrow':'Your Learning Partner – Always!')+'</small></div></article>';
+ const tutor=d.category==='tutor',plan=tutor?'TUTOR PREMIUM':'STUDENT PREMIUM';
+ const cardNo=formatCardNumberM(d.cardNumber||d.membershipNo);
+ const memberType=tutor?'PREMIUM TUTOR MEMBER':'PREMIUM STUDENT MEMBER';
+ return '<article class="gcm-card '+(tutor?'tutor':'student')+'" id="gcmCardFace">'+
+  '<div class="gcm-top"><div class="gcm-brand"><img class="gcm-brand-logo" src="/R-EMB.webp?v=20261208" alt="Official GURU CONNECT logo"></div>'+
+  '<div class="gcm-plan"><b>'+plan+'</b><small>'+ (tutor?'PREMIUM TUTOR MEMBER':'PREMIUM STUDENT MEMBER') +'</small></div></div>'+
+  '<div class="gcm-main"><div class="gcm-chip" aria-hidden="true"></div><div class="gcm-contactless" aria-hidden="true">)))</div>'+
+  '<div class="gcm-premium-label">PREMIUM MEMBERSHIP</div><div class="gcm-number">'+escM(cardNo)+'</div>'+
+  '<div class="gcm-qr">'+(qrMarkup||'<span class="gcm-qr-placeholder">QR<br>VERIFY</span>')+'<small>SCAN FOR VERIFICATION</small></div>'+
+  '<div class="gcm-holder"><div class="gcm-name">'+escM(d.name||'MEMBER NAME')+'</div><div class="gcm-member-type">'+memberType+'</div></div>'+
+  '<div class="gcm-details"><div><small>MEMBER SINCE</small><b>'+fmtM(d.from)+'</b></div><div><small>VALID THRU</small><b>'+fmtM(d.to)+'</b></div></div>'+
+  '<div class="gcm-seal"><span>✦</span><b>PREMIUM</b><small>MEMBER</small><span>★ ★ ★</span></div></div>'+
+  '<div class="gcm-bottom"><b>GURU CONNECT</b><small>CONNECTING MIND · CREATING FUTURE</small></div></article>';
 }
 function renderPreviewM(){
  const d=cardDataM();const target=$m('gcmPreview');
@@ -55,8 +65,9 @@ function syncRoleM(){
  renderPreviewM();
 }
 function newMembershipNoM(role){
- const prefix=role==='tutor'?'GC-TUT':'GC-STU';
- return prefix+'-'+String(Date.now()).slice(-6)+String(Math.floor(Math.random()*90+10));
+ const bytes=new Uint8Array(12);
+ crypto.getRandomValues(bytes);
+ return '8801'+Array.from(bytes,b=>String(b%10)).join('');
 }
 function makeQrM(url){
  if(typeof QRCode!=='function')throw new Error('QR library is unavailable. Refresh the Admin Panel and try again.');
@@ -79,17 +90,18 @@ async function saveCardM(){
   if(String(selectedMember.role||'').toLowerCase()!==d.category&&!override)throw new Error('The selected member category does not match this membership type. Use Admin Manual Grant only if intentional.');
   const session=(await sb.auth.getSession()).data?.session;
   if(!session)throw new Error('Admin session expired. Please sign in again.');
-  const membershipNo=$m('gcmMembershipNo').value.trim()||newMembershipNoM(d.category);
+  const membershipNo=String($m('gcmMembershipNo').value||'').replace(/\D/g,'')||newMembershipNoM(d.category);
+  if(!/^\d{16}$/.test(membershipNo))throw new Error('Card number must contain exactly 16 digits.');
   const token=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
-  const record={v:1,token,membershipNo,name:d.name,category:d.category,plan:d.plan,amount:d.amount||null,annual:d.annual,memberId:d.memberId,memberUserId:String(selectedMember.user_id||selectedMember.id||''),from:d.from,to:d.to,status:'ACTIVE',notes:d.notes,adminGrant:override,paymentConfirmed:$m('gcmPaymentConfirmed').checked,eligibleByPlan:eligibilityM(d),createdAt:new Date().toISOString(),createdBy:session.user.email||session.user.id};
+  const record={v:1,token,membershipNo,cardNumber:membershipNo,name:d.name,category:d.category,plan:d.plan,amount:d.amount||null,annual:d.annual,memberId:d.memberId,memberUserId:String(selectedMember.user_id||selectedMember.id||''),from:d.from,to:d.to,status:'ACTIVE',notes:d.notes,adminGrant:override,paymentConfirmed:$m('gcmPaymentConfirmed').checked,eligibleByPlan:eligibilityM(d),createdAt:new Date().toISOString(),createdBy:session.user.email||session.user.id};
   const qr=makeQrM(liveBase+encodeURIComponent(token));
   const path=folder+'/'+token+'.json';
   const up=await sb.storage.from(bucket).upload(path,new Blob([JSON.stringify(record)],{type:'application/json'}),{upsert:false,contentType:'application/json',cacheControl:'no-store'});
   if(up.error)throw up.error;
   currentToken=token;generated=true;
-  const card={...record};
+  const card={...record,cardNumber:membershipNo};
   $m('gcmPreview').innerHTML=cardMarkupM(card,'<img alt="Membership verification QR" src="'+qr+'">');
-  $m('gcmMembershipNo').value=membershipNo;
+  $m('gcmMembershipNo').value=formatCardNumberM(membershipNo);
   $m('gcmLiveLink').value=liveBase+token;
   $m('gcmLiveLinkWrap').hidden=false;
   $m('gcmPrint').disabled=false;$m('gcmCopy').disabled=false;
@@ -108,7 +120,7 @@ async function loadRecordsM(){
   if(!files.length){box.innerHTML='<div class="empty">No premium membership cards generated yet.</div>';return}
   const rows=[];
   for(const f of files){try{const dl=await sb.storage.from(bucket).download(folder+'/'+f.name);if(dl.error)continue;const d=JSON.parse(await dl.data.text());rows.push(d)}catch(_){}}
-  box.innerHTML=rows.sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).map(d=>'<article class="gcm-record"><div><b>'+escM(d.name)+'</b><small>'+escM(d.category.toUpperCase())+' · '+escM(d.membershipNo)+' · '+escM(d.plan)+' · '+escM(d.status)+'</small><small>Valid: '+fmtM(d.from)+' – '+fmtM(d.to)+'</small></div><div class="gcm-record-actions"><button type="button" data-gcm-view="'+escM(d.token)+'">LIVE VERIFY</button><button type="button" data-gcm-revoke="'+escM(d.token)+'">REVOKE</button></div></article>').join('');
+  box.innerHTML=rows.sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt))).map(d=>'<article class="gcm-record"><div><b>'+escM(d.name)+'</b><small>'+escM(d.category.toUpperCase())+' · '+escM(formatCardNumberM(d.cardNumber||d.membershipNo))+' · '+escM(d.plan)+' · '+escM(d.status)+'</small><small>Valid: '+fmtM(d.from)+' – '+fmtM(d.to)+'</small></div><div class="gcm-record-actions"><button type="button" data-gcm-view="'+escM(d.token)+'">LIVE VERIFY</button><button type="button" data-gcm-revoke="'+escM(d.token)+'">REVOKE</button></div></article>').join('');
   box.querySelectorAll('[data-gcm-view]').forEach(b=>b.onclick=()=>window.open(liveBase+encodeURIComponent(b.dataset.gcmView),'_blank','noopener'));
   box.querySelectorAll('[data-gcm-revoke]').forEach(b=>b.onclick=async()=>{if(!confirm('Revoke this membership card? Its live QR will immediately show REVOKED.'))return;b.disabled=true;try{const path=folder+'/'+b.dataset.gcmRevoke+'.json';const dl=await sb.storage.from(bucket).download(path);if(dl.error)throw dl.error;const d=JSON.parse(await dl.data.text());d.status='REVOKED';d.revokedAt=new Date().toISOString();const up=await sb.storage.from(bucket).update(path,new Blob([JSON.stringify(d)],{type:'application/json'}),{upsert:true,contentType:'application/json',cacheControl:'no-store'});if(up.error)throw up.error;sayM('Membership revoked. QR verification will now show REVOKED.');await loadRecordsM()}catch(e){sayM('Could not revoke membership: '+e.message);b.disabled=false}});
  }catch(e){box.innerHTML='<div class="empty">Could not load membership register: '+escM(e.message||e)+'</div>'}
