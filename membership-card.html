@@ -45,9 +45,7 @@
   if(state==='REVOKED')throw Object.assign(new Error('THIS MEMBERSHIP HAS BEEN REVOKED'),{kind:'revoked'});
   if(state!=='ACTIVE')throw Object.assign(new Error('THIS MEMBERSHIP IS NOT ACTIVE'),{kind:'expired'});
   const tutor=d.category==='tutor',plan=tutor?'TUTOR PREMIUM':'STUDENT PREMIUM',memberType=tutor?'PREMIUM TUTOR MEMBER':'PREMIUM STUDENT MEMBER';
-  const storageKey='gc-membership-live-until:'+token;
-  let expiresAt=Number(sessionStorage.getItem(storageKey)||0);
-  if(!expiresAt){expiresAt=Number(payload.sessionExpiresAt)||Date.now()+300000;sessionStorage.setItem(storageKey,String(expiresAt))}
+  const expiresAt=Number(payload.sessionExpiresAt)||Date.now()+300000;
   if(expiresAt<=Date.now()){expireScreen();return}
   status.textContent='✓ ACTIVE MEMBERSHIP — VERIFIED BY GURU CONNECT';status.className='status';timerPanel.hidden=false;
   host.innerHTML='<article class="gcm-card '+(tutor?'tutor':'student')+'"><div class="gcm-top"><div class="gcm-brand"><img class="gcm-brand-logo" src="/R-EMB.webp?v=20261208" alt="Official GURU CONNECT logo"></div><div class="gcm-plan"><b>'+plan+'</b><small>'+(tutor?'PREMIUM TUTOR MEMBER':'PREMIUM STUDENT MEMBER')+'</small></div></div>'+
@@ -55,8 +53,9 @@
    '<div class="gcm-qr gcm-live-stamp"><strong>✓</strong><small>LIVE VERIFIED</small></div><div class="gcm-holder"><div class="gcm-name">'+esc(d.name)+'</div><div class="gcm-member-type">'+memberType+'</div></div>'+
    '<div class="gcm-details"><div><small>MEMBER SINCE</small><b>'+date(d.from)+'</b></div><div><small>VALID THRU</small><b>'+date(d.to)+'</b></div></div><div class="gcm-seal"><span>✦</span><b>PREMIUM</b><small>MEMBER</small><span>★ ★ ★</span></div></div>'+
    '<div class="gcm-bottom"><b>GURU CONNECT</b><small>CONNECTING MIND · CREATING FUTURE</small></div></article>';
+  let interval;
   const tick=()=>{const left=Math.max(0,expiresAt-Date.now()),seconds=Math.ceil(left/1000),mm=String(Math.floor(seconds/60)).padStart(2,'0'),ss=String(seconds%60).padStart(2,'0');timerValue.textContent=mm+':'+ss;timerValue.classList.toggle('urgent',seconds<=30);timerFill.style.width=(left/300000*100)+'%';if(left<=0){clearInterval(interval);expireScreen()}};
-  tick();const interval=setInterval(tick,250);
+  tick();interval=setInterval(tick,250);
  }catch(e){status.textContent=e.message||'Unable to verify membership';status.className='status '+(e.kind==='revoked'?'revoked':e.kind==='expired'?'expired':'invalid');host.innerHTML='';timerPanel.hidden=true;notice.textContent='Please contact GURU CONNECT Admin if you believe this status is incorrect.'}
 })();
 </script></body></html>
