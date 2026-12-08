@@ -74,13 +74,14 @@ async function saveCardM(){
   if(!d.name||!d.from||!d.to)throw new Error('Member name and both validity dates are required.');
   if(d.to<d.from)throw new Error('Validity end date cannot be earlier than issue date.');
   if(!d.annual&&!override)throw new Error('Only annual plans qualify. Tick Admin Manual Grant if you are intentionally issuing a complimentary / exception card.');
+  if(!override&&!$m('gcmPaymentConfirmed').checked)throw new Error('Confirm that the annual membership payment has been received before issuing the card.');
   if(!eligibilityM(d)&&!override)throw new Error(d.category==='student'?'Student cards require an annual Helpline plan of ₹5,000 or ₹6,000.':'Tutor cards require the annual Tutor Premium Membership plan.');
   if(String(selectedMember.role||'').toLowerCase()!==d.category&&!override)throw new Error('The selected member category does not match this membership type. Use Admin Manual Grant only if intentional.');
   const session=(await sb.auth.getSession()).data?.session;
   if(!session)throw new Error('Admin session expired. Please sign in again.');
   const membershipNo=$m('gcmMembershipNo').value.trim()||newMembershipNoM(d.category);
   const token=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
-  const record={v:1,token,membershipNo,name:d.name,category:d.category,plan:d.plan,amount:d.amount||null,annual:d.annual,memberId:d.memberId,memberUserId:String(selectedMember.user_id||selectedMember.id||''),from:d.from,to:d.to,status:'ACTIVE',notes:d.notes,adminGrant:override,eligibleByPlan:eligibilityM(d),createdAt:new Date().toISOString(),createdBy:session.user.email||session.user.id};
+  const record={v:1,token,membershipNo,name:d.name,category:d.category,plan:d.plan,amount:d.amount||null,annual:d.annual,memberId:d.memberId,memberUserId:String(selectedMember.user_id||selectedMember.id||''),from:d.from,to:d.to,status:'ACTIVE',notes:d.notes,adminGrant:override,paymentConfirmed:$m('gcmPaymentConfirmed').checked,eligibleByPlan:eligibilityM(d),createdAt:new Date().toISOString(),createdBy:session.user.email||session.user.id};
   const qr=makeQrM(liveBase+encodeURIComponent(token));
   const path=folder+'/'+token+'.json';
   const up=await sb.storage.from(bucket).upload(path,new Blob([JSON.stringify(record)],{type:'application/json'}),{upsert:false,contentType:'application/json',cacheControl:'no-store'});
@@ -141,7 +142,7 @@ function initM(){
  $m('gcmRecordsRefresh').addEventListener('click',loadRecordsM);
  $m('gcmPrint').addEventListener('click',printCardM);
  $m('gcmCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($m('gcmLiveLink').value);sayM('Live membership link copied.')}catch(_){$m('gcmLiveLink').select();document.execCommand('copy');sayM('Live membership link copied.')}});
- $m('gcmReset').addEventListener('click',()=>{selectedMember=null;currentToken=null;generated=false;$m('gcmMemberSearch').value='';$m('gcmMember').value='';['gcmName','gcmMemberPublicId','gcmMembershipNo','gcmNotes','gcmLiveLink'].forEach(id=>$m(id).value='');$m('gcmCategory').value='tutor';$m('gcmPlan').value='TUTOR PREMIUM MEMBERSHIP';$m('gcmAmount').value='';$m('gcmAnnual').checked=true;$m('gcmFrom').value=todayM();$m('gcmTo').value=plusYearM(todayM());$m('gcmOverride').checked=false;$m('gcmLiveLinkWrap').hidden=true;$m('gcmPrint').disabled=true;$m('gcmCopy').disabled=true;fillMembersM();renderPreviewM();sayM('Select a member, confirm the annual plan and generate the card.')});
+ $m('gcmReset').addEventListener('click',()=>{selectedMember=null;currentToken=null;generated=false;$m('gcmMemberSearch').value='';$m('gcmMember').value='';['gcmName','gcmMemberPublicId','gcmMembershipNo','gcmNotes','gcmLiveLink'].forEach(id=>$m(id).value='');$m('gcmCategory').value='tutor';$m('gcmPlan').value='TUTOR PREMIUM MEMBERSHIP';$m('gcmAmount').value='';$m('gcmAnnual').checked=true;$m('gcmFrom').value=todayM();$m('gcmTo').value=plusYearM(todayM());$m('gcmOverride').checked=false;$m('gcmPaymentConfirmed').checked=false;$m('gcmLiveLinkWrap').hidden=true;$m('gcmPrint').disabled=true;$m('gcmCopy').disabled=true;fillMembersM();renderPreviewM();sayM('Select a member, confirm the annual plan and generate the card.')});
  $m('gcmOverride').addEventListener('change',()=>sayM($m('gcmOverride').checked?'Admin manual grant enabled. This exception will be recorded in the membership record.':'Manual grant disabled. Standard plan eligibility applies.'));
  fillMembersM();renderPreviewM();
 }
