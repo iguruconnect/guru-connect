@@ -1362,7 +1362,7 @@ async function loadRegistrationApprovalHistory(role){
   try{
     const r=await sb.rpc('gc_admin_list_registration_approval_history',{p_role:role});
     if(r.error)throw r.error;
-    const rows=(r.data||[]).slice().sort((a,b)=>{const da=Date.parse(a.decided_at||a.created_at||0)||0,db=Date.parse(b.decided_at||b.created_at||0)||0;return db-da;});
+    const rows=(r.data||[]).slice().sort((a,b)=>{const da=Date.parse(a.applied_at||a.created_at||a.decided_at||0)||0,db=Date.parse(b.applied_at||b.created_at||b.decided_at||0)||0;return db-da;});
     target.innerHTML=rows.length?'<div class="regHistoryHeading">📋 '+(role==='student'?'STUDENT':'TUTOR')+' DECISION RECORDS <span class="pill">'+rows.length+' RECORD(S)</span></div><div class="regHistoryList">'+rows.map(h=>{
       const when=h.decided_at?new Date(h.decided_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'})+' IST':'Date unavailable'; const applied=h.applied_at?new Date(h.applied_at).toLocaleDateString('en-IN',{dateStyle:'medium',timeZone:'Asia/Kolkata'}):'Application date unavailable';
       const label=h.decision==='APPROVED'?'✓ APPROVED':h.decision==='REJECTED'?'✕ REJECTED':h.decision==='UNDER_VERIFICATION'?'🔎 UNDER VERIFICATION':'⏸ ON HOLD';
