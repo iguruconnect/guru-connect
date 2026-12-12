@@ -8670,8 +8670,8 @@ body {
     const approval=String(row?.registration_approval_status||'').toUpperCase();
     // Keep legacy profiles with no approval status visible; hide new accounts
     // whenever an explicit status/access flag says they are not yet approved.
-    if(approval && approval!=='APPROVED') return false;
-    if(row?.registration_approved===false || row?.is_disabled===true || row?.is_active===false) return false;
+    if(approval) return approval==='APPROVED' && row?.is_disabled!==true && row?.registration_approved!==false;
+    // Older approved members may pre-date the approval columns; preserve those listings.
     return true;
   }
 
