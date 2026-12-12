@@ -1323,13 +1323,6 @@ async function decideRegistrationApproval(userId,decision){
       const note='UNDER VERIFICATION — returned to Admin review; login remains blocked until all required verification and approval steps are complete.';
       const p=await sb.from('profiles').update({registration_approval_status:'PENDING_ADMIN_APPROVAL',registration_approved:false,registration_approval_note:note,is_disabled:true,is_active:false,updated_at:new Date().toISOString()}).eq('id',String(userId));
       if(p.error)throw p.error;
-      const role=await sb.from('profiles').select('role').eq('id',String(userId)).maybeSingle();
-      if(role.error)throw role.error;
-      const table=String(role.data?.role||'').toLowerCase()==='student'?'student_profiles':String(role.data?.role||'').toLowerCase()==='tutor'?'tutor_profiles':'';
-      if(table){
-        const detail=await sb.from(table).update({registration_approval_status:'PENDING_ADMIN_APPROVAL',registration_approved:false,registration_approval_note:note,is_disabled:true,is_active:false}).eq('user_id',String(userId));
-        if(detail.error)throw detail.error;
-      }
     }else{
       const note=decision==='APPROVED'?'Approved by Admin':decision==='REJECTED'?'Rejected by Admin':'Put on hold by Admin';
       const r=await sb.rpc('gc_admin_set_registration_decision',{p_user_id:String(userId),p_decision:decision,p_note:note});
