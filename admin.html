@@ -1203,8 +1203,10 @@ async function loadMobileVerificationRegister(){
 }
 $('refreshMobileVerificationRegister')?.addEventListener('click',loadMobileVerificationRegister);
 
+let gcActiveRegistrationStatusFilter='UNDER_VERIFICATION';
 function gcFilterRegistrationStatus(status){
   const wanted=String(status||'UNDER_VERIFICATION').toUpperCase();
+  gcActiveRegistrationStatusFilter=wanted;
   document.querySelectorAll('[data-registration-status-card]').forEach(card=>{card.style.display=card.dataset.registrationStatusCard===wanted?'':'none'});
   document.querySelectorAll('[data-reg-status-filter]').forEach(btn=>{const active=btn.dataset.regStatusFilter===wanted;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active));});
 }
@@ -1298,6 +1300,7 @@ async function loadRegistrationApprovalHistory(role){
       const color=h.decision==='APPROVED'?'#047857':h.decision==='REJECTED'?'#b91c1c':'#b45309';
       return '<article data-registration-status-card="'+(h.decision==='APPROVED'?'APPROVED':h.decision==='REJECTED'?'REJECTED':'ON_HOLD')+'" class="regHistoryCard status-'+(h.decision==='APPROVED'?'approved':h.decision==='REJECTED'?'rejected':'on_hold')+'"><div class="regHistoryMain"><div class="regHistoryName">'+esc(h.applicant_name||'Applicant')+'</div><div class="regHistoryEmail">'+esc(h.applicant_email||'Email not available')+'</div><div class="regHistoryMeta"><div class="regHistoryMetaBox"><span class="regHistoryMetaLabel">Application date</span><span class="regHistoryMetaValue">📅 '+esc(applied)+'</span></div><div class="regHistoryMetaBox"><span class="regHistoryMetaLabel">Decision & date</span><span class="regHistoryDecision '+(h.decision==='APPROVED'?'approved':h.decision==='REJECTED'?'rejected':'on_hold')+'">'+label+'</span><span class="regHistoryMetaValue" style="margin-top:4px">🕒 '+esc(when)+'</span></div></div></div><button class="btn red regHistoryDelete" data-reg-history-delete="'+esc(String(h.id))+'">🗑 DELETE HISTORY</button></article>';
     }).join('')+'</div>':'<div class="empty">No '+role+' approval history recorded yet.</div>';
+    gcFilterRegistrationStatus(gcActiveRegistrationStatusFilter);
     target.querySelectorAll('[data-reg-history-delete]').forEach(btn=>btn.addEventListener('click',async()=>{
       if(!confirm('Permanently delete this '+role+' approval history entry? Applicant account and registration data will NOT be deleted.'))return;
       btn.disabled=true;btn.textContent='DELETING…';
