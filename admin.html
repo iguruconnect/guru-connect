@@ -740,6 +740,52 @@ body,body button,body input,body select,body textarea,body table,body th,body td
 @media(max-width:850px){#gcmAdminLayout{grid-template-columns:1fr}.gcm-card{max-width:700px;margin:auto}}
 @media(max-width:560px){#gcmAdminLayout .gcm-fields{grid-template-columns:1fr}.gcm-field.wide{grid-column:auto}.gcm-record{align-items:flex-start;flex-direction:column}.gcm-record-actions{width:100%}.gcm-record-actions button{flex:1}.gcm-card{border-radius:10px}.gcm-number{font-size:clamp(11px,2.1vw,18px)}}
 </style>
+<style id="gc-registration-approval-flat-grey-refinement">
+/* Registration approval: compact controls and the same flat, boxy light-grey treatment as View Form. */
+#sec-registrationapproval .gc-reg-applicant-tile{
+  border:1px solid #cbd1d8!important;border-radius:2px!important;
+  background:#eef1f4!important;box-shadow:none!important;
+}
+#sec-registrationapproval .gc-reg-applicant-head{
+  background:#e6e9ed!important;border-bottom:1px solid #cbd1d8!important;
+  padding:11px 13px!important;
+}
+#sec-registrationapproval .gc-reg-applicant-facts{background:#d8dde3!important}
+#sec-registrationapproval .gc-reg-applicant-fact{background:#f1f3f5!important;padding:8px 11px!important}
+#sec-registrationapproval .gc-reg-applicant-tile .gc-reg-action-box{
+  background:#eef1f4!important;padding:10px 12px!important;
+}
+#sec-registrationapproval .gc-reg-action-box{border:1px solid #cbd1d8!important;border-radius:2px!important;background:#eef1f4!important}
+#sec-registrationapproval .gc-reg-action-grid{gap:7px!important}
+#sec-registrationapproval .gc-reg-action-grid .btn{
+  min-height:34px!important;height:auto!important;padding:7px 9px!important;
+  font-size:11px!important;line-height:1.2!important;border-radius:2px!important;
+}
+#sec-registrationapproval .gc-reg-action-grid .btn.gc-reg-current{
+  outline:2px solid #334155!important;outline-offset:1px!important;
+  box-shadow:none!important;filter:brightness(.88)!important;
+}
+#sec-registrationapproval .gc-reg-applicant-tools{gap:7px!important;margin-top:9px!important}
+#sec-registrationapproval .gc-reg-applicant-tools .btn{
+  flex:0 1 auto!important;min-height:32px!important;padding:6px 10px!important;
+  font-size:11px!important;border-radius:2px!important;
+}
+#sec-registrationapproval .regHistoryHeading{
+  border-radius:2px!important;background:#e5e8ec!important;border:1px solid #cbd1d8!important;
+}
+#sec-registrationapproval .regHistoryList{gap:7px!important}
+#sec-registrationapproval .regHistoryCard{
+  border:1px solid #cbd1d8!important;border-left:3px solid #94a3b8!important;
+  border-radius:2px!important;background:#eef1f4!important;box-shadow:none!important;
+  padding:10px!important;
+}
+#sec-registrationapproval .regHistoryMetaBox,
+#sec-registrationapproval .regHistoryRemarks{
+  border-radius:2px!important;background:#f7f8f9!important;border-color:#d8dde3!important;
+}
+#sec-registrationapproval .regHistoryDecision,
+#sec-registrationapproval .regHistoryDelete{border-radius:2px!important}
+</style>
 </head><body>
 <header class="head"><div class="headin"><div class="gc-admin-brand"><img src="/R-EMB.webp?v=20261204" alt="GURU CONNECT — Connecting Mind - Creating Future"></div><div class="gc-admin-titlebar"><span class="gc-admin-title-icon">▦</span><div><h1>Admin Dashboard</h1><p>Manage Your Platform Efficiently</p></div></div><div class="gc-admin-helpline"><span class="gc-admin-headset">◉</span><div><b>Helpline</b><a href="mailto:support@guruconnnect.in">support@guruconnnect.in</a></div></div><div class="gc-admin-user"><span>AJ</span><b>Admin</b></div><button id="logout" class="btn light">↪ LOG OUT</button></div></header>
 <main class="wrap"><div id="gate" class="gate">Admin page loaded — preparing login scripts…</div><section id="app" style="display:none"><div class="notice">All member edits below are sent to Supabase. The admin directory reads the live <b>profiles</b>, <b>student_profiles</b> and <b>tutor_profiles</b> records, so verified registrations can be found even when the old combined search RPC misses them. <b>PROFILE / ACCOUNT</b> now contains Verification, Payments, Coins, Directory Visibility and Activity.</div><div class="gc-admin-stat-grid"><div class="gc-admin-stat stat-blue"><span class="gc-stat-icon">👥</span><div><small>Total Inquiries</small><strong id="gcStatTotalInquiry">—</strong><em>Visitor requests</em></div><b class="gc-stat-arrow">›</b></div><div class="gc-admin-stat stat-green"><span class="gc-stat-icon">🎓</span><div><small>Tutor Inquiries</small><strong id="gcStatTutorInquiry">—</strong><em>Public tutor search</em></div><b class="gc-stat-arrow">›</b></div><div class="gc-admin-stat stat-purple"><span class="gc-stat-icon">🛡️</span><div><small>Pending Approval</small><strong id="gcStatPending">—</strong><em>Needs review</em></div><b class="gc-stat-arrow">›</b></div><div class="gc-admin-stat stat-orange"><span class="gc-stat-icon">📚</span><div><small>Learning Requests</small><strong>LRR</strong><em>Manage requests</em></div><b class="gc-stat-arrow">›</b></div></div>
@@ -1316,7 +1362,7 @@ async function loadRegistrationApprovalHistory(role){
   try{
     const r=await sb.rpc('gc_admin_list_registration_approval_history',{p_role:role});
     if(r.error)throw r.error;
-    const rows=r.data||[];
+    const rows=(r.data||[]).slice().sort((a,b)=>{const da=Date.parse(a.decided_at||a.created_at||0)||0,db=Date.parse(b.decided_at||b.created_at||0)||0;return db-da;});
     target.innerHTML=rows.length?'<div class="regHistoryHeading">📋 '+(role==='student'?'STUDENT':'TUTOR')+' DECISION RECORDS <span class="pill">'+rows.length+' RECORD(S)</span></div><div class="regHistoryList">'+rows.map(h=>{
       const when=h.decided_at?new Date(h.decided_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'})+' IST':'Date unavailable'; const applied=h.applied_at?new Date(h.applied_at).toLocaleDateString('en-IN',{dateStyle:'medium',timeZone:'Asia/Kolkata'}):'Application date unavailable';
       const label=h.decision==='APPROVED'?'✓ APPROVED':h.decision==='REJECTED'?'✕ REJECTED':h.decision==='UNDER_VERIFICATION'?'🔎 UNDER VERIFICATION':'⏸ ON HOLD';
