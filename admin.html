@@ -851,6 +851,7 @@ input,select,textarea,button{
 <nav class="controlbar" aria-label="Admin sections">
 <button class="topbtn priority active" data-sec="edit">✏️ <b>EDIT</b><small>Find, edit & delete Student/Tutor</small></button>
 <button class="topbtn priority" data-sec="registrationapproval">🛡️ <b>REGISTRATION APPROVAL</b><small>Approve Student & Tutor registrations</small></button>
+<button class="topbtn priority" data-sec="sentemails">✉️ <b>SENT EMAILS</b><small>View email history & acknowledgements</small></button>
 <button class="topbtn priority" data-sec="accountaccess">🔒 <b>ACCOUNT ACCESS</b><small>Block / unblock Student & Tutor login</small></button>
 <button class="topbtn priority" data-sec="coins">🪙 <b>COINS MANAGEMENT</b><small>Add/subtract coins + reason</small></button>
 <button class="topbtn priority" data-sec="learning">📚 <b>LRR</b><small>Learning Requirement Requests</small></button>
@@ -1091,6 +1092,7 @@ input,select,textarea,button{
 </div></div></section>
 
 <section class="section" id="sec-approval"><div class="secHead"><div><h2>✅ LRR Coin Approval</h2><p>Review completed Learning Requirement Requests and decide whether held GURU COINS should be released to the Tutor or returned through the secure workflow.</p></div><div class="actions" style="margin:0"><span class="pill" id="approvalCount">0 PENDING</span><button id="refreshApprovals" class="btn light" type="button">↻ REFRESH APPROVALS</button></div></div><div class="secBody"><div class="lrrControlNote"><b>Approval safety:</b> Review the Student outcome and feedback before releasing coins. Decisions use the secure Supabase coin-decision function.</div><div id="approvalStatus" class="status"></div><div id="approvalResults" class="results"><div class="empty">Open this tab to load pending approvals.</div></div></div></section>
+<section class="section" id="sec-sentemails"><div class="secHead"><div><h2>✉️ SENT EMAILS &amp; DELIVERY RECORDS</h2><p>Central record of official emails sent through connected GURU CONNECT admin email functions.</p></div><div class="actions" style="margin:0"><button type="button" class="btn light" id="gcRefreshSentEmails">↻ REFRESH</button></div></div><div class="secBody"><div class="lrrControlNote"><b>Status guide:</b> SMTP Accepted means the sending server accepted the message, not that the recipient inbox received it. Open tracking is indicative only. Acknowledged means the recipient clicked the confirmation link.</div><div class="field" style="margin:12px 0"><label>SEARCH BY NAME, EMAIL OR SUBJECT</label><input id="gcSentEmailSearch" type="search" placeholder="Search sent emails…"></div><div id="gcSentEmailStatus" class="status"></div><div id="gcSentEmailResults" class="results"><div class="empty">Open this section to load sent email records.</div></div></div></section>
 <section class="section" id="sec-accountaccess"><div class="secHead"><div><h2>🔒 Student &amp; Tutor Account Access</h2><p>Block or restore member login independently of membership plan. Blocked accounts cannot enter their dashboard.</p></div><div class="actions" style="margin:0"><button class="btn light" id="refreshAccountAccess" type="button">↻ REFRESH</button></div></div><div class="secBody"><div id="accountAccessStatus" class="status"></div><div id="accountAccessResults" class="results">Open this tab to load member accounts.</div></div></section>
 <section class="section" id="sec-registrationapproval"><div class="secHead"><div><h2>🛡️ Student &amp; Tutor Registration Approval</h2><p>Review the original submitted form for every verified-email Student and Tutor. New Free and Premium accounts remain blocked until the Verification Team records a successful mobile call and Admin reviews the original form and approves registration. Existing approved members are not affected.</p></div><div class="actions" style="margin:0"><span class="pill" id="registrationApprovalCount">0 PENDING</span><button id="refreshRegistrationApprovals" class="btn light" type="button">↻ REFRESH</button></div></div><div class="secBody"><div class="lrrControlNote"><b>Approval policy:</b> Every Student and Tutor registration—Regular Free or Premium—requires original form review and explicit Admin approval before login or directory visibility. Email OTP remains mandatory.</div><div id="registrationAdminNotice" class="lrrControlNote" style="margin-bottom:10px">Loading new registration notifications…</div>
 <div class="regRoleTabs" style="display:flex;gap:9px;flex-wrap:wrap;margin:12px 0"><button type="button" class="btn primary" data-reg-role-tab="student" aria-selected="true">🎓 STUDENT REGISTRATION</button><button type="button" class="btn light" data-reg-role-tab="tutor" aria-selected="false">👨‍🏫 TUTOR REGISTRATION</button></div><div class="registration-approval-groups" style="display:block;margin-top:8px">
@@ -2337,6 +2339,28 @@ window.gcSmartNotesArchive=async function(id){
  }catch(e){alert('Could not archive request: '+(e.message||String(e)))}
 };
 
+
+let gcSentEmailRows=[];
+function gcRenderSentEmails(){
+ const q=String($('gcSentEmailSearch')?.value||'').trim().toLowerCase();
+ const rows=gcSentEmailRows.filter(x=>[x.applicant_name,x.applicant_email,x.subject,x.status,x.from_email].some(v=>String(v||'').toLowerCase().includes(q)));
+ const out=$('gcSentEmailResults');if(!out)return;
+ const esc=window.gcEscapeHtml||((v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])));
+ out.innerHTML=rows.length?rows.map(x=>'<article style="border:1px solid #cbd5e1;border-left:4px solid '+(x.status==='FAILED'?'#dc2626':'#2563eb')+';background:#fff;padding:12px;margin:10px 0;border-radius:2px"><div style="font-weight:800;color:#17212d">'+esc(x.subject||'(No subject)')+'</div><div style="font-size:12px;color:#475569;margin:5px 0">To: '+esc(x.applicant_name||'Applicant')+' · '+esc(x.applicant_email)+'<br>From: '+esc(x.from_email)+'<br>'+esc(x.attempted_at?new Date(x.attempted_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'})+' IST':'Date unavailable')+'</div><div style="font-size:12px;margin:7px 0"><b>Sending:</b> '+esc(x.status==='SMTP_ACCEPTED'?'ACCEPTED BY SMTP — DELIVERY NOT CONFIRMED':x.status)+' · <b>Open:</b> '+(x.opened_at?'Possible open recorded':'Not recorded')+' · <b>Acknowledgement:</b> '+(x.acknowledged_at?'Received':'Pending')+'</div>'+(x.provider_response?'<div style="font-size:11px;color:#64748b">SMTP response: '+esc(x.provider_response)+'</div>':'')+'<details style="margin-top:9px"><summary style="cursor:pointer;font-weight:800;color:#0756a5">VIEW COMPLETE EMAIL</summary><div style="padding:10px;background:#f8fafc;border:1px solid #cbd5e1;margin-top:8px"><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.55 Arial;color:#243447">'+esc(x.email_text_body||'Message content was not stored for this earlier email.')+'</pre></div></details>'+(x.acknowledged_at?'<div style="font-size:11px;color:#15803d;margin-top:8px">Acknowledged: '+esc(new Date(x.acknowledged_at).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Kolkata'})+' IST')+'</div>':'')+'</article>').join(''):'<div class="empty">No matching sent email records.</div>';
+}
+async function gcLoadSentEmails(){
+ const status=$('gcSentEmailStatus'),out=$('gcSentEmailResults');if(!status||!out)return;
+ status.textContent='Loading email records…';
+ try{
+  const {data,error}=await sb.from('gc_registration_email_log').select('id,applicant_name,applicant_email,from_email,subject,status,provider,provider_message_id,provider_response,error_message,attempted_by_email,attempted_at,completed_at,email_text_body,opened_at,open_count,acknowledged_at').order('attempted_at',{ascending:false}).limit(300);
+  if(error)throw error;
+  gcSentEmailRows=data||[];gcRenderSentEmails();
+  status.textContent=gcSentEmailRows.length+' email records loaded. Records beyond the latest 300 are not shown in this view.';
+ }catch(e){status.textContent='Could not load Sent Emails: '+(e.message||e);out.innerHTML='<div class="empty">Email history is unavailable. Check Admin access permissions.</div>';}
+}
+$('gcRefreshSentEmails')?.addEventListener('click',gcLoadSentEmails);
+$('gcSentEmailSearch')?.addEventListener('input',gcRenderSentEmails);
+
 function switchSection(name){
   if(!name||activeSection===name)return;
   activeSection=name;
@@ -2344,6 +2368,7 @@ function switchSection(name){
   document.querySelectorAll('.topbtn').forEach(x=>x.classList.toggle('active',x.dataset.sec===name));
   const el=$('sec-'+name);if(el)el.classList.add('open');
   if(name==='registrationapproval')loadRegistrationApprovals();
+  if(name==='sentemails')gcLoadSentEmails();
   if(name==='writeTous'){window.gcWriteRows=window.gcWriteRows||[];gcLoadWriteToUs();}
   if(name==='smartnotes')gcLoadSmartNotesRequests();
   if(name==='accountaccess')gcAdminLoadAccountAccess();
