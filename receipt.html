@@ -17,7 +17,7 @@ body{margin:0;padding:26px 14px;background:#edf2f8;color:var(--ink);font-family:
 .topline{height:17px;background:linear-gradient(90deg,#ffd43b 0 16.66%,#27ae60 16.66% 33.32%,#ff851b 33.32% 49.98%,#155eef 49.98% 66.64%,#e32636 66.64% 83.3%,#743bd5 83.3% 100%);box-shadow:0 3px 0 #102b5510}
 .masthead{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 34px 24px;border-bottom:1px solid var(--line)}
 .brandlockup{min-width:0;display:flex;align-items:center;gap:18px}
-.brandlogo{display:block;width:86px;max-width:100%;height:86px;object-fit:contain;object-position:center;flex:0 0 auto}
+.brandlogo{display:block;width:min(360px,100%);max-width:100%;height:auto;max-height:130px;object-fit:contain;object-position:left center;flex:0 1 360px}
 .brandcopy{min-width:0}
 .brandname{font-size:30px;font-weight:900;letter-spacing:-1px;color:var(--red);margin:0;line-height:1.05;white-space:nowrap}.brandname span{color:var(--blue);font-weight:400;letter-spacing:-.7px}
 .tagline{font-size:12px;font-weight:600;color:#155eef;margin-top:7px;letter-spacing:.1px}
@@ -209,7 +209,7 @@ td{font:9.5pt Calibri,Arial,sans-serif;color:#17212d}
 </style>
 <style id="gc-global-chatgpt-font-20261030">html,body,body button,body input,body select,body textarea,body table,body th,body td,body label,body p,body h1,body h2,body h3,body h4,body small,body strong,body b,body a,body span,body div{font-family:Calibri,Arial,Helvetica,sans-serif!important}</style><link rel="stylesheet" href="/gc-unified-typography.css?v=20261125">
 <style id="gc-full-wordmark-everywhere">.brandlockup{gap:0!important}.brandlogo{width:min(360px,52vw)!important;height:auto!important;max-height:105px!important;object-fit:contain!important}.brandcopy{display:none!important}@media(max-width:650px){.masthead{gap:10px;padding:18px 14px}.brandlogo{width:min(250px,48vw)!important;max-height:75px!important}}</style>
-</head>
+<style id="gc-official-wordmark-receipt">.brandlockup{flex:1 1 360px;min-width:0}.brandcopy{display:none!important}.brandlogo{width:min(360px,100%)!important;height:auto!important;max-height:130px!important;object-fit:contain!important}.masthead{gap:18px!important}@media(max-width:620px){.brandlogo{width:min(280px,100%)!important;max-height:105px!important}}</style></head>
 <body>
 <div class="actions"><span id="previewModeLabel" style="display:none;align-self:center;margin-right:auto;padding:10px 13px;border-radius:10px;background:#fff3cd;color:#7a4b00;font-weight:900;font-size:12px">PREVIEW ONLY — NOT FINAL</span><button id="downloadReceiptPdf" type="button" onclick="downloadReceiptPdf()">⬇ Download Receipt PDF</button><button type="button" onclick="printReceipt()">Print</button></div>
 <main class="paper">
