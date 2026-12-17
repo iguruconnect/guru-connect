@@ -118,8 +118,9 @@ begin
   if not exists (
     select 1 from public.tutor_profiles t
     where t.user_id = auth.uid()
-      and lower(coalesce(t.payment_plan, '')) in ('premium_200','premium_verified_300')
+      and lower(coalesce(t.payment_plan, '')) in ('premium_200','premium_verified_300','special_premium_6000')
       and upper(coalesce(t.paid_status, '')) = 'PAID'
+      and (t.membership_expires_at is null or t.membership_expires_at >= current_date)
       and coalesce(t.is_hidden, false) = false
       and coalesce(t.is_disabled, false) = false
   ) then
