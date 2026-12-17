@@ -77,7 +77,7 @@ begin
       name=p_data->>'name', subject=p_data->>'subject', stream='', experience=p_data->>'experience',
       qualification=p_data->>'qualification', college=p_data->>'tutor_college', teaching_college=p_data->>'teaching_college',
       address=p_data->>'address', price=p_data->>'rate_hour', about_me=p_data->>'about_me',
-      payment_plan=case when p_data->>'payment_plan' in ('premium_200','premium_verified_300') then p_data->>'payment_plan' else 'regular_free' end,
+      payment_plan=case when p_data->>'payment_plan' in ('premium_200','premium_verified_300','special_premium_6000') then p_data->>'payment_plan' else 'regular_free' end,
       photo_url=nullif(trim(coalesce(p_data->>'photo_url','')),''), verified=false, paid_status='PENDING', rating=null,
       review_count=0, students_taught='', teaching_mode='', location=p_data->>'location', languages='', availability='',
       teaching_since=p_data->>'registration_date', is_illustrative=false, registration_status='registered'
@@ -93,7 +93,7 @@ begin
         p_data->>'teaching_college',p_data->>'address',p_data->>'rate_hour',p_data->>'about_me',
         nullif(trim(coalesce(p_data->>'photo_url','')),''),false,'PENDING',null,0,'','','',p_data->>'location','','',
         p_data->>'registration_date',false,'registered',
-        case when p_data->>'payment_plan' in ('premium_200','premium_verified_300') then p_data->>'payment_plan' else 'regular_free' end
+        case when p_data->>'payment_plan' in ('premium_200','premium_verified_300','special_premium_6000') then p_data->>'payment_plan' else 'regular_free' end
       );
     end if;
     select * into v_tutor from public.tutor_profiles where user_id=p_user_id limit 1;
