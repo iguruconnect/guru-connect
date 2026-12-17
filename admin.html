@@ -2575,6 +2575,70 @@ async function accountRpc(action,payload={}){
   if(r.error)throw r.error;
   return r.data||{};
 }
+function renderTutorMembershipControl(u){
+  const plan=String(u.payment_plan||'regular_free'),paid=String(u.paid_status||'PENDING').toUpperCase();
+  return '<div class="gcBox gcMembershipAdmin" style="border:1px solid #f0b36b;border-left:5px solid #f97316;background:#fffaf4">'+
+    '<h3>🎓 Tutor Membership Upgrade / Plan Control</h3>'+
+    '<div class="gcAccountNotice">Admin can upgrade or change this Tutor membership. Mark PAID only after checking the payment. Special Annual Premium is ₹6,000 for 12 months.</div>'+
+    '<div class="gcFormGrid">'+
+      '<div class="field"><label>Membership Plan</label><select id="gcMembershipPlan" onchange="gcUpdateMembershipExpiryPreview()">'+
+        '<option value="regular_free" '+(plan==='regular_free'?'selected':'')+'>Regular — Free</option>'+
+        '<option value="premium_200" '+(plan==='premium_200'?'selected':'')+'>Premium Subscription — ₹200 / month</option>'+
+        '<option value="premium_verified_300" '+(plan==='premium_verified_300'?'selected':'')+'>Premium + Verified Tick — ₹300 / month</option>'+
+        '<option value="special_premium_6000" '+(plan==='special_premium_6000'?'selected':'')+'>SPECIAL ANNUAL PREMIUM — ₹6,000 / 12 months</option>'+
+      '</select></div>'+
+      '<div class="field"><label>Payment Status</label><select id="gcMembershipPaidStatus" onchange="gcUpdateMembershipExpiryPreview()">'+
+        '<option value="PENDING" '+(paid!=='PAID'?'selected':'')+'>PENDING — Payment not confirmed</option>'+
+        '<option value="PAID" '+(paid==='PAID'?'selected':'')+'>PAID — Payment verified by Admin</option>'+
+      '</select></div>'+
+      '<div class="field"><label>Membership Start Date</label><input id="gcMembershipStart" type="date" value="'+esc(u.membership_started_at||'')+'" onchange="gcUpdateMembershipExpiryPreview()"></div>'+
+      '<div class="field"><label>Membership Expiry Date (calculated)</label><input id="gcMembershipExpiry" readonly value="'+esc(u.membership_expires_at||'Will be calculated after start date')+'"></div>'+
+    '</div>'+
+    '<div class="gcAccountNotice">Free plan: no membership payment or validity period. Premium plans: 1 month. Special Annual Premium: 12 months. Membership validity starts only after Admin confirms payment and sets the start date.</div>'+
+    '<div class="gcMiniActions"><button class="btn orange" onclick="saveTutorMembershipFromAccount()">⬆ SAVE PLAN / UPGRADE MEMBERSHIP</button></div>'+
+    '<div id="gcMembershipSaveStatus" class="status"></div></div>';
+}
+function gcUpdateMembershipExpiryPreview(){
+  const plan=document.getElementById('gcMembershipPlan')?.value||'regular_free';
+  const paid=document.getElementById('gcMembershipPaidStatus')?.value==='PAID';
+  const start=document.getElementById('gcMembershipStart')?.value||'';
+  const box=document.getElementById('gcMembershipExpiry');if(!box)return;
+  if(plan==='regular_free'){box.value='Not applicable — Free plan';return}
+  if(!paid){box.value='Pending payment verification';return}
+  if(!start){box.value='Select membership start date';return}
+  const parts=start.split('-').map(Number),months=plan==='special_premium_6000'?12:1;
+  const targetMonth=parts[1]-1+months,targetYear=parts[0]+Math.floor(targetMonth/12),month=((targetMonth%12)+12)%12;
+  const lastDay=new Date(targetYear,month+1,0).getDate();
+  const end=new Date(targetYear,month,Math.min(parts[2],lastDay));
+  end.setDate(end.getDate()-1);
+  box.value=[end.getFullYear(),String(end.getMonth()+1).padStart(2,'0'),String(end.getDate()).padStart(2,'0')].join('-');
+}
+async function saveTutorMembershipFromAccount(){
+  const u=accountUser();if(!u||u.role!=='tutor')return;
+  const statusBox=document.getElementById('gcMembershipSaveStatus');
+  try{
+    const plan=document.getElementById('gcMembershipPlan').value;
+    let paid=document.getElementById('gcMembershipPaidStatus').value;
+    let start=document.getElementById('gcMembershipStart').value||'';
+    let expiry='';
+    if(plan==='regular_free'){paid='PENDING';start=''}
+    else if(paid==='PAID'){
+      if(!start)throw new Error('Select the date from which the paid membership should begin.');
+      gcUpdateMembershipExpiryPreview();expiry=document.getElementById('gcMembershipExpiry').value;
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(expiry))throw new Error('Membership expiry date could not be calculated.');
+    }else{start=''}
+    statusBox.textContent='Saving Tutor membership in Supabase…';
+    const q=await sb.rpc('gc_admin_update_tutor_profile',{p_user_id:String(u.user_id),p_data:{
+      payment_plan:plan,paid_status:paid,membership_started_at:start,membership_expires_at:expiry
+    }});
+    if(q.error)throw q.error;
+    await loadLiveUsers();
+    window.__gcAccountUser=users.find(x=>String(x.user_id)===String(u.user_id))||u;
+    renderAccountOverview(window.__gcAccountUser);
+    const note=document.getElementById('gcMembershipSaveStatus');
+    if(note)note.textContent='✓ Membership plan updated. Registration record and admin activity history have also been updated.';
+  }catch(e){if(statusBox)statusBox.textContent='Membership update failed: '+(e.message||e)}
+}
 function renderAccountOverview(u){
   const paid=String(u.paid_status||'PENDING').toUpperCase()==='PAID';
   const adminVerified=!!(u.admin_verified||u.verified);
@@ -2601,7 +2665,7 @@ function renderAccountOverview(u){
       ${u.role==='tutor'?'<button class="btn '+(u.premium_badge_override===true?'green':u.premium_badge_override===false?'orange':'primary')+'" onclick="togglePremiumBadgeFromAccount()">'+(u.premium_badge_override===true?'👑 PREMIUM BADGE: ON':u.premium_badge_override===false?'👑 PREMIUM BADGE: OFF':'👑 PREMIUM BADGE: AUTO')+'</button>':''}
       <button class="btn primary" onclick="setBlueTickFromAccount()">${blue?'REMOVE BLUE VERIFIED TICK':'GRANT BLUE VERIFIED TICK'}</button>
       <button class="btn ${visible?'orange':'green'}" onclick="toggleDirectoryFromAccount()">${visible?'🙈 HIDE FROM WEBSITE':'👁 SHOW ON WEBSITE'}</button>
-    </div><div id="gcAccountQuickStatus" class="status"></div></div>`;
+    </div><div id="gcAccountQuickStatus" class="status"></div></div>${u.role==='tutor'?renderTutorMembershipControl(u):''}`;
 }
 async function showDetails(u){
   ensureAccountModal();window.__gcAccountUser=u;
@@ -2666,9 +2730,9 @@ async function removeAdminVerification(){const u=accountUser();if(!u)return;try{
 async function setBlueTickFromAccount(){const u=accountUser();if(!u)return;const current=!!(u.public_verified_tick||u.verified);try{const d=await accountRpc('set_verification',{user_id:u.user_id,public_verified_tick:!current});if(!current&&d?.eligible===false)throw new Error('At least 2 submitted documents are required before the Blue Verified Tick can be granted.');await loadLiveUsers();window.__gcAccountUser=users.find(x=>String(x.user_id)===String(u.user_id))||u;renderAccountOverview(window.__gcAccountUser);openAccountPane('verification')}catch(e){alert('Blue Verified Tick update failed: '+(e.message||e))}}
 async function toggleDirectoryFromAccount(){const u=accountUser();if(!u)return;try{await accountRpc('set_account_controls',{user_id:u.user_id,directory_visible:!(u.directory_visible!==false)});await loadLiveUsers();window.__gcAccountUser=users.find(x=>String(x.user_id)===String(u.user_id))||u;renderAccountOverview(window.__gcAccountUser)}catch(e){alert('Directory visibility update failed: '+(e.message||e))}}
 async function setPaidFromAccount(){const u=accountUser();if(!u)return;const next=String(u.paid_status||'PENDING').toUpperCase()!=='PAID';try{await accountRpc('set_account_controls',{user_id:u.user_id,paid_status:next?'PAID':'PENDING'});await loadLiveUsers();window.__gcAccountUser=users.find(x=>String(x.user_id)===String(u.user_id))||u;renderAccountOverview(window.__gcAccountUser)}catch(e){alert('Payment status update failed: '+(e.message||e))}}
-async function togglePremiumBadgeFromAccount(){const u=accountUser();if(!u||u.role!=='tutor')return;const effective=u.premium_badge_override===true||(u.premium_badge_override===null||u.premium_badge_override===undefined)&&((['premium_200','premium_verified_300'].includes(String(u.payment_plan||'').toLowerCase()))&&String(u.paid_status||'').toUpperCase()==='PAID');const next=!effective;try{const r=await sb.rpc('gc_admin_set_premium_badge',{p_user_id:u.user_id,p_enabled:next});if(r.error)throw r.error;await loadLiveUsers();window.__gcAccountUser=users.find(x=>String(x.user_id)===String(u.user_id))||u;renderAccountOverview(window.__gcAccountUser);const box=document.getElementById('gcAccountQuickStatus');if(box)box.textContent='Premium badge '+(next?'turned ON.':'turned OFF.')+' Refresh Explore Tutors to see the updated profile card.'}catch(e){alert('Premium badge update failed: '+(e.message||e))}}
+async function togglePremiumBadgeFromAccount(){const u=accountUser();if(!u||u.role!=='tutor')return;const effective=u.premium_badge_override===true||(u.premium_badge_override===null||u.premium_badge_override===undefined)&&((['premium_200','premium_verified_300','special_premium_6000'].includes(String(u.payment_plan||'').toLowerCase()))&&String(u.paid_status||'').toUpperCase()==='PAID');const next=!effective;try{const r=await sb.rpc('gc_admin_set_premium_badge',{p_user_id:u.user_id,p_enabled:next});if(r.error)throw r.error;await loadLiveUsers();window.__gcAccountUser=users.find(x=>String(x.user_id)===String(u.user_id))||u;renderAccountOverview(window.__gcAccountUser);const box=document.getElementById('gcAccountQuickStatus');if(box)box.textContent='Premium badge '+(next?'turned ON.':'turned OFF.')+' Refresh Explore Tutors to see the updated profile card.'}catch(e){alert('Premium badge update failed: '+(e.message||e))}}
 async function toggleDirectory(i){const u=filteredUsers()[i];if(!u)return;try{await accountRpc('set_account_controls',{user_id:u.user_id,directory_visible:!(u.directory_visible!==false)});await loadLiveUsers()}catch(e){alert('Directory visibility update failed: '+e.message)}}
-async function togglePremiumBadge(i){const u=filteredUsers()[i];if(!u||u.role!=='tutor')return;const effective=u.premium_badge_override===true||(u.premium_badge_override===null||u.premium_badge_override===undefined)&&(['premium_200','premium_verified_300'].includes(String(u.payment_plan||'').toLowerCase())&&String(u.paid_status||'').toUpperCase()==='PAID');try{const r=await sb.rpc('gc_admin_set_premium_badge',{p_user_id:u.user_id,p_enabled:!effective});if(r.error)throw r.error;await loadLiveUsers()}catch(e){alert('Premium badge update failed: '+(e.message||e))}}
+async function togglePremiumBadge(i){const u=filteredUsers()[i];if(!u||u.role!=='tutor')return;const effective=u.premium_badge_override===true||(u.premium_badge_override===null||u.premium_badge_override===undefined)&&(['premium_200','premium_verified_300','special_premium_6000'].includes(String(u.payment_plan||'').toLowerCase())&&String(u.paid_status||'').toUpperCase()==='PAID');try{const r=await sb.rpc('gc_admin_set_premium_badge',{p_user_id:u.user_id,p_enabled:!effective});if(r.error)throw r.error;await loadLiveUsers()}catch(e){alert('Premium badge update failed: '+(e.message||e))}}
 
 async function loadAccountPayments(){
   const u=accountUser();if(!u)return;const p=$('gcPane-payments');p.innerHTML='<div class="empty">Loading complete payment ledger…</div>';
