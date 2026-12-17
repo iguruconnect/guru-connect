@@ -124,8 +124,9 @@ begin
       t.premium_badge_override is true
       or (
         t.premium_badge_override is null
-        and lower(coalesce(t.payment_plan,'')) in ('premium_200','premium_verified_300')
+        and lower(coalesce(t.payment_plan,'')) in ('premium_200','premium_verified_300','special_premium_6000')
         and upper(coalesce(t.paid_status,'')) = 'PAID'
+      and (t.membership_expires_at is null or t.membership_expires_at >= current_date)
       )
     )
     and coalesce(t.is_hidden,false) = false
@@ -138,8 +139,9 @@ begin
       t.premium_badge_override is true
       or (
         t.premium_badge_override is null
-        and lower(coalesce(t.payment_plan,'')) in ('premium_200','premium_verified_300')
+        and lower(coalesce(t.payment_plan,'')) in ('premium_200','premium_verified_300','special_premium_6000')
         and upper(coalesce(t.paid_status,'')) = 'PAID'
+      and (t.membership_expires_at is null or t.membership_expires_at >= current_date)
       )
     )
     and coalesce(t.is_hidden,false) = false
@@ -229,8 +231,9 @@ begin
       t.premium_badge_override is true
       or (
         t.premium_badge_override is null
-        and lower(coalesce(t.payment_plan,'')) in ('premium_200','premium_verified_300')
+        and lower(coalesce(t.payment_plan,'')) in ('premium_200','premium_verified_300','special_premium_6000')
         and upper(coalesce(t.paid_status,'')) = 'PAID'
+      and (t.membership_expires_at is null or t.membership_expires_at >= current_date)
       )
     )
     and coalesce(t.is_hidden,false) = false
@@ -268,8 +271,9 @@ begin
       t.premium_badge_override is true
       or (
         t.premium_badge_override is null
-        and lower(coalesce(t.payment_plan,'')) in ('premium_200','premium_verified_300')
+        and lower(coalesce(t.payment_plan,'')) in ('premium_200','premium_verified_300','special_premium_6000')
         and upper(coalesce(t.paid_status,'')) = 'PAID'
+      and (t.membership_expires_at is null or t.membership_expires_at >= current_date)
       )
     )
     and coalesce(t.is_hidden,false) = false
@@ -384,8 +388,9 @@ begin
       t.premium_badge_override is true
       or (
         t.premium_badge_override is null
-        and lower(coalesce(t.payment_plan,'')) in ('premium_200','premium_verified_300')
+        and lower(coalesce(t.payment_plan,'')) in ('premium_200','premium_verified_300','special_premium_6000')
         and upper(coalesce(t.paid_status,'')) = 'PAID'
+      and (t.membership_expires_at is null or t.membership_expires_at >= current_date)
       )
     )
     and coalesce(t.is_hidden,false) = false
