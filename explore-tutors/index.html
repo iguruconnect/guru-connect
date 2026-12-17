@@ -241,7 +241,7 @@ try{if(window.gcSupabase)supa=window.gcSupabase;else if(window.supabase?.createC
 function status(msg,isError){$('searchStatus').textContent=msg;$('searchStatus').className='search-status'+(isError?' error':'')}
 function norm(v){return String(v??'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
 function planName(t){return String(t.payment_plan||t.membership_plan||t.subscription_plan||t.plan||'').toLowerCase()}
-function isPremium(t){if(t.premium_badge_override===true)return true;if(t.premium_badge_override===false)return false;const p=planName(t),paid=String(t.paid_status||'').toLowerCase();return (p==='premium_200'||p==='premium_verified_300'||p.includes('premium'))&&paid==='paid'}
+function isPremium(t){if(t.premium_badge_override===true)return true;if(t.premium_badge_override===false)return false;const p=planName(t),paid=String(t.paid_status||'').toLowerCase(),expiry=String(t.membership_expires_at||'').slice(0,10),today=new Date().toISOString().slice(0,10);return (p==='premium_200'||p==='premium_verified_300'||p==='special_premium_6000'||p.includes('premium'))&&paid==='paid'&&(!expiry||expiry>=today)}
 function terms(t){return norm([t.subject,t.stream,t.qualification,t.college,t.teaching_college,t.about_me,t.languages,t.teaching_mode].join(' '))}
 function sortTutorResults(rows){
  const mode=$('tutorSort')?.value||'best';
