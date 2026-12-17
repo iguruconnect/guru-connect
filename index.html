@@ -15444,30 +15444,33 @@ a[data-gc-public-menu="registration"] {background:#168b45!important;color:#fff!i
 
 
 <script id="gc-remove-visible-literal-newlines-mobile-2026">
+/* Remove only stray literal backslash-n text nodes; preserve all real page content. */
 (() => {
-  const removeStrayNewlineText = () => {
-    const root = document.querySelector('header.gc-beautiful-header')?.parentElement || document.body;
-    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  const clean = () => {
+    if (!document.body) return;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
     const remove = [];
     let node;
     while ((node = walker.nextNode())) {
       const parent = node.parentElement;
       if (!parent || parent.closest('script,style,textarea,code,pre')) continue;
-      if (/^(?:\\n\s*)+$/.test(node.nodeValue.trim())) remove.push(node);
+      const value = (node.nodeValue || '').trim();
+      // Match one or more literal backslash+n sequences, allowing spaces between them.
+      if (/^(?:\\+n\s*)+$/.test(value)) remove.push(node);
     }
-    remove.forEach(node => node.remove());
+    remove.forEach(n => n.remove());
   };
-  const run = () => {
-    removeStrayNewlineText();
+  const start = () => {
+    clean();
     if (window.__gcLiteralNewlineObserver) window.__gcLiteralNewlineObserver.disconnect();
     if (window.MutationObserver) {
-      window.__gcLiteralNewlineObserver = new MutationObserver(removeStrayNewlineText);
-      window.__gcLiteralNewlineObserver.observe(document.body,{childList:true,subtree:true});
+      window.__gcLiteralNewlineObserver = new MutationObserver(clean);
+      window.__gcLiteralNewlineObserver.observe(document.body, {childList:true, subtree:true, characterData:true});
     }
   };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',run,{once:true});
-  else run();
-  window.addEventListener('load',removeStrayNewlineText,{once:true});
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, {once:true});
+  else start();
+  window.addEventListener('load', clean, {once:true});
 })();
 </script>
 
